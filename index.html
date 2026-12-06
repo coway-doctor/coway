@@ -2874,6 +2874,14 @@
     buildPromo();
     renderPrices();
 
+    // 섹션 머리 품목 수 = 실제 카드(묶인 모델) 수
+    $$('.sec').forEach(function (sec) {
+      var el = sec.querySelector('.sec-head .sec-count');
+      if (!el || sec.id === 'promo' || sec.id === 'bed') return;
+      var n = $$('.item', sec).length + $$('.pkg', sec).length;
+      if (n) el.textContent = n + '종';
+    });
+
     var counts = {};
     $$('.sec').forEach(function (sec) {
       var tag = sec.id === 'promo' ? 'promo' : sec.getAttribute('data-tab');
