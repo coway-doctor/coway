@@ -3276,31 +3276,32 @@
     }, true);
 
     /* ── 제품 사용 가이드 뷰어 ─────────────────── */
-    var gview = $('#gview'), gvBody = $('#gvBody'), gvTitle = $('#gvTitle');
     var scrollY = 0;
-    function closeGuide() {
-      if (!gview || gview.hidden) return;
-      gview.hidden = true;
-      $$('.gdoc', gvBody).forEach(function (d) { d.hidden = true; });
-      document.body.style.overflow = '';
-      window.scrollTo(0, scrollY);
-    }
-    function openGuide(id, title) {
-      var doc = document.getElementById('gdoc-' + id);
-      if (!doc) return;
-      scrollY = window.pageYOffset;
-      $$('.gdoc', gvBody).forEach(function (d) { d.hidden = (d !== doc); });
-      gvTitle.textContent = title || doc.querySelector('.gdoc-lead').textContent;
-      gview.hidden = false;
-      document.body.style.overflow = 'hidden';
-      gvBody.scrollTop = 0;
-    }
-    $$('[data-guide]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        openGuide(btn.getAttribute('data-guide'), btn.querySelector('.gc-t').textContent);
+    function initGuides() {
+      var gview = $('#gview'), gvBody = $('#gvBody'), gvTitle = $('#gvTitle');
+      if (!gview) return;
+      function closeGuide() {
+        if (gview.hidden) return;
+        gview.hidden = true;
+        $$('.gdoc', gvBody).forEach(function (d) { d.hidden = true; });
+        document.body.style.overflow = '';
+        window.scrollTo(0, scrollY);
+      }
+      function openGuide(id, title) {
+        var doc = document.getElementById('gdoc-' + id);
+        if (!doc) return;
+        scrollY = window.pageYOffset;
+        $$('.gdoc', gvBody).forEach(function (d) { d.hidden = (d !== doc); });
+        gvTitle.textContent = title || doc.querySelector('.gdoc-lead').textContent;
+        gview.hidden = false;
+        document.body.style.overflow = 'hidden';
+        gvBody.scrollTop = 0;
+      }
+      $$('[data-guide]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          openGuide(btn.getAttribute('data-guide'), btn.querySelector('.gc-t').textContent);
+        });
       });
-    });
-    if (gview) {
       gview.addEventListener('click', function (e) {
         if (e.target.closest('[data-gclose]')) closeGuide();
       });
@@ -3312,10 +3313,12 @@
         var hmDoc = document.getElementById('gdoc-' + hm[1]);
         if (hmDoc) {
           var lead = hmDoc.querySelector('.gdoc-lead');
-          openGuide(hm[1], lead ? lead.textContent.replace(/^\S+\s/, '') : '');
+          openGuide(hm[1], lead ? lead.textContent.replace(/^[^ ]+ /, '') : '');
         }
       }
     }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initGuides);
+    else initGuides();
   })();
 </script>
 
