@@ -876,6 +876,54 @@
   @media (prefers-color-scheme: dark) {
     .qk.is-hero { border-color: rgba(75, 227, 205, 0.42); }
   }
+
+  /* ── 패키지 분류 칩 ───────────────────────── */
+  .pfilter {
+    display: flex; gap: 6px; margin: 0 0 10px;
+    overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    padding-bottom: 2px;
+  }
+  .pfilter::-webkit-scrollbar { display: none; }
+  .pf {
+    flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px;
+    padding: 6px 10px; border-radius: 999px; border: 1px solid var(--line);
+    background: var(--chip-bg); color: var(--muted);
+    font: inherit; font-size: 11.5px; font-weight: 800; white-space: nowrap; cursor: pointer;
+  }
+  .pf b { font-size: 10.5px; font-weight: 800; opacity: 0.75; }
+  .pf.is-on { background: var(--chip-on-bg); color: var(--chip-on-text); border-color: var(--chip-on-bg); }
+  .pf.is-on b { opacity: 0.9; }
+  .pkg[hidden] { display: none; }
+
+  /* ── 출처 블록 ─────────────────────────────── */
+  .gsrc {
+    margin: 14px 0 0; padding: 10px 12px; border-radius: 10px;
+    background: var(--surface-2); border: 1px solid var(--line);
+    font-size: 11.5px; line-height: 1.55; color: var(--muted);
+  }
+  .gsrc b { display: block; margin-bottom: 4px; font-size: 11px; color: var(--text); letter-spacing: -0.01em; }
+  .gsrc ol { margin: 0; padding-left: 16px; }
+  .gsrc li { margin-bottom: 3px; }
+  .gsrc li:last-child { margin-bottom: 0; }
+
+  /* ── 홈 상단 혜택 3종(중복 갤러리 제거 후 확대) ── */
+  .quick { grid-template-columns: repeat(3, 1fr); gap: 9px; margin-top: 9px; }
+  .qk {
+    align-items: flex-start; text-align: left; gap: 2px;
+    min-height: 104px; padding: 13px 12px 12px; border-radius: 16px;
+  }
+  .qk-e { font-size: 26px; line-height: 1.05; }
+  .qk-t { margin-top: 7px; font-size: 13.5px; line-height: 1.25; word-break: keep-all; }
+  .qk-s { margin-top: 2px; font-size: 10.5px; line-height: 1.3; word-break: keep-all; }
+  .qk.is-hero {
+    background:
+      radial-gradient(120% 90% at 90% -10%, rgba(15, 184, 166, 0.18) 0%, rgba(15, 184, 166, 0) 62%),
+      var(--surface);
+    border-color: rgba(15, 184, 166, 0.38);
+  }
+  @media (prefers-color-scheme: dark) {
+    .qk.is-hero { border-color: rgba(75, 227, 205, 0.42); }
+  }
 </style>
 </head>
 <body>
@@ -1189,6 +1237,22 @@
         </span>
         <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
       </a>
+          <a class="item" href="https://cowayshare.onelink.me/0RpM/i82vsr1m" data-tab="water" data-label="정수기" data-name="워터 스탠드 12" data-code="CHP-5711L" data-price="12950" data-promo="0"><span class="it-thumb"><span class="t-e" aria-hidden="true">💧</span><img src="assets/p/ID0101_5183_attimg_org.jpg" alt="" loading="lazy" width="56" height="56" onerror="this.style.display='none'"></span>
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">워터 스탠드 12</span></span>
+          <span class="it-desc">냉온정수기 · 일반형/펌프형</span>
+          <span class="it-price"><span class="it-won">월 12,950원~</span></span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="https://cowayshare.onelink.me/0RpM/w2yga97x" data-tab="water" data-label="정수기" data-name="프라임 1.0" data-code="CHP-264L" data-price="28900" data-promo="0"><span class="it-thumb"><span class="t-e" aria-hidden="true">💧</span><img src="assets/p/ID0101_2375_attimg_org.jpg" alt="" loading="lazy" width="56" height="56" onerror="this.style.display='none'"></span>
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">프라임 1.0</span></span>
+          <span class="it-desc">냉온정수기 · 화이트&amp;실버</span>
+          <span class="it-price"><span class="it-won">월 28,900원~</span></span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
     </div>
   </section>
 
@@ -1285,6 +1349,22 @@
     <div class="grid">
 
 
+          <a class="item" href="https://cowayshare.onelink.me/0RpM/tj2aaqf4" data-tab="ice" data-label="얼음정수기" data-name="아이스 스탠드 3.8" data-code="CHPI-5810L" data-price="55900" data-promo="0"><span class="it-thumb"><span class="t-e" aria-hidden="true">🧊</span><img src="assets/p/ID0101_4102_attimg_org.jpg" alt="" loading="lazy" width="56" height="56" onerror="this.style.display='none'"></span>
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">아이스 스탠드 3.8</span></span>
+          <span class="it-desc">냉온정수기+얼음 · 미스티 그레이</span>
+          <span class="it-price"><span class="it-won">월 55,900원~</span></span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="https://cowayshare.onelink.me/0RpM/yl4718iv" data-tab="ice" data-label="얼음정수기" data-name="아이스 스탠드" data-code="CHPI-5801L" data-price="55900" data-promo="0"><span class="it-thumb"><span class="t-e" aria-hidden="true">🧊</span><img src="assets/p/ID0101_2157_attimg_org.jpg" alt="" loading="lazy" width="56" height="56" onerror="this.style.display='none'"></span>
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">아이스 스탠드</span></span>
+          <span class="it-desc">이전 모델(구형) · 블랙/화이트</span>
+          <span class="it-price"><span class="it-won">월 55,900원~</span></span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
           <a class="item" href="https://cowayshare.onelink.me/0RpM/tj2aaqf4" data-tab="ice" data-label="얼음정수기" data-name="아이스 스탠드 3.8" data-code="CHPI-5810L" data-price="55900" data-promo="0"><span class="it-thumb"><span class="t-e" aria-hidden="true">🧊</span><img src="assets/p/ID0101_4102_attimg_org.jpg" alt="" loading="lazy" width="56" height="56" onerror="this.style.display='none'"></span>
         <span class="it-body">
           <span class="it-head"><span class="it-name">아이스 스탠드 3.8</span></span>
@@ -1796,6 +1876,46 @@
       </div>
           <a class="item" href="https://cowayshare.onelink.me/0RpM/2w0mh5ta" data-tab="bed" data-label="매트리스" data-name="BEREX 원바디 제로 매트리스" data-code="CMQ-OB02" data-price="28900" data-promo="0"><span class="it-thumb"><span class="t-e" aria-hidden="true">🛏️</span><img src="assets/p/ID0101_3692_attimg_org.jpg" alt="" loading="lazy" width="56" height="56" onerror="this.style.display='none'"></span>
         <span class="it-body">
+          <span class="it-head"><span class="it-name">BEREX 원바디 제로 매트리스</span></span>
+          <span class="it-desc">이전 모델(구형) · SS/Q</span>
+          <span class="it-price"><span class="it-won">월 28,900원~</span></span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="https://cowayshare.onelink.me/0RpM/0eg8lkvn" data-tab="bed" data-label="프레임" data-name="BEREX 원목 쿠션 프레임" data-code="CFSS-TM10C" data-price="16900" data-promo="0"><span class="it-thumb"><span class="t-e" aria-hidden="true">🛏️</span><img src="assets/p/ID0101_1564_attimg_org.jpg" alt="" loading="lazy" width="56" height="56" onerror="this.style.display='none'"></span>
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">BEREX 원목 쿠션 프레임</span></span>
+          <span class="it-desc">원목 쿠션형 · 크림/그레이</span>
+          <span class="it-price"><span class="it-won">월 16,900원~</span></span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="https://cowayshare.onelink.me/0RpM/6ucho0iu" data-tab="bed" data-label="매트리스" data-name="BEREX 프라임 매트리스" data-code="CMQ-S03M" data-price="17900" data-promo="0"><span class="it-thumb"><span class="t-e" aria-hidden="true">🛏️</span><img src="assets/p/ID0101_5497_attimg_org.jpg" alt="" loading="lazy" width="56" height="56" onerror="this.style.display='none'"></span>
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">BEREX 프라임 매트리스</span></span>
+          <span class="it-desc">퀸·킹·라지킹 · 중간/단단함</span>
+          <span class="it-price"><span class="it-won">월 17,900원~</span></span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="https://cowayshare.onelink.me/0RpM/q3a0gz04" data-tab="bed" data-label="프레임" data-name="BEREX 모던 어반 프레임" data-code="CFK-L01(K사이즈 단매트프레임)" data-price="28900" data-promo="0"><span class="it-thumb"><span class="t-e" aria-hidden="true">🛏️</span><img src="assets/p/ID0101_2368_attimg_org.jpg" alt="" loading="lazy" width="56" height="56" onerror="this.style.display='none'"></span>
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">BEREX 모던 어반 프레임</span></span>
+          <span class="it-desc">킹(K) 단매트프레임 · 그레이</span>
+          <span class="it-price"><span class="it-won">월 28,900원~</span></span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="https://cowayshare.onelink.me/0RpM/5ucayesj" data-tab="bed" data-label="매트리스" data-name="BEREX 프라임 S 매트리스" data-code="CMS-S03_V2" data-price="12900" data-promo="0"><span class="it-thumb"><span class="t-e" aria-hidden="true">🛏️</span><img src="assets/p/ID0101_4186_attimg_org.jpg" alt="" loading="lazy" width="56" height="56" onerror="this.style.display='none'"></span>
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">BEREX 프라임 S 매트리스</span></span>
+          <span class="it-desc">싱글(S) · 단단함(Hard)</span>
+          <span class="it-price"><span class="it-won">월 12,900원~</span></span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+          <a class="item" href="https://cowayshare.onelink.me/0RpM/2w0mh5ta" data-tab="bed" data-label="매트리스" data-name="BEREX 원바디 제로 매트리스" data-code="CMQ-OB02" data-price="28900" data-promo="0"><span class="it-thumb"><span class="t-e" aria-hidden="true">🛏️</span><img src="assets/p/ID0101_3692_attimg_org.jpg" alt="" loading="lazy" width="56" height="56" onerror="this.style.display='none'"></span>
+        <span class="it-body">
           <span class="it-head"><span class="it-name">BEREX 원바디 제로 매트리스</span><span class="it-badge">구형</span></span>
           <span class="it-desc">이전 모델(구형) · SS/Q</span>
           <span class="it-price"><span class="it-won">월 28,900원~</span></span>
@@ -2193,6 +2313,30 @@
 
           <a class="item" href="https://cowayshare.onelink.me/0RpM/w3get84e" data-tab="air" data-label="공기청정기" data-name="파워업 공기청정기" data-code="AP-3522F" data-price="45900" data-promo="0"><span class="it-thumb"><span class="t-e" aria-hidden="true">🌬️</span><img src="assets/p/ID0101_5185_attimg_org.jpg" alt="" loading="lazy" width="56" height="56" onerror="this.style.display='none'"></span>
         <span class="it-body">
+          <span class="it-head"><span class="it-name">파워업 공기청정기</span></span>
+          <span class="it-desc">파워업 2 이전 모델(구형) · 샌드 베이지</span>
+          <span class="it-price"><span class="it-won">월 45,900원~</span></span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="https://cowayshare.onelink.me/0RpM/1xssq1e4" data-tab="air" data-label="제습기" data-name="노블 제습기" data-code="AD-1221E" data-price="14900" data-promo="0"><span class="it-thumb"><span class="t-e" aria-hidden="true">🌬️</span><img src="assets/p/ID0101_2463_attimg_org.jpg" alt="" loading="lazy" width="56" height="56" onerror="this.style.display='none'"></span>
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">노블 제습기</span></span>
+          <span class="it-desc">IoCare형 · 스톤 그레이</span>
+          <span class="it-price"><span class="it-won">월 14,900원~</span></span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="https://cowayshare.onelink.me/0RpM/tjkdpptx" data-tab="air" data-label="가습기" data-name="노블 가습기 (자연기화식)" data-code="AM-1421G" data-price="0" data-promo="0"><span class="it-thumb"><span class="t-e" aria-hidden="true">🌬️</span><img src="assets/p/ID0101_4449_attimg_org.jpg" alt="" loading="lazy" width="56" height="56" onerror="this.style.display='none'"></span>
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">노블 가습기 (자연기화식)</span></span>
+          <span class="it-desc">자연기화식 · IoCare형</span>
+          <span class="it-price"><span class="it-won">월 렌탈료 문의</span></span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+          <a class="item" href="https://cowayshare.onelink.me/0RpM/w3get84e" data-tab="air" data-label="공기청정기" data-name="파워업 공기청정기" data-code="AP-3522F" data-price="45900" data-promo="0"><span class="it-thumb"><span class="t-e" aria-hidden="true">🌬️</span><img src="assets/p/ID0101_5185_attimg_org.jpg" alt="" loading="lazy" width="56" height="56" onerror="this.style.display='none'"></span>
+        <span class="it-body">
           <span class="it-head"><span class="it-name">파워업 공기청정기</span><span class="it-badge">구형</span></span>
           <span class="it-desc">파워업 2 이전 모델(구형) · 샌드 베이지</span>
           <span class="it-price"><span class="it-won">월 45,900원~</span></span>
@@ -2467,6 +2611,14 @@
             <span class="it-promo">12개월 월 1만원</span>
             <span class="it-after">13개월차부터 월 15,900원~</span>
           </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+          <a class="item" href="https://cowayshare.onelink.me/0RpM/vucl3z9g" data-tab="bath" data-label="비데" data-name="프라임 비데(건조기능 미포함)" data-code="BA20-D" data-price="15900" data-promo="0"><span class="it-thumb"><span class="t-e" aria-hidden="true">🚿</span><img src="assets/p/ID0101_2456_attimg_org.jpg" alt="" loading="lazy" width="56" height="56" onerror="this.style.display='none'"></span>
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">프라임 비데(건조기능 미포함)</span></span>
+          <span class="it-desc">건조 기능 미포함 모델 · 화이트</span>
+          <span class="it-price"><span class="it-won">월 15,900원~</span></span>
         </span>
         <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
       </a>
@@ -3603,6 +3755,31 @@
       ev.stopPropagation();
       applySize(card, parseInt(b.getAttribute('data-i'), 10) || 0);
     }, true);
+
+
+    /* ── 패키지 분류 필터 ─────────────────────── */
+    (function () {
+      var bar = document.getElementById('pkgFilter');
+      var grid = document.getElementById('pkgGrid');
+      if (!bar || !grid) return;
+      var cards = $$('.pkg[data-pcat]', grid);
+      function apply(cat) {
+        cards.forEach(function (el) {
+          el.hidden = !(cat === 'all' || el.getAttribute('data-pcat') === cat);
+        });
+        $$('.pf', bar).forEach(function (b) {
+          var on = b.getAttribute('data-pcat') === cat;
+          b.classList.toggle('is-on', on);
+          b.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+      }
+      bar.addEventListener('click', function (ev) {
+        var b = ev.target.closest ? ev.target.closest('.pf') : null;
+        if (!b) return;
+        apply(b.getAttribute('data-pcat'));
+      });
+      apply('all');
+    })();
 
 
     /* ── 패키지 분류 필터 ─────────────────────── */
