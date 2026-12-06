@@ -783,7 +783,7 @@
         <button class="tile " type="button" data-go="pkg"><span class="tile-emoji" aria-hidden="true">🎁</span><span class="tile-name">베스트 케어 패키지</span><span class="tile-count" data-count="pkg"></span></button>
     </div>
     <p class="price-note">표기 요금은 2026년 12월 기준 기본 약정 최저가(약정·관리유형·사이즈별 상이)이며, 제휴카드·코라솔 결합 시 추가 할인됩니다.</p>
-    <p class="price-note" id="discNote" hidden>카드 할인은 예상치입니다. 전월 실적·카드사·프로모션 회차에 따라 실제 청구할인은 달라질 수 있습니다(0원 면제 회차 제외).</p>
+    <p class="price-note discNote" id="discNote" hidden>카드 할인은 예상치입니다. 전월 실적·카드사·프로모션 회차에 따라 실제 청구할인은 달라질 수 있습니다(0원 면제 회차 제외).</p>
 
     <section class="guides">
       <div class="guides-head">
@@ -831,7 +831,8 @@
     <p class="empty" id="searchEmpty" hidden>일치하는 제품이 없습니다. 제품명이나 모델명을 다시 확인해 주세요.</p>
   </section>
 
-  <section id="detailView" class="view" hidden>
+  <section id="detailView" class="view" hidden><p class="price-note discNote" hidden>카드 할인은 예상치입니다. 전월 실적·카드사·프로모션 회차에 따라 실제 청구할인은 달라질 수 있습니다(0원 면제 회차 제외).</p>
+
     <section class="sec" id="promo" data-tab="promo">
       <div class="sec-head">
         <span class="sec-icon sec-emoji" aria-hidden="true">🔥</span>
@@ -2882,7 +2883,7 @@
         }
         el.classList.toggle('is-zero', Math.max(0, (promoPrice || base) - disc) === 0);
       });
-      if (discNote) discNote.hidden = disc === 0;
+      $$('.discNote').forEach(function (n) { n.hidden = disc === 0; });
     }
 
     function showView(v) {
