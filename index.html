@@ -2927,6 +2927,15 @@
         var tag = sec.getAttribute('data-tab');
         sec.hidden = (id === 'all') ? (sec.id === 'promo') : (tag !== id);
       });
+      var activeTab = null;
+      tabs.forEach(function (t) { if (t.getAttribute('data-tab') === id) activeTab = t; });
+      if (activeTab && activeTab.parentNode) {
+        var box = activeTab.parentNode;
+        var r = activeTab.getBoundingClientRect(), cr = box.getBoundingClientRect();
+        if (r.left < cr.left || r.right > cr.right) {
+          box.scrollLeft += (r.left - cr.left) - (cr.width - r.width) / 2;
+        }
+      }
       if (promoOnlyBtn) promoOnlyBtn.hidden = (id === 'promo' || id === 'pkg' || id === 'all');
       promoOnly = false;
       if (promoOnlyBtn) {
