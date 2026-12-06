@@ -548,6 +548,156 @@
     .gallery { max-width: 560px; }
     .sec { padding-top: 32px; }
   }
+
+  /* ── 뷰 · 홈 타일 ─────────────────────────── */
+  body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
+  .view { display: block; }
+  .home-lead { margin: 18px 0 0; font-size: 12.5px; color: var(--muted); }
+  .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 11px; }
+  .tile {
+    display: flex; flex-direction: column; align-items: flex-start; text-align: left;
+    min-height: 94px; padding: 13px 13px 12px; border-radius: 16px;
+    background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow);
+    color: var(--text); font: inherit; cursor: pointer;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+  }
+  .tile:active { transform: scale(0.985); border-color: var(--mint); }
+  @media (hover: hover) { .tile:hover { border-color: var(--mint); } }
+  .tile-emoji { font-size: 22px; line-height: 1.15; }
+  .tile-name { margin-top: 5px; font-size: 13.5px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; }
+  .tile-count { margin-top: 2px; font-size: 10.5px; font-weight: 700; color: var(--muted); }
+  .tile.is-promo {
+    background:
+      radial-gradient(120% 90% at 90% -10%, rgba(75, 227, 205, 0.35) 0%, rgba(75, 227, 205, 0) 60%),
+      linear-gradient(155deg, #0b3a30 0%, #0a1e35 100%);
+    border-color: transparent; color: #eafff9;
+  }
+  .tile.is-promo .tile-count { color: rgba(214, 255, 247, 0.78); }
+
+  /* ── 스티키 바 · 검색 · 탭 ─────────────────── */
+  .stick {
+    position: sticky; top: 0; z-index: 30;
+    background: var(--navbg);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+  .stick-inner { max-width: 1080px; margin: 0 auto; padding: 8px 16px 9px; }
+  .search {
+    display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 11px;
+    border-radius: 12px; background: var(--surface); border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+  }
+  .search svg { flex: 0 0 auto; width: 16px; height: 16px; color: var(--muted); }
+  .search input {
+    flex: 1 1 auto; min-width: 0; padding: 0; border: 0; background: transparent;
+    color: var(--text); font: inherit; font-size: 13.5px; outline: none; -webkit-appearance: none;
+  }
+  .search input::-webkit-search-cancel-button { display: none; }
+  .search input::placeholder { color: var(--muted); opacity: 0.75; }
+  .search button { flex: 0 0 auto; padding: 4px; border: 0; background: transparent; color: var(--muted); font-size: 15px; line-height: 1; cursor: pointer; }
+  .tabs-row { display: flex; align-items: center; gap: 7px; margin-top: 8px; }
+  .back {
+    flex: 0 0 auto; padding: 6px 10px; border-radius: 999px; border: 1px solid transparent;
+    background: var(--mint-soft); color: var(--mint-text); font: inherit; font-size: 11.5px;
+    font-weight: 800; white-space: nowrap; cursor: pointer;
+  }
+  .tabs { display: flex; gap: 6px; min-width: 0; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex: 0 0 auto; padding: 6px 11px; border-radius: 999px; border: 1px solid var(--line);
+    background: var(--chip-bg); color: var(--muted); font: inherit; font-size: 12px;
+    font-weight: 700; white-space: nowrap; cursor: pointer;
+  }
+  .tab.is-on { background: var(--chip-on-bg); color: var(--chip-on-text); border-color: var(--chip-on-bg); }
+  .ctrl { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; margin-top: 7px; }
+  .ctrl-label { font-size: 11px; font-weight: 800; color: var(--muted); }
+  .mini-btn {
+    padding: 5px 9px; border-radius: 999px; border: 1px solid var(--line);
+    background: var(--chip-bg); color: var(--muted); font: inherit; font-size: 11px;
+    font-weight: 800; cursor: pointer;
+  }
+  .mini-btn.is-on { border-color: transparent; background: linear-gradient(150deg, #4be3cd 0%, #9ff0d8 100%); color: #04331f; }
+  .seg { display: flex; gap: 3px; padding: 2px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); }
+  .seg-btn { padding: 4px 8px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font: inherit; font-size: 11px; font-weight: 800; cursor: pointer; }
+  .seg-btn.is-on { background: var(--surface); color: var(--text); box-shadow: var(--shadow); }
+
+  /* ── 가격 영역 ─────────────────────────────── */
+  .it-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 3px 6px; margin-top: 7px; }
+  .it-won { font-size: 16px; font-weight: 800; letter-spacing: -0.025em; color: var(--mint-text); line-height: 1.15; }
+  .it-promo {
+    font-size: 9.5px; font-weight: 800; letter-spacing: -0.01em; color: #046a5c;
+    background: rgba(75, 227, 205, 0.18); border-radius: 999px; padding: 2px 7px; white-space: nowrap;
+  }
+  @media (prefers-color-scheme: dark) { .it-promo { color: #8df5e4; background: rgba(75, 227, 205, 0.16); } }
+  .it-after { flex-basis: 100%; font-size: 10.5px; line-height: 1.35; color: var(--muted); }
+  .it-badge {
+    font-size: 9px; font-weight: 800; color: #7a4b00;
+    background: rgba(255, 183, 77, 0.18); border: 1px solid rgba(230, 150, 20, 0.35);
+    border-radius: 999px; padding: 0 6px; white-space: nowrap;
+  }
+  @media (prefers-color-scheme: dark) { .it-badge { color: #ffd79a; background: rgba(255, 183, 77, 0.12); border-color: rgba(255, 183, 77, 0.3); } }
+  .it-cat { font-size: 9.5px; font-weight: 800; color: var(--muted); background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; padding: 1px 6px; }
+  .item.is-zero .it-won { color: var(--sky); }
+  .item.filtered-out { display: none; }
+
+  /* ── 12월 행사 · 검색 ───────────────────────── */
+  .sec-emoji { font-size: 18px; }
+  .grid.compact { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .grid.compact .item { align-items: flex-start; padding: 10px 11px; }
+  .grid.compact .it-name { font-size: 13px; }
+  .grid.compact .it-code { font-size: 9px; }
+  .grid.compact .it-desc { display: none; }
+  .grid.compact .it-won { font-size: 15px; }
+  .grid.compact .it-go { display: none; }
+  .search-head { margin-top: 20px; }
+  .empty { margin: 26px 0 10px; padding: 22px 16px; border-radius: 14px; background: var(--surface); border: 1px dashed var(--line); text-align: center; font-size: 12.5px; color: var(--muted); }
+
+  /* ── 안내 자료실 ───────────────────────────── */
+  .guides { margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--line); }
+  .guides-head h2 {
+    margin: 0; font-family: Jua, Pretendard, sans-serif; font-weight: 400; font-size: 18px; color: var(--text);
+  }
+  .guides-head span { display: block; margin-top: 2px; font-size: 11.5px; color: var(--muted); }
+  .guide-list { display: grid; grid-template-columns: 1fr; gap: 9px; margin-top: 11px; }
+  .guide {
+    display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 16px;
+    background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow);
+    text-decoration: none; color: inherit;
+  }
+  .guide:active { border-color: var(--mint); }
+  .guide img {
+    flex: 0 0 auto; width: 56px; height: 79px; object-fit: cover; object-position: top;
+    border-radius: 8px; border: 1px solid var(--line); background: #fff;
+  }
+  .guide-body { flex: 1 1 auto; min-width: 0; display: block; }
+  .guide-name { display: block; font-size: 14px; font-weight: 800; letter-spacing: -0.015em; color: var(--text); }
+  .guide-desc { display: block; margin-top: 2px; font-size: 11.5px; line-height: 1.4; color: var(--muted); }
+  .guide-open { display: inline-block; margin-top: 5px; font-size: 10.5px; font-weight: 800; color: var(--mint-text); }
+
+  /* ── 안내문 · 하단 문의 바 ─────────────────── */
+  .price-note { margin: 13px 0 0; font-size: 10.5px; line-height: 1.55; color: var(--muted); }
+  .price-note + .price-note { margin-top: 4px; }
+  .foot-tel { color: var(--text); text-decoration: none; font-weight: 800; }
+  .contact-bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+    background: var(--navbg); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    border-top: 1px solid var(--line);
+  }
+  .cb-inner { display: flex; gap: 8px; max-width: 1080px; margin: 0 auto; }
+  .cb {
+    flex: 1 1 0; display: flex; align-items: center; justify-content: center; gap: 6px;
+    height: 46px; border-radius: 13px; text-decoration: none; font-size: 14px;
+    font-weight: 800; letter-spacing: -0.015em;
+  }
+  .cb-tel { background: linear-gradient(150deg, #4be3cd 0%, #9ff0d8 100%); color: #04331f; }
+  .cb-sms { background: var(--chip-on-bg); color: var(--chip-on-text); }
+  @media (min-width: 720px) {
+    .tiles { grid-template-columns: repeat(4, 1fr); }
+    .grid.compact { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+    .guide-list { grid-template-columns: 1fr 1fr 1fr; }
+    .guide { align-items: flex-start; }
+  }
 </style>
 </head>
 <body>
@@ -580,25 +730,121 @@
   </svg>
 </header>
 
-<div class="chips-bar">
-  <div class="chips">
-    <a class="chip" href="#water">정수기</a>
-    <a class="chip" href="#ice">얼음정수기</a>
-    <a class="chip" href="#bed">매트리스·침실</a>
-    <a class="chip" href="#massage">안마·마사지</a>
-    <a class="chip" href="#air">공기·제습</a>
-    <a class="chip" href="#kitchen">주방가전</a>
-    <a class="chip" href="#bath">비데·욕실</a>
-    <a class="chip" href="#wellness">웰니스</a>
-    <a class="chip" href="#pkgs">베스트 패키지</a>
-    <a class="chip" href="#offers">패키지·할인</a>
+<div class="stick" id="stick">
+  <div class="stick-inner">
+    <form class="search" id="searchForm" role="search" autocomplete="off">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      <input id="q" type="search" inputmode="search" enterkeyhint="search" placeholder="제품명·모델명 검색 (예: 아이콘 3, AP-1726J)" aria-label="제품 검색">
+      <button type="button" id="qClear" aria-label="검색어 지우기" hidden>✕</button>
+    </form>
+
+    <div class="tabs-row" id="tabsRow" hidden>
+      <button class="back" id="backBtn" type="button">← 전체 제품군</button>
+      <div class="tabs" id="tabs" role="tablist">
+        <button class="tab is-on" type="button" data-tab="promo" role="tab">🔥 12월 행사</button>
+        <button class="tab" type="button" data-tab="water" role="tab">💧 정수기</button>
+        <button class="tab" type="button" data-tab="ice" role="tab">🧊 얼음정수기</button>
+        <button class="tab" type="button" data-tab="bed" role="tab">🛏️ 매트리스·프레임</button>
+        <button class="tab" type="button" data-tab="massage" role="tab">💆 안마의자</button>
+        <button class="tab" type="button" data-tab="air" role="tab">🌬️ 공기·제습</button>
+        <button class="tab" type="button" data-tab="kitchen" role="tab">🚿 주방·비데·로봇</button>
+        <button class="tab" type="button" data-tab="pkg" role="tab">🎁 패키지</button>
+        <button class="tab" type="button" data-tab="all" role="tab">전체</button>
+      </div>
+    </div>
+
+    <div class="ctrl" id="ctrl" hidden>
+      <button class="mini-btn" id="promoOnly" type="button" aria-pressed="false">🔥 행사만</button>
+      <span class="ctrl-label">💳 카드할인</span>
+      <div class="seg" id="discSeg" role="group" aria-label="제휴카드 예상 할인">
+        <button class="seg-btn is-on" type="button" data-d="0">없음</button>
+        <button class="seg-btn" type="button" data-d="13000">−1.3만</button>
+        <button class="seg-btn" type="button" data-d="18000">−1.8만</button>
+        <button class="seg-btn" type="button" data-d="30000">−3만</button>
+      </div>
+    </div>
   </div>
 </div>
 
 <main class="wrap">
 
+
+  <section id="homeView" class="view">
+    <p class="home-lead">제품군을 선택하거나, 제품명으로 바로 찾아보세요.</p>
+    <div class="tiles">
+        <button class="tile is-promo" type="button" data-go="promo"><span class="tile-emoji" aria-hidden="true">🔥</span><span class="tile-name">12월 행사 모아보기</span><span class="tile-count" data-count="promo"></span></button>
+        <button class="tile " type="button" data-go="water"><span class="tile-emoji" aria-hidden="true">💧</span><span class="tile-name">정수기</span><span class="tile-count" data-count="water"></span></button>
+        <button class="tile " type="button" data-go="ice"><span class="tile-emoji" aria-hidden="true">🧊</span><span class="tile-name">얼음정수기</span><span class="tile-count" data-count="ice"></span></button>
+        <button class="tile " type="button" data-go="bed"><span class="tile-emoji" aria-hidden="true">🛏️</span><span class="tile-name">매트리스·프레임</span><span class="tile-count" data-count="bed"></span></button>
+        <button class="tile " type="button" data-go="massage"><span class="tile-emoji" aria-hidden="true">💆</span><span class="tile-name">안마의자·마사지</span><span class="tile-count" data-count="massage"></span></button>
+        <button class="tile " type="button" data-go="air"><span class="tile-emoji" aria-hidden="true">🌬️</span><span class="tile-name">공기·제습</span><span class="tile-count" data-count="air"></span></button>
+        <button class="tile " type="button" data-go="kitchen"><span class="tile-emoji" aria-hidden="true">🚿</span><span class="tile-name">비데·주방·기타</span><span class="tile-count" data-count="kitchen"></span></button>
+        <button class="tile " type="button" data-go="pkg"><span class="tile-emoji" aria-hidden="true">🎁</span><span class="tile-name">베스트 케어 패키지</span><span class="tile-count" data-count="pkg"></span></button>
+    </div>
+    <p class="price-note">표기 요금은 2026년 12월 기준 기본 약정 최저가(약정·관리유형·사이즈별 상이)이며, 제휴카드·코라솔 결합 시 추가 할인됩니다.</p>
+    <p class="price-note" id="discNote" hidden>카드 할인은 예상치입니다. 전월 실적·카드사·프로모션 회차에 따라 실제 청구할인은 달라질 수 있습니다(0원 면제 회차 제외).</p>
+
+    <section class="guides">
+      <div class="guides-head">
+        <h2>📄 고객 안내 자료실</h2>
+        <span>상담 때 함께 보는 A4 자료입니다.</span>
+      </div>
+      <div class="guide-list">
+        <a class="guide" href="https://coway-doctor.github.io/coway/guides/visit-guide-A4.pdf" target="_blank" rel="noopener">
+          <img src="guides/visit-guide-A4.png" alt="12월 맞춤 할인 안내문 미리보기" loading="lazy">
+          <span class="guide-body">
+            <span class="guide-name">12월 맞춤 할인 안내문</span>
+            <span class="guide-desc">방문 케어 · 렌탈 혜택 한 장 정리</span>
+            <span class="guide-open">PDF 열기</span>
+          </span>
+        </a>
+        <a class="guide" href="https://coway-doctor.github.io/coway/guides/bed-care-A4.pdf" target="_blank" rel="noopener">
+          <img src="guides/bed-care-A4.png" alt="침대·매트리스 관리 가이드 미리보기" loading="lazy">
+          <span class="guide-body">
+            <span class="guide-name">침대·매트리스 관리 가이드</span>
+            <span class="guide-desc">매트리스·프레임 관리와 자가 점검</span>
+            <span class="guide-open">PDF 열기</span>
+          </span>
+        </a>
+        <a class="guide" href="https://coway-doctor.github.io/coway/guides/air-care-A4.pdf" target="_blank" rel="noopener">
+          <img src="guides/air-care-A4.png" alt="우리 집 실내 공기 관리 가이드 미리보기" loading="lazy">
+          <span class="guide-body">
+            <span class="guide-name">우리 집 실내 공기 관리 가이드</span>
+            <span class="guide-desc">환기 · 주방 공기 · 공간별 루틴</span>
+            <span class="guide-open">PDF 열기</span>
+          </span>
+        </a>
+      </div>
+    </section>
+  </section>
+
+  <section id="searchView" class="view" hidden>
+    <div class="sec-head search-head">
+      <div>
+        <h2 id="searchTitle">검색 결과</h2>
+        <span class="sec-note" id="searchNote"></span>
+      </div>
+      <span class="sec-count" id="searchCount"></span>
+    </div>
+    <div class="grid" id="searchGrid"></div>
+    <p class="empty" id="searchEmpty" hidden>일치하는 제품이 없습니다. 제품명이나 모델명을 다시 확인해 주세요.</p>
+  </section>
+
+  <section id="detailView" class="view" hidden>
+    <section class="sec" id="promo" data-tab="promo">
+      <div class="sec-head">
+        <span class="sec-icon sec-emoji" aria-hidden="true">🔥</span>
+        <div>
+          <h2>12월 행사 모아보기</h2>
+          <span class="sec-note">만원의 행복 · 반값의 행복 · 24개월 힐링</span>
+        </div>
+        <span class="sec-count" id="promoCount">0종</span>
+      </div>
+      <div class="grid compact" id="promoGrid"></div>
+    </section>
+
   <!-- 정수기 -->
-  <section class="sec" id="water">
+  <section class="sec" id="water" data-tab="water">
     <div class="sec-head">
       <span class="sec-icon" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -613,60 +859,202 @@
       <span class="sec-count">7종</span>
     </div>
     <div class="grid">
-      <a class="item" href="https://cowayshare.onelink.me/0RpM/llc6ce6j">
+      <a class="item" href="https://cowayshare.onelink.me/0RpM/llc6ce6j" data-tab="water" data-label="정수기" data-name="아이콘 정수기 2" data-code="CHP-7211N_V2" data-price="27900" data-promo="1" data-promo-price="10000" data-promo-months="12">
         <span class="it-body">
           <span class="it-head"><span class="it-name">아이콘 정수기 2</span></span>
           <span class="it-desc">실속형 기본 직수 정수기</span>
+          <span class="it-price">
+            <span class="it-won">월 10,000원</span>
+            <span class="it-promo">12개월 월 1만원</span>
+            <span class="it-after">13개월차부터 월 27,900원~</span>
+          </span>
         </span>
         <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
       </a>
-      <a class="item" href="https://cowayshare.onelink.me/0RpM/pk6cntxr">
+      <a class="item" href="https://cowayshare.onelink.me/0RpM/pk6cntxr" data-tab="water" data-label="정수기" data-name="아이콘 정수기 3" data-code="CHP-7220N" data-price="28900" data-promo="1" data-promo-price="10000" data-promo-months="12">
         <span class="it-body">
           <span class="it-head"><span class="it-name">아이콘 정수기 3</span></span>
           <span class="it-desc">얇고 깔끔한 인기 직수 정수기</span>
+          <span class="it-price">
+            <span class="it-won">월 10,000원</span>
+            <span class="it-promo">12개월 월 1만원</span>
+            <span class="it-after">13개월차부터 월 28,900원~</span>
+          </span>
         </span>
         <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
       </a>
-      <a class="item" href="https://cowayshare.onelink.me/0RpM/v1h4wle5">
+      <a class="item" href="https://cowayshare.onelink.me/0RpM/v1h4wle5" data-tab="water" data-label="정수기" data-name="아이콘 프로 정수기" data-code="CHP-7212N" data-price="29900" data-promo="1" data-promo-price="15000" data-promo-months="12">
         <span class="it-body">
           <span class="it-head"><span class="it-name">아이콘 프로 정수기</span><span class="it-code">CHP-7212N</span></span>
           <span class="it-desc">정수·온수 한 대로, 주방 대표 모델</span>
+          <span class="it-price">
+            <span class="it-won">월 15,000원</span>
+            <span class="it-promo">12개월 반값</span>
+            <span class="it-after">13개월차부터 월 29,900원~</span>
+          </span>
         </span>
         <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
       </a>
-      <a class="item" href="https://cowayshare.onelink.me/0RpM/uo2te29j">
+      <a class="item" href="https://cowayshare.onelink.me/0RpM/uo2te29j" data-tab="water" data-label="정수기" data-name="엘리트 빌트인 정수기" data-code="CHP-1111N" data-price="30900" data-promo="0">
         <span class="it-body">
           <span class="it-head"><span class="it-name">엘리트 빌트인 정수기</span><span class="it-code">CHP-1111N / CHP-1112N</span></span>
           <span class="it-desc">주방 가구에 매립하는 프리미엄</span>
+          <span class="it-price">
+            <span class="it-won">월 30,900원~</span>
+          </span>
         </span>
         <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
       </a>
-      <a class="item" href="https://cowayshare.onelink.me/0RpM/2j46yw4p">
+      <a class="item" href="https://cowayshare.onelink.me/0RpM/2j46yw4p" data-tab="water" data-label="정수기" data-name="스위치 정수기" data-code="P-2200N" data-price="15900" data-promo="0">
         <span class="it-body">
           <span class="it-head"><span class="it-name">스위치 정수기</span><span class="it-code">P-2200N</span></span>
           <span class="it-desc">돌려서 고르는 간편한 조작</span>
+          <span class="it-price">
+            <span class="it-won">월 15,900원~</span>
+          </span>
         </span>
         <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
       </a>
-      <a class="item" href="https://cowayshare.onelink.me/0RpM/yz1f0h7z">
+      <a class="item" href="https://cowayshare.onelink.me/0RpM/yz1f0h7z" data-tab="water" data-label="정수기" data-name="나노직수 정수기 미니" data-code="P-350N" data-price="15900" data-promo="1" data-promo-price="8000" data-promo-months="3">
         <span class="it-body">
           <span class="it-head"><span class="it-name">나노직수 정수기 미니</span><span class="it-code">P-350N</span></span>
           <span class="it-desc">원룸·작은 주방을 위한 초소형</span>
+          <span class="it-price">
+            <span class="it-won">월 8,000원</span>
+            <span class="it-promo">첫 주문 시 3개월 반값</span>
+            <span class="it-after">4개월차부터 월 15,900원~</span>
+          </span>
         </span>
         <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
       </a>
-      <a class="item" href="https://cowayshare.onelink.me/0RpM/5zxicn90">
+      <a class="item" href="https://cowayshare.onelink.me/0RpM/5zxicn90" data-tab="water" data-label="정수기" data-name="워터 스탠드 12 플러스" data-code="CHP-5730L" data-price="28400" data-promo="1" data-promo-price="14200" data-promo-months="12">
         <span class="it-body">
           <span class="it-head"><span class="it-name">워터 스탠드 12 플러스</span></span>
           <span class="it-desc">사무실·매장용 스탠드 대용량</span>
+          <span class="it-price">
+            <span class="it-won">월 14,200원</span>
+            <span class="it-promo">12개월 반값</span>
+            <span class="it-after">13개월차부터 월 28,400원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </section>
+  <section class="sec" id="more-water" data-tab="water">
+    <div class="sec-head">
+      <span class="sec-icon sec-emoji" aria-hidden="true">💧</span>
+      <div>
+        <h2>정수기 · 전체 모델</h2>
+        <span class="sec-note">직수 · 빌트인 · 스탠드 · 링크 없는 모델은 문자로 견적 문의</span>
+      </div>
+      <span class="sec-count">9종</span>
+    </div>
+    <div class="grid">
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EB%85%B8%EB%B8%94%20%EB%B9%8C%ED%8A%B8%EC%9D%B8%20%EC%A0%95%EC%88%98%EA%B8%B0%20%28CHP-3140N%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="water" data-label="정수기" data-name="노블 빌트인 정수기" data-code="CHP-3140N" data-price="36400" data-promo="1" data-promo-price="18200" data-promo-months="12">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">노블 빌트인 정수기</span><span class="it-code">CHP-3140N</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">언더싱크 모션 파우셋</span>
+          <span class="it-price">
+            <span class="it-won">월 18,200원</span>
+            <span class="it-promo">12개월 반값</span>
+            <span class="it-after">13개월차부터 월 36,400원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EB%85%B8%EB%B8%94%20%EC%A0%95%EC%88%98%EA%B8%B0%20RO%20%28CHP-8310L%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="water" data-label="정수기" data-name="노블 정수기 RO" data-code="CHP-8310L" data-price="33400" data-promo="1" data-promo-price="16700" data-promo-months="12">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">노블 정수기 RO</span><span class="it-code">CHP-8310L</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">깐깐한 RO필터 스마트진단</span>
+          <span class="it-price">
+            <span class="it-won">월 16,700원</span>
+            <span class="it-promo">12개월 반값</span>
+            <span class="it-after">13개월차부터 월 33,400원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EB%85%B8%EB%B8%94%20%EC%A0%95%EC%88%98%EA%B8%B0%20%EC%84%B8%EB%A1%9C%20%2F%20%EA%B0%80%EB%A1%9C%20%28CHP-8200N%20%2F%208210N%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="water" data-label="정수기" data-name="노블 정수기 세로 / 가로" data-code="CHP-8200N / 8210N" data-price="36400" data-promo="1" data-promo-price="18200" data-promo-months="12">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">노블 정수기 세로 / 가로</span><span class="it-code">CHP-8200N / 8210N</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">모션 파우셋 직수</span>
+          <span class="it-price">
+            <span class="it-won">월 18,200원</span>
+            <span class="it-promo">12개월 반값</span>
+            <span class="it-after">13개월차부터 월 36,400원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EC%97%98%EB%A6%AC%ED%8A%B8%20%EC%A0%95%EC%88%98%EA%B8%B0%20%28CHP-6340L%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="water" data-label="정수기" data-name="엘리트 정수기" data-code="CHP-6340L" data-price="30900" data-promo="0">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">엘리트 정수기</span><span class="it-code">CHP-6340L</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">RO필터·지하수 설치 가능</span>
+          <span class="it-price">
+            <span class="it-won">월 30,900원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EC%9D%BC%EB%B0%98%20%EC%A0%95%EC%88%98%EA%B8%B0%20%28P-6320L%29%20%28P-6320L%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="water" data-label="정수기" data-name="일반 정수기 (P-6320L)" data-code="P-6320L" data-price="20900" data-promo="0">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">일반 정수기 (P-6320L)</span><span class="it-code">P-6320L</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">넉넉한 5.0L 일반형</span>
+          <span class="it-price">
+            <span class="it-won">월 20,900원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EC%8A%A4%EC%9C%84%EC%B9%98%20%EB%B9%8C%ED%8A%B8%EC%9D%B8%20%EC%A0%95%EC%88%98%EA%B8%B0%20%28P-2210N%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="water" data-label="정수기" data-name="스위치 빌트인 정수기" data-code="P-2210N" data-price="16900" data-promo="0">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">스위치 빌트인 정수기</span><span class="it-code">P-2210N</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">무전원 11cm 빌트인 호환</span>
+          <span class="it-price">
+            <span class="it-won">월 16,900원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EC%9B%8C%ED%84%B0%20%EC%8A%A4%ED%83%A0%EB%93%9C%2033%20%28CHP-700L%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="water" data-label="정수기" data-name="워터 스탠드 33" data-code="CHP-700L" data-price="60100" data-promo="0">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">워터 스탠드 33</span><span class="it-code">CHP-700L</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">33.5L 최대 용량 업소용</span>
+          <span class="it-price">
+            <span class="it-won">월 60,100원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EC%9B%8C%ED%84%B0%20%EC%8A%A4%ED%83%A0%EB%93%9C%20%EB%8C%80%EC%9A%A9%EB%9F%89%20%28CHP-5700R%29%20%28CHP-5700R%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="water" data-label="정수기" data-name="워터 스탠드 대용량 (CHP-5700R)" data-code="CHP-5700R" data-price="51900" data-promo="0">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">워터 스탠드 대용량 (CHP-5700R)</span><span class="it-code">CHP-5700R</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">다중이용시설 대용량</span>
+          <span class="it-price">
+            <span class="it-won">월 51,900원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EC%9B%8C%ED%84%B0%20%EC%8A%A4%ED%83%A0%EB%93%9C%2021%20%28CHP-5720L%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="water" data-label="정수기" data-name="워터 스탠드 21" data-code="CHP-5720L" data-price="44900" data-promo="1" data-promo-price="22400" data-promo-months="12">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">워터 스탠드 21</span><span class="it-code">CHP-5720L</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">21.1L 대용량 스탠드</span>
+          <span class="it-price">
+            <span class="it-won">월 22,400원</span>
+            <span class="it-promo">12개월 반값</span>
+            <span class="it-after">13개월차부터 월 44,900원~</span>
+          </span>
         </span>
         <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
       </a>
     </div>
   </section>
 
+
   <!-- 얼음정수기 -->
-  <section class="sec" id="ice">
+  <section class="sec" id="ice" data-tab="ice">
     <div class="sec-head">
       <span class="sec-icon" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -681,74 +1069,154 @@
       <span class="sec-count">9종</span>
     </div>
     <div class="grid">
-      <a class="item" href="https://cowayshare.onelink.me/0RpM/421ew853">
+      <a class="item" href="https://cowayshare.onelink.me/0RpM/421ew853" data-tab="ice" data-label="얼음정수기" data-name="아이콘 얼음정수기 오리지널" data-code="CPI-7400N" data-price="41400" data-promo="1" data-promo-price="20700" data-promo-months="12">
         <span class="it-body">
           <span class="it-head"><span class="it-name">아이콘 얼음정수기 오리지널</span><span class="it-code">CPI-7400N / CHPI-7400N</span></span>
           <span class="it-desc">얼음·정수 기본형, 무난한 선택</span>
+          <span class="it-price">
+            <span class="it-won">월 20,700원</span>
+            <span class="it-promo">12개월 반값</span>
+            <span class="it-after">13개월차부터 월 41,400원~</span>
+          </span>
         </span>
         <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
       </a>
-      <a class="item" href="https://cowayshare.onelink.me/0RpM/8bqou74j">
+      <a class="item" href="https://cowayshare.onelink.me/0RpM/8bqou74j" data-tab="ice" data-label="얼음정수기" data-name="아이콘 얼음정수기 미니" data-code="CHPI-7430N" data-price="40900" data-promo="1" data-promo-price="20400" data-promo-months="12">
         <span class="it-body">
           <span class="it-head"><span class="it-name">아이콘 얼음정수기 미니</span><span class="it-code">CHPI-7430N</span></span>
           <span class="it-desc">공간 아끼는 소형 얼음정수기</span>
+          <span class="it-price">
+            <span class="it-won">월 20,400원</span>
+            <span class="it-promo">12개월 반값</span>
+            <span class="it-after">13개월차부터 월 40,900원~</span>
+          </span>
         </span>
         <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
       </a>
-      <a class="item" href="https://cowayshare.onelink.me/0RpM/s46l214j">
+      <a class="item" href="https://cowayshare.onelink.me/0RpM/s46l214j" data-tab="ice" data-label="얼음정수기" data-name="아이콘 얼음정수기 스탠다드" data-code="CHPI-7410N" data-price="45900" data-promo="1" data-promo-price="23000" data-promo-months="12">
         <span class="it-body">
           <span class="it-head"><span class="it-name">아이콘 얼음정수기 스탠다드</span><span class="it-code">CPI-7410N / CHPI-7410N</span></span>
           <span class="it-desc">얼음 넉넉, 4인 가구에 무난</span>
+          <span class="it-price">
+            <span class="it-won">월 23,000원</span>
+            <span class="it-promo">12개월 반값</span>
+            <span class="it-after">13개월차부터 월 45,900원~</span>
+          </span>
         </span>
         <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
       </a>
-      <a class="item" href="https://cowayshare.onelink.me/0RpM/pv8juf61">
+      <a class="item" href="https://cowayshare.onelink.me/0RpM/pv8juf61" data-tab="ice" data-label="얼음정수기" data-name="아이콘 얼음정수기 맥스" data-code="CHPI-7420N" data-price="48900" data-promo="1" data-promo-price="24400" data-promo-months="12">
         <span class="it-body">
           <span class="it-head"><span class="it-name">아이콘 얼음정수기 맥스</span><span class="it-code">CHPI-7420N</span></span>
           <span class="it-desc">대용량 얼음, 손님 잦은 집·매장</span>
+          <span class="it-price">
+            <span class="it-won">월 24,400원</span>
+            <span class="it-promo">12개월 반값</span>
+            <span class="it-after">13개월차부터 월 48,900원~</span>
+          </span>
         </span>
         <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
       </a>
-      <a class="item" href="https://cowayshare.onelink.me/0RpM/a1v0gsg4">
+      <a class="item" href="https://cowayshare.onelink.me/0RpM/a1v0gsg4" data-tab="ice" data-label="얼음정수기" data-name="카페 얼음정수기" data-code="CHPCI-8400N" data-price="53900" data-promo="0">
         <span class="it-body">
           <span class="it-head"><span class="it-name">카페 얼음정수기</span><span class="it-code">CHPCI-8400N_WT</span></span>
           <span class="it-desc">카페 감성 디자인, 거실 인테리어</span>
+          <span class="it-price">
+            <span class="it-won">월 53,900원~</span>
+          </span>
         </span>
         <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
       </a>
-      <a class="item" href="https://cowayshare.onelink.me/0RpM/sx59mddz">
+      <a class="item" href="https://cowayshare.onelink.me/0RpM/sx59mddz" data-tab="ice" data-label="얼음정수기" data-name="AIS(아이스) 3.0 스파클링" data-code="CPSI-8510L" data-price="48900" data-promo="1" data-promo-price="24400" data-promo-months="12">
         <span class="it-body">
           <span class="it-head"><span class="it-name">AIS(아이스) 3.0 스파클링</span><span class="it-code">CPSI-8510L</span></span>
           <span class="it-desc">탄산수까지 나오는 스파클링</span>
+          <span class="it-price">
+            <span class="it-won">월 24,400원</span>
+            <span class="it-promo">12개월 반값</span>
+            <span class="it-after">13개월차부터 월 48,900원~</span>
+          </span>
         </span>
         <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
       </a>
-      <a class="item" href="https://cowayshare.onelink.me/0RpM/0o91pw64">
+      <a class="item" href="https://cowayshare.onelink.me/0RpM/0o91pw64" data-tab="ice" data-label="얼음정수기" data-name="아이스 스탠드 3.0" data-code="CHPI-5820L" data-price="53400" data-promo="1" data-promo-price="26700" data-promo-months="12">
         <span class="it-body">
           <span class="it-head"><span class="it-name">아이스 스탠드 3.0</span><span class="it-code">CHPI-5820L</span></span>
           <span class="it-desc">스탠드형 얼음정수기</span>
+          <span class="it-price">
+            <span class="it-won">월 26,700원</span>
+            <span class="it-promo">12개월 반값</span>
+            <span class="it-after">13개월차부터 월 53,400원~</span>
+          </span>
         </span>
         <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
       </a>
-      <a class="item" href="https://cowayshare.onelink.me/0RpM/7birhwg0">
+      <a class="item" href="https://cowayshare.onelink.me/0RpM/7birhwg0" data-tab="ice" data-label="얼음정수기" data-name="아이스 스탠드 5.2" data-code="CHPI-5830L" data-price="58900" data-promo="1" data-promo-price="29400" data-promo-months="12">
         <span class="it-body">
           <span class="it-head"><span class="it-name">아이스 스탠드 5.2</span><span class="it-code">CHPI-5830L</span></span>
           <span class="it-desc">더 큰 용량의 스탠드형</span>
+          <span class="it-price">
+            <span class="it-won">월 29,400원</span>
+            <span class="it-promo">12개월 반값</span>
+            <span class="it-after">13개월차부터 월 58,900원~</span>
+          </span>
         </span>
         <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
       </a>
-      <a class="item" href="https://cowayshare.onelink.me/0RpM/7z7a153y">
+      <a class="item" href="https://cowayshare.onelink.me/0RpM/7z7a153y" data-tab="ice" data-label="얼음정수기" data-name="엘리트 얼음정수기 RO" data-code="CHPI-7521L" data-price="40400" data-promo="1" data-promo-price="20200" data-promo-months="12">
         <span class="it-body">
           <span class="it-head"><span class="it-name">엘리트 얼음정수기 RO</span><span class="it-code">CHPI-7521L</span></span>
           <span class="it-desc">RO 정수 방식 프리미엄</span>
+          <span class="it-price">
+            <span class="it-won">월 20,200원</span>
+            <span class="it-promo">12개월 반값</span>
+            <span class="it-after">13개월차부터 월 40,400원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </section>
+  <section class="sec" id="more-ice" data-tab="ice">
+    <div class="sec-head">
+      <span class="sec-icon sec-emoji" aria-hidden="true">🧊</span>
+      <div>
+        <h2>얼음정수기 · 전체 모델</h2>
+        <span class="sec-note">얼음 · 스파클링 · 스탠드 · 링크 없는 모델은 문자로 견적 문의</span>
+      </div>
+      <span class="sec-count">2종</span>
+    </div>
+    <div class="grid">
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20AIS%28%EC%95%84%EC%9D%B4%EC%8A%A4%29%203.0%20%28CHPI-7511L%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="ice" data-label="얼음정수기" data-name="AIS(아이스) 3.0" data-code="CHPI-7511L" data-price="42400" data-promo="1" data-promo-price="21200" data-promo-months="12">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">AIS(아이스) 3.0</span><span class="it-code">CHPI-7511L</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">스텐·UV케어 얼음정수기</span>
+          <span class="it-price">
+            <span class="it-won">월 21,200원</span>
+            <span class="it-promo">12개월 반값</span>
+            <span class="it-after">13개월차부터 월 42,400원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EC%95%84%EC%9D%B4%EC%8A%A4%20%EC%8A%A4%ED%83%A0%EB%93%9C%201.0%20%28CHPI-620L%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="ice" data-label="얼음정수기" data-name="아이스 스탠드 1.0" data-code="CHPI-620L" data-price="48900" data-promo="1" data-promo-price="24400" data-promo-months="12">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">아이스 스탠드 1.0</span><span class="it-code">CHPI-620L</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">실속형 스탠드 얼음</span>
+          <span class="it-price">
+            <span class="it-won">월 24,400원</span>
+            <span class="it-promo">12개월 반값</span>
+            <span class="it-after">13개월차부터 월 48,900원~</span>
+          </span>
         </span>
         <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
       </a>
     </div>
   </section>
 
+
   <!-- 매트리스 -->
-  <section class="sec" id="bed">
+  <section class="sec" id="bed" data-tab="bed">
     <div class="sec-head">
       <span class="sec-icon" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -764,81 +1232,458 @@
       <span class="sec-count">10종</span>
     </div>
     <div class="grid">
-      <a class="item" href="https://cowayshare.onelink.me/0RpM/i1o1n2lx">
+      <a class="item" href="https://cowayshare.onelink.me/0RpM/i1o1n2lx" data-tab="bed" data-label="매트리스" data-name="BEREX 모디 매트리스 (슈퍼싱글)" data-code="CMSS-SE02M" data-price="18900" data-promo="1" data-promo-price="10000" data-promo-months="24">
         <span class="it-body">
-          <span class="it-head"><span class="it-name">BEREX 모디 매트리스</span><span class="it-code">CMSS-SE02M</span></span>
+          <span class="it-head"><span class="it-name">BEREX 모디 매트리스 (슈퍼싱글)</span><span class="it-code">CMSS-SE02M</span></span>
           <span class="it-desc">포근한 쿠션감의 기본 매트리스</span>
+          <span class="it-price">
+            <span class="it-won">월 10,000원</span>
+            <span class="it-promo">24개월 월 1만원</span>
+            <span class="it-after">25개월차부터 월 18,900원~</span>
+          </span>
         </span>
         <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
       </a>
-      <a class="item" href="https://cowayshare.onelink.me/0RpM/1k2om3ph">
+      <a class="item" href="https://cowayshare.onelink.me/0RpM/1k2om3ph" data-tab="bed" data-label="매트리스" data-name="BEREX 엘리트 매트리스 (퀸)" data-code="CMQ-ST01EH" data-price="21900" data-promo="0">
         <span class="it-body">
-          <span class="it-head"><span class="it-name">BEREX 엘리트 매트리스</span></span>
+          <span class="it-head"><span class="it-name">BEREX 엘리트 매트리스 (퀸)</span></span>
           <span class="it-desc">탄탄한 지지력의 상위 라인</span>
+          <span class="it-price">
+            <span class="it-won">월 21,900원~</span>
+          </span>
         </span>
         <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
       </a>
-      <a class="item" href="https://cowayshare.onelink.me/0RpM/o2j49lt6">
+      <a class="item" href="https://cowayshare.onelink.me/0RpM/o2j49lt6" data-tab="bed" data-label="매트리스" data-name="BEREX 루네어 매트리스 (퀸)" data-code="CMQ-SE01" data-price="25900" data-promo="1" data-promo-price="10000" data-promo-months="24">
         <span class="it-body">
-          <span class="it-head"><span class="it-name">BEREX 루네어 매트리스</span></span>
+          <span class="it-head"><span class="it-name">BEREX 루네어 매트리스 (퀸)</span></span>
           <span class="it-desc">구름처럼 부드러운 쿠션감</span>
+          <span class="it-price">
+            <span class="it-won">월 10,000원</span>
+            <span class="it-promo">24개월 월 1만원</span>
+            <span class="it-after">25개월차부터 월 25,900원~</span>
+          </span>
         </span>
         <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
       </a>
-      <a class="item" href="https://cowayshare.onelink.me/0RpM/krc1nqb8">
+      <a class="item" href="https://cowayshare.onelink.me/0RpM/krc1nqb8" data-tab="bed" data-label="매트리스" data-name="BEREX 시그니처 파이어쉴드 매트리스 슬립 싱크" data-code="CMQ-SP02SD" data-price="72900" data-promo="1" data-promo-price="10000" data-promo-months="24">
         <span class="it-body">
           <span class="it-head"><span class="it-name">BEREX 시그니처 파이어쉴드 매트리스 슬립 싱크</span><span class="it-code">CMQ-SP02SD / CMSS-SP02SD</span></span>
           <span class="it-desc">불에 강한 소재 + 슬립 싱크</span>
+          <span class="it-price">
+            <span class="it-won">월 10,000원</span>
+            <span class="it-promo">24개월 월 1만원</span>
+            <span class="it-after">25개월차부터 월 72,900원~</span>
+          </span>
         </span>
         <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
       </a>
-      <a class="item" href="https://cowayshare.onelink.me/0RpM/uxlvyotu">
+      <a class="item" href="https://cowayshare.onelink.me/0RpM/uxlvyotu" data-tab="bed" data-label="매트리스" data-name="BEREX 스마트 매트리스 S6+ 슬립 싱크 (슈퍼싱글)" data-code="CMSS-AS04SD" data-price="76900" data-promo="1" data-promo-price="10000" data-promo-months="24">
         <span class="it-body">
-          <span class="it-head"><span class="it-name">BEREX 스마트 매트리스 S6+ 슬립 싱크</span><span class="it-code">CMSS-AS04SD_BG</span></span>
+          <span class="it-head"><span class="it-name">BEREX 스마트 매트리스 S6+ 슬립 싱크 (슈퍼싱글)</span><span class="it-code">CMSS-AS04SD_BG</span></span>
           <span class="it-desc">자세에 맞춰 조정되는 스마트 매트리스</span>
+          <span class="it-price">
+            <span class="it-won">월 10,000원</span>
+            <span class="it-promo">24개월 월 1만원</span>
+            <span class="it-after">25개월차부터 월 76,900원~</span>
+          </span>
         </span>
         <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
       </a>
-      <a class="item" href="https://cowayshare.onelink.me/0RpM/ct2fuvku">
+      <a class="item" href="https://cowayshare.onelink.me/0RpM/ct2fuvku" data-tab="bed" data-label="매트리스" data-name="BEREX M시리즈 안마매트리스" data-code="CMMSS/R-M01" data-price="146400" data-promo="0">
         <span class="it-body">
           <span class="it-head"><span class="it-name">BEREX M시리즈 안마매트리스</span><span class="it-code">CMMGK-M01M/R01M 등</span></span>
           <span class="it-desc">안마 기능까지 갖춘 매트리스</span>
+          <span class="it-price">
+            <span class="it-won">월 146,400원~</span>
+          </span>
         </span>
         <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
       </a>
-      <a class="item" href="https://cowayshare.onelink.me/0RpM/1z1stbc4">
+      <a class="item" href="https://cowayshare.onelink.me/0RpM/1z1stbc4" data-tab="bed" data-label="파운데이션" data-name="BEREX 모던 파운데이션 (퀸)" data-code="CFQ-F04" data-price="12500" data-promo="0">
         <span class="it-body">
-          <span class="it-head"><span class="it-name">BEREX 모던 파운데이션</span></span>
+          <span class="it-head"><span class="it-name">BEREX 모던 파운데이션 (퀸)</span></span>
           <span class="it-desc">매트리스 받침 기본형</span>
+          <span class="it-price">
+            <span class="it-won">월 12,500원~</span>
+          </span>
         </span>
         <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
       </a>
-      <a class="item" href="https://cowayshare.onelink.me/0RpM/rhxchnim">
+      <a class="item" href="https://cowayshare.onelink.me/0RpM/rhxchnim" data-tab="bed" data-label="파운데이션" data-name="BEREX 모던 플러스 파운데이션 (슈퍼싱글)" data-code="CFSS-F05" data-price="14300" data-promo="0">
         <span class="it-body">
-          <span class="it-head"><span class="it-name">BEREX 모던 플러스 파운데이션</span><span class="it-code">CFSS-F05_BG</span></span>
+          <span class="it-head"><span class="it-name">BEREX 모던 플러스 파운데이션 (슈퍼싱글)</span><span class="it-code">CFSS-F05_BG</span></span>
           <span class="it-desc">높이·수납까지 챙긴 플러스형</span>
+          <span class="it-price">
+            <span class="it-won">월 14,300원~</span>
+          </span>
         </span>
         <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
       </a>
-      <a class="item" href="https://cowayshare.onelink.me/0RpM/furnqtyo">
+      <a class="item" href="https://cowayshare.onelink.me/0RpM/furnqtyo" data-tab="bed" data-label="프레임" data-name="BEREX 코지 프레임 (퀸)" data-code="CFQ-TM13" data-price="17000" data-promo="1" data-promo-price="10000" data-promo-months="24">
         <span class="it-body">
-          <span class="it-head"><span class="it-name">BEREX 코지 프레임</span></span>
+          <span class="it-head"><span class="it-name">BEREX 코지 프레임 (퀸)</span></span>
           <span class="it-desc">포근한 톤의 침실 프레임</span>
+          <span class="it-price">
+            <span class="it-won">월 10,000원</span>
+            <span class="it-promo">24개월 월 1만원</span>
+            <span class="it-after">25개월차부터 월 17,000원~</span>
+          </span>
         </span>
         <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
       </a>
-      <a class="item" href="https://cowayshare.onelink.me/0RpM/8gk8j9lo">
+      <a class="item" href="https://cowayshare.onelink.me/0RpM/8gk8j9lo" data-tab="bed" data-label="프레임" data-name="BEREX 우디 프레임 (퀸)" data-code="CFQ-TM11_NT" data-price="16100" data-promo="0">
         <span class="it-body">
-          <span class="it-head"><span class="it-name">BEREX 우디 프레임</span><span class="it-code">CFQ-TM11_NT</span></span>
+          <span class="it-head"><span class="it-name">BEREX 우디 프레임 (퀸)</span><span class="it-code">CFQ-TM11_NT</span></span>
           <span class="it-desc">우드 감성 침대 프레임</span>
+          <span class="it-price">
+            <span class="it-won">월 16,100원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </section>
+  <section class="sec" id="more-bed" data-tab="bed">
+    <div class="sec-head">
+      <span class="sec-icon sec-emoji" aria-hidden="true">🛏️</span>
+      <div>
+        <h2>매트리스·프레임 · 전체 모델</h2>
+        <span class="sec-note">비렉스 매트리스 · 모션베드 · 프레임 · 링크 없는 모델은 문자로 견적 문의</span>
+      </div>
+      <span class="sec-count">29종</span>
+    </div>
+    <div class="grid">
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20BEREX%20R7%20%EC%8A%A4%ED%8A%B8%EB%A0%88%EC%B9%AD%20%EB%AA%A8%EC%85%98%EB%B2%A0%EB%93%9C%20%28%EC%8B%B1%EA%B8%80%29%20%28CFSS-EM07%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="bed" data-label="매트리스" data-name="BEREX R7 스트레칭 모션베드 (싱글)" data-code="CFSS-EM07" data-price="110520" data-promo="0">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">BEREX R7 스트레칭 모션베드 (싱글)</span><span class="it-code">CFSS-EM07</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">스트레칭+각도조절 최상위</span>
+          <span class="it-price">
+            <span class="it-won">월 110,520원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20BEREX%20R5%20%EC%8A%A4%ED%8A%B8%EB%A0%88%EC%B9%AD%20%EB%B2%A0%EB%93%9C%20%28%EC%8B%B1%EA%B8%80%29%20%28CFSS-EM05%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="bed" data-label="매트리스" data-name="BEREX R5 스트레칭 베드 (싱글)" data-code="CFSS-EM05" data-price="99720" data-promo="0">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">BEREX R5 스트레칭 베드 (싱글)</span><span class="it-code">CFSS-EM05</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">스트레칭+안마 모션</span>
+          <span class="it-price">
+            <span class="it-won">월 99,720원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20BEREX%20R3%20%EB%AA%A8%EC%85%98%EB%B2%A0%EB%93%9C%20%28%EC%8B%B1%EA%B8%80%29%20%28CFSS-EM03%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="bed" data-label="매트리스" data-name="BEREX R3 모션베드 (싱글)" data-code="CFSS-EM03" data-price="89820" data-promo="0">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">BEREX R3 모션베드 (싱글)</span><span class="it-code">CFSS-EM03</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">상체·하체 각도 조절</span>
+          <span class="it-price">
+            <span class="it-won">월 89,820원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20BEREX%20%EC%8A%A4%EB%A7%88%ED%8A%B8%20S8%2B%20%EC%8A%AC%EB%A6%BD%EC%8B%B1%ED%81%AC%20%28Q%29%20%28CMQ-AS05SD%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="bed" data-label="매트리스" data-name="BEREX 스마트 S8+ 슬립싱크 (Q)" data-code="CMQ-AS05SD" data-price="112900" data-promo="1" data-promo-price="10000" data-promo-months="24">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">BEREX 스마트 S8+ 슬립싱크 (Q)</span><span class="it-code">CMQ-AS05SD</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">스마트+수면측정 최상위</span>
+          <span class="it-price">
+            <span class="it-won">월 10,000원</span>
+            <span class="it-promo">24개월 월 1만원</span>
+            <span class="it-after">25개월차부터 월 112,900원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20BEREX%20%EC%8A%A4%EB%A7%88%ED%8A%B8%20S8%2B%20%28%ED%80%B8%29%20%28CMQ-AS05%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="bed" data-label="매트리스" data-name="BEREX 스마트 S8+ (퀸)" data-code="CMQ-AS05" data-price="97900" data-promo="1" data-promo-price="10000" data-promo-months="24">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">BEREX 스마트 S8+ (퀸)</span><span class="it-code">CMQ-AS05</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">경도조절·집중스트레칭·자세조절</span>
+          <span class="it-price">
+            <span class="it-won">월 10,000원</span>
+            <span class="it-promo">24개월 월 1만원</span>
+            <span class="it-after">25개월차부터 월 97,900원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20BEREX%20%EC%8A%A4%EB%A7%88%ED%8A%B8%20S6%2B%20%28%ED%80%B8%29%20%28CMQ-AS04%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="bed" data-label="매트리스" data-name="BEREX 스마트 S6+ (퀸)" data-code="CMQ-AS04" data-price="76900" data-promo="1" data-promo-price="10000" data-promo-months="24">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">BEREX 스마트 S6+ (퀸)</span><span class="it-code">CMQ-AS04</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">9단계 스마트 경도조절 대표</span>
+          <span class="it-price">
+            <span class="it-won">월 10,000원</span>
+            <span class="it-promo">24개월 월 1만원</span>
+            <span class="it-after">25개월차부터 월 76,900원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20BEREX%20%EC%8B%9C%EA%B7%B8%EB%8B%88%EC%B2%98%20%ED%8C%8C%EC%9D%B4%EC%96%B4%EC%89%B4%EB%93%9C%20%EC%BB%B4%ED%8F%AC%ED%8A%B8%28Q%29%20%28CMQ-SP02SC%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="bed" data-label="매트리스" data-name="BEREX 시그니처 파이어쉴드 컴포트(Q)" data-code="CMQ-SP02SC" data-price="64900" data-promo="1" data-promo-price="10000" data-promo-months="24">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">BEREX 시그니처 파이어쉴드 컴포트(Q)</span><span class="it-code">CMQ-SP02SC</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">난연+컴포트탑퍼 포함</span>
+          <span class="it-price">
+            <span class="it-won">월 10,000원</span>
+            <span class="it-promo">24개월 월 1만원</span>
+            <span class="it-after">25개월차부터 월 64,900원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20BEREX%20%EC%8B%9C%EA%B7%B8%EB%8B%88%EC%B2%98%20%EC%BB%B4%ED%8F%AC%ED%8A%B8%20%28%ED%80%B8%29%20%28CMQ-SP01SC%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="bed" data-label="매트리스" data-name="BEREX 시그니처 컴포트 (퀸)" data-code="CMQ-SP01SC" data-price="60900" data-promo="1" data-promo-price="10000" data-promo-months="24">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">BEREX 시그니처 컴포트 (퀸)</span><span class="it-code">CMQ-SP01SC</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">컴포트탑퍼 포함 프리미엄</span>
+          <span class="it-price">
+            <span class="it-won">월 10,000원</span>
+            <span class="it-promo">24개월 월 1만원</span>
+            <span class="it-after">25개월차부터 월 60,900원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20BEREX%20%EC%8B%9C%EA%B7%B8%EB%8B%88%EC%B2%98%20%ED%8C%8C%EC%9D%B4%EC%96%B4%EC%89%B4%EB%93%9C%20%28%ED%80%B8%29%20%28CMQ-SP02S%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="bed" data-label="매트리스" data-name="BEREX 시그니처 파이어쉴드 (퀸)" data-code="CMQ-SP02S" data-price="54900" data-promo="1" data-promo-price="10000" data-promo-months="24">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">BEREX 시그니처 파이어쉴드 (퀸)</span><span class="it-code">CMQ-SP02S</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">난연 프리미엄 (탑퍼 미포함)</span>
+          <span class="it-price">
+            <span class="it-won">월 10,000원</span>
+            <span class="it-promo">24개월 월 1만원</span>
+            <span class="it-after">25개월차부터 월 54,900원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20BEREX%20%EC%8B%9C%EA%B7%B8%EB%8B%88%EC%B2%98%20%28%ED%80%B8%29%20%28CMQ-SP01S%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="bed" data-label="매트리스" data-name="BEREX 시그니처 (퀸)" data-code="CMQ-SP01S" data-price="50900" data-promo="1" data-promo-price="10000" data-promo-months="24">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">BEREX 시그니처 (퀸)</span><span class="it-code">CMQ-SP01S</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">AD9존 프리미엄 (탑퍼 미포함)</span>
+          <span class="it-price">
+            <span class="it-won">월 10,000원</span>
+            <span class="it-promo">24개월 월 1만원</span>
+            <span class="it-after">25개월차부터 월 50,900원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20BEREX%20%ED%95%98%EC%9D%B4%EB%B8%8C%EB%A6%AC%EB%93%9C%204%20%28%ED%80%B8%29%20%28CMQ-PR04_V2%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="bed" data-label="매트리스" data-name="BEREX 하이브리드 4 (퀸)" data-code="CMQ-PR04_V2" data-price="34900" data-promo="1" data-promo-price="10000" data-promo-months="24">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">BEREX 하이브리드 4 (퀸)</span><span class="it-code">CMQ-PR04_V2</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">스프링+폼 조화 주력형</span>
+          <span class="it-price">
+            <span class="it-won">월 10,000원</span>
+            <span class="it-promo">24개월 월 1만원</span>
+            <span class="it-after">25개월차부터 월 34,900원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20BEREX%20%ED%95%98%EC%9D%B4%EB%B8%8C%EB%A6%AC%EB%93%9C%203%20%28%ED%80%B8%29%20%28CMQ-PR03%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="bed" data-label="매트리스" data-name="BEREX 하이브리드 3 (퀸)" data-code="CMQ-PR03" data-price="33900" data-promo="1" data-promo-price="10000" data-promo-months="24">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">BEREX 하이브리드 3 (퀸)</span><span class="it-code">CMQ-PR03</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">AD9존 독립스프링 하이브리드</span>
+          <span class="it-price">
+            <span class="it-won">월 10,000원</span>
+            <span class="it-promo">24개월 월 1만원</span>
+            <span class="it-after">25개월차부터 월 33,900원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20BEREX%20%EB%8D%94%EB%B8%94%EC%82%AC%EC%9D%B4%EB%93%9C%20%28%ED%80%B8%29%20%28CMQ-SE03H%2FM%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="bed" data-label="매트리스" data-name="BEREX 더블사이드 (퀸)" data-code="CMQ-SE03H/M" data-price="29900" data-promo="1" data-promo-price="10000" data-promo-months="24">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">BEREX 더블사이드 (퀸)</span><span class="it-code">CMQ-SE03H/M</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">AD7존 양면 경도 선택</span>
+          <span class="it-price">
+            <span class="it-won">월 10,000원</span>
+            <span class="it-promo">24개월 월 1만원</span>
+            <span class="it-after">25개월차부터 월 29,900원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20BEREX%20%EC%8B%9C%EA%B7%B8%EB%8B%88%EC%B2%98%20%EB%8F%85%EB%A6%BD%EC%8A%A4%ED%94%84%EB%A7%81%20%28%ED%80%B8%29%20%28CMQ-SL01%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="bed" data-label="매트리스" data-name="BEREX 시그니처 독립스프링 (퀸)" data-code="CMQ-SL01" data-price="29900" data-promo="1" data-promo-price="10000" data-promo-months="24">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">BEREX 시그니처 독립스프링 (퀸)</span><span class="it-code">CMQ-SL01</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">모노존 탄탄한 독립스프링</span>
+          <span class="it-price">
+            <span class="it-won">월 10,000원</span>
+            <span class="it-promo">24개월 월 1만원</span>
+            <span class="it-after">25개월차부터 월 29,900원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20BEREX%20%EC%9B%90%EB%B0%94%EB%94%94%20%EB%A7%A4%ED%8A%B8%EB%A6%AC%EC%8A%A4%20%28%ED%80%B8%29%20%28CMQ-OB03%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="bed" data-label="매트리스" data-name="BEREX 원바디 매트리스 (퀸)" data-code="CMQ-OB03" data-price="28900" data-promo="0">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">BEREX 원바디 매트리스 (퀸)</span><span class="it-code">CMQ-OB03</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">파운데이션 일체형 실속</span>
+          <span class="it-price">
+            <span class="it-won">월 28,900원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20BEREX%20%ED%8F%BC%20%EB%A7%A4%ED%8A%B8%EB%A6%AC%EC%8A%A4%20%28%ED%80%B8%29%20%28CMQ-M01S%2FM%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="bed" data-label="매트리스" data-name="BEREX 폼 매트리스 (퀸)" data-code="CMQ-M01S/M" data-price="28900" data-promo="0">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">BEREX 폼 매트리스 (퀸)</span><span class="it-code">CMQ-M01S/M</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">올폼 체압 분산</span>
+          <span class="it-price">
+            <span class="it-won">월 28,900원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20BEREX%20%EC%A0%80%EC%83%81%ED%98%95%20%ED%8C%A8%EB%B0%80%EB%A6%AC%20%ED%94%84%EB%A0%88%EC%9E%84%20%28%EA%B2%B0%ED%95%A9%ED%98%95%29%20%28CFQ-LM01G%2BCFSS-LM02G%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="bed" data-label="프레임" data-name="BEREX 저상형 패밀리 프레임 (결합형)" data-code="CFQ-LM01G+CFSS-LM02G" data-price="50800" data-promo="0">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">BEREX 저상형 패밀리 프레임 (결합형)</span><span class="it-code">CFQ-LM01G+CFSS-LM02G</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">Q+SS 패밀리</span>
+          <span class="it-price">
+            <span class="it-won">월 50,800원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20BEREX%20%EB%AA%A8%EB%8D%98%20%EB%9D%BC%EC%9A%B4%EB%93%9C%20%ED%94%84%EB%A0%88%EC%9E%84%20%28%ED%80%B8%29%20%28CFQ-CB02%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="bed" data-label="프레임" data-name="BEREX 모던 라운드 프레임 (퀸)" data-code="CFQ-CB02" data-price="25100" data-promo="1" data-promo-price="10000" data-promo-months="24">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">BEREX 모던 라운드 프레임 (퀸)</span><span class="it-code">CFQ-CB02</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">단매트리스 라운드 헤드</span>
+          <span class="it-price">
+            <span class="it-won">월 10,000원</span>
+            <span class="it-promo">24개월 월 1만원</span>
+            <span class="it-after">25개월차부터 월 25,100원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20BEREX%20%EA%B7%B8%EB%A0%88%EC%9D%B4%EC%8A%A4%20%ED%94%84%EB%A0%88%EC%9E%84%20%28%ED%80%B8%29%20%28CFQ-CB04%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="bed" data-label="프레임" data-name="BEREX 그레이스 프레임 (퀸)" data-code="CFQ-CB04" data-price="25100" data-promo="1" data-promo-price="10000" data-promo-months="24">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">BEREX 그레이스 프레임 (퀸)</span><span class="it-code">CFQ-CB04</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">와이드 쿠션·패턴 패브릭</span>
+          <span class="it-price">
+            <span class="it-won">월 10,000원</span>
+            <span class="it-promo">24개월 월 1만원</span>
+            <span class="it-after">25개월차부터 월 25,100원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20BEREX%20%EC%BB%B4%ED%8F%AC%ED%8A%B8%20%ED%94%84%EB%A0%88%EC%9E%84%20%28%ED%80%B8%29%20%28CFQ-CB01%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="bed" data-label="프레임" data-name="BEREX 컴포트 프레임 (퀸)" data-code="CFQ-CB01" data-price="25100" data-promo="1" data-promo-price="10000" data-promo-months="24">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">BEREX 컴포트 프레임 (퀸)</span><span class="it-code">CFQ-CB01</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">소파형 컴포트백 등받이</span>
+          <span class="it-price">
+            <span class="it-won">월 10,000원</span>
+            <span class="it-promo">24개월 월 1만원</span>
+            <span class="it-after">25개월차부터 월 25,100원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20BEREX%20%EC%8A%A4%EC%9C%84%ED%8A%B8%20%ED%98%B8%ED%85%94%20%ED%94%84%EB%A0%88%EC%9E%84%20%28%ED%80%B8%29%20%28CFQ-HT01%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="bed" data-label="프레임" data-name="BEREX 스위트 호텔 프레임 (퀸)" data-code="CFQ-HT01" data-price="24200" data-promo="1" data-promo-price="10000" data-promo-months="24">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">BEREX 스위트 호텔 프레임 (퀸)</span><span class="it-code">CFQ-HT01</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">호텔식 패널 조합형</span>
+          <span class="it-price">
+            <span class="it-won">월 10,000원</span>
+            <span class="it-promo">24개월 월 1만원</span>
+            <span class="it-after">25개월차부터 월 24,200원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20BEREX%20%EC%A0%80%EC%83%81%ED%98%95%20%ED%8C%A8%EB%B0%80%EB%A6%AC%20%ED%94%84%EB%A0%88%EC%9E%84%20%28%EB%8B%A8%EB%8F%85%ED%98%95%20Q%29%20%28CFQ-LM01G%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="bed" data-label="프레임" data-name="BEREX 저상형 패밀리 프레임 (단독형 Q)" data-code="CFQ-LM01G" data-price="23300" data-promo="0">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">BEREX 저상형 패밀리 프레임 (단독형 Q)</span><span class="it-code">CFQ-LM01G</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">저상형 단독 프레임</span>
+          <span class="it-price">
+            <span class="it-won">월 23,300원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20BEREX%20%EC%86%8C%ED%94%84%ED%8A%B8%20%EC%BF%A0%EC%85%98%20%ED%94%84%EB%A0%88%EC%9E%84%20%28%ED%80%B8%29%20%28CFQ-CB03%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="bed" data-label="프레임" data-name="BEREX 소프트 쿠션 프레임 (퀸)" data-code="CFQ-CB03" data-price="22400" data-promo="0">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">BEREX 소프트 쿠션 프레임 (퀸)</span><span class="it-code">CFQ-CB03</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">부드러운 쿠션 헤드</span>
+          <span class="it-price">
+            <span class="it-won">월 22,400원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20BEREX%20%EB%B3%BC%EB%A5%A8%20%ED%94%84%EB%A0%88%EC%9E%84%20%28%ED%80%B8%29%20%28CFQ-TM12%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="bed" data-label="프레임" data-name="BEREX 볼륨 프레임 (퀸)" data-code="CFQ-TM12" data-price="20600" data-promo="1" data-promo-price="10000" data-promo-months="24">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">BEREX 볼륨 프레임 (퀸)</span><span class="it-code">CFQ-TM12</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">벨벳 퀼팅·투매트리스</span>
+          <span class="it-price">
+            <span class="it-won">월 10,000원</span>
+            <span class="it-promo">24개월 월 1만원</span>
+            <span class="it-after">25개월차부터 월 20,600원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20BEREX%20%EB%A7%88%EC%9D%B4%20%ED%94%84%EB%A0%88%EC%9E%84%20%EC%82%AC%EC%9D%B4%EB%93%9C%ED%98%95%20%28%ED%80%B8%29%20%28CFQ-FP01S%2F02S%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="bed" data-label="프레임" data-name="BEREX 마이 프레임 사이드형 (퀸)" data-code="CFQ-FP01S/02S" data-price="22900" data-promo="0">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">BEREX 마이 프레임 사이드형 (퀸)</span><span class="it-code">CFQ-FP01S/02S</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">플랫/볼륨 선택</span>
+          <span class="it-price">
+            <span class="it-won">월 22,900원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20BEREX%20%EB%A7%88%EC%9D%B4%20%ED%94%84%EB%A0%88%EC%9E%84%20%EA%B8%B0%EB%B3%B8%ED%98%95%20%28%ED%80%B8%29%20%28CFQ-FP01%2F02%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="bed" data-label="프레임" data-name="BEREX 마이 프레임 기본형 (퀸)" data-code="CFQ-FP01/02" data-price="19900" data-promo="0">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">BEREX 마이 프레임 기본형 (퀸)</span><span class="it-code">CFQ-FP01/02</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">플랫/볼륨 기본형</span>
+          <span class="it-price">
+            <span class="it-won">월 19,900원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20BEREX%20%EC%88%98%EB%82%A9%ED%98%95%20%ED%94%84%EB%A0%88%EC%9E%84%20%28%EC%8A%88%ED%8D%BC%EC%8B%B1%EA%B8%80%29%20%28CFSS-SB01%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="bed" data-label="프레임" data-name="BEREX 수납형 프레임 (슈퍼싱글)" data-code="CFSS-SB01" data-price="17900" data-promo="0">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">BEREX 수납형 프레임 (슈퍼싱글)</span><span class="it-code">CFSS-SB01</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">하부 대용량 수납공간</span>
+          <span class="it-price">
+            <span class="it-won">월 17,900원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20BEREX%20%EB%A3%A8%EB%82%98%20%ED%94%84%EB%A0%88%EC%9E%84%20%28%ED%80%B8%29%20%28CFQ-TM14%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="bed" data-label="프레임" data-name="BEREX 루나 프레임 (퀸)" data-code="CFQ-TM14" data-price="17900" data-promo="1" data-promo-price="10000" data-promo-months="24">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">BEREX 루나 프레임 (퀸)</span><span class="it-code">CFQ-TM14</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">모던 라운드 패브릭</span>
+          <span class="it-price">
+            <span class="it-won">월 10,000원</span>
+            <span class="it-promo">24개월 월 1만원</span>
+            <span class="it-after">25개월차부터 월 17,900원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20BEREX%20%EC%9A%B0%EB%94%94%2F%EC%9B%90%EB%AA%A9%20%ED%94%84%EB%A0%88%EC%9E%84%20%28%ED%80%B8%29%20%28CFQ-TM09N%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="bed" data-label="프레임" data-name="BEREX 우디/원목 프레임 (퀸)" data-code="CFQ-TM09N" data-price="16100" data-promo="0">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">BEREX 우디/원목 프레임 (퀸)</span><span class="it-code">CFQ-TM09N</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">내추럴 오크 원목 무드</span>
+          <span class="it-price">
+            <span class="it-won">월 16,100원~</span>
+          </span>
         </span>
         <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
       </a>
     </div>
   </section>
 
+
   <!-- 안마 -->
-  <section class="sec" id="massage">
+  <section class="sec" id="massage" data-tab="massage">
     <div class="sec-head">
       <span class="sec-icon" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -854,74 +1699,160 @@
       <span class="sec-count">9종</span>
     </div>
     <div class="grid">
-      <a class="item" href="https://cowayshare.onelink.me/0RpM/yi76vzw0">
+      <a class="item" href="https://cowayshare.onelink.me/0RpM/yi76vzw0" data-tab="massage" data-label="안마의자" data-name="BEREX 트리플체어" data-code="MC-R01" data-price="60900" data-promo="1" data-promo-price="10000" data-promo-months="24">
         <span class="it-body">
           <span class="it-head"><span class="it-name">BEREX 트리플체어</span><span class="it-code">MC-R01</span></span>
           <span class="it-desc">목·어깨·허리 3부위 집중</span>
+          <span class="it-price">
+            <span class="it-won">월 10,000원</span>
+            <span class="it-promo">24개월 월 1만원</span>
+            <span class="it-after">25개월차부터 월 60,900원~</span>
+          </span>
         </span>
         <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
       </a>
-      <a class="item" href="https://cowayshare.onelink.me/0RpM/bh7c94gi">
+      <a class="item" href="https://cowayshare.onelink.me/0RpM/bh7c94gi" data-tab="massage" data-label="안마의자" data-name="BEREX 트리플체어2 슬림" data-code="MC-R02S" data-price="61900" data-promo="1" data-promo-price="10000" data-promo-months="24">
         <span class="it-body">
           <span class="it-head"><span class="it-name">BEREX 트리플체어2 슬림</span><span class="it-code">MC-R02S_RD</span></span>
           <span class="it-desc">공간 적게 차지하는 안마의자</span>
+          <span class="it-price">
+            <span class="it-won">월 10,000원</span>
+            <span class="it-promo">24개월 월 1만원</span>
+            <span class="it-after">25개월차부터 월 61,900원~</span>
+          </span>
         </span>
         <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
       </a>
-      <a class="item" href="https://cowayshare.onelink.me/0RpM/cl0h0jtp">
+      <a class="item" href="https://cowayshare.onelink.me/0RpM/cl0h0jtp" data-tab="massage" data-label="안마의자" data-name="BEREX 안마의자 페블체어2" data-code="MC-C02AT" data-price="58900" data-promo="1" data-promo-price="10000" data-promo-months="24">
         <span class="it-body">
           <span class="it-head"><span class="it-name">BEREX 안마의자 페블체어2</span><span class="it-code">MC-C02AT</span></span>
           <span class="it-desc">조약돌 디자인, 거실에 스며드는</span>
+          <span class="it-price">
+            <span class="it-won">월 10,000원</span>
+            <span class="it-promo">24개월 월 1만원</span>
+            <span class="it-after">25개월차부터 월 58,900원~</span>
+          </span>
         </span>
         <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
       </a>
-      <a class="item" href="https://cowayshare.onelink.me/0RpM/j2y97ufx">
+      <a class="item" href="https://cowayshare.onelink.me/0RpM/j2y97ufx" data-tab="massage" data-label="안마의자" data-name="BEREX 안마의자 마인" data-code="MC-B03" data-price="42900" data-promo="1" data-promo-price="10000" data-promo-months="24">
         <span class="it-body">
           <span class="it-head"><span class="it-name">BEREX 안마의자 마인</span></span>
           <span class="it-desc">부담 없는 크기의 컴팩트 안마의자</span>
+          <span class="it-price">
+            <span class="it-won">월 10,000원</span>
+            <span class="it-promo">24개월 월 1만원</span>
+            <span class="it-after">25개월차부터 월 42,900원~</span>
+          </span>
         </span>
         <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
       </a>
-      <a class="item" href="https://cowayshare.onelink.me/0RpM/m7jsxoc6">
+      <a class="item" href="https://cowayshare.onelink.me/0RpM/m7jsxoc6" data-tab="massage" data-label="안마의자" data-name="BEREX 안마의자 마인 플러스" data-code="MC-B02" data-price="44900" data-promo="1" data-promo-price="10000" data-promo-months="24">
         <span class="it-body">
           <span class="it-head"><span class="it-name">BEREX 안마의자 마인 플러스</span><span class="it-code">MC-B02</span></span>
           <span class="it-desc">마인에 기능을 더한 업그레이드</span>
+          <span class="it-price">
+            <span class="it-won">월 10,000원</span>
+            <span class="it-promo">24개월 월 1만원</span>
+            <span class="it-after">25개월차부터 월 44,900원~</span>
+          </span>
         </span>
         <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
       </a>
-      <a class="item" href="https://cowayshare.onelink.me/0RpM/5oec32mr">
+      <a class="item" href="https://cowayshare.onelink.me/0RpM/5oec32mr" data-tab="massage" data-label="안마의자" data-name="BEREX 안마의자 시그니처" data-code="MC-SC01" data-price="109000" data-promo="1" data-promo-price="10000" data-promo-months="24">
         <span class="it-body">
           <span class="it-head"><span class="it-name">BEREX 안마의자 시그니처</span><span class="it-code">MC-SC01</span></span>
           <span class="it-desc">비렉스 최상위 안마의자</span>
+          <span class="it-price">
+            <span class="it-won">월 10,000원</span>
+            <span class="it-promo">24개월 월 1만원</span>
+            <span class="it-after">25개월차부터 월 109,000원~</span>
+          </span>
         </span>
         <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
       </a>
-      <a class="item" href="https://cowayshare.onelink.me/0RpM/06bmtpae">
+      <a class="item" href="https://cowayshare.onelink.me/0RpM/06bmtpae" data-tab="massage" data-label="마사지셋" data-name="BEREX 마사지셋" data-code="MB-M03M" data-price="77400" data-promo="0">
         <span class="it-body">
           <span class="it-head"><span class="it-name">BEREX 마사지셋</span><span class="it-code">MB-M03M</span></span>
           <span class="it-desc">의자에 얹어 쓰는 목·어깨 마사지</span>
+          <span class="it-price">
+            <span class="it-won">월 77,400원~</span>
+          </span>
         </span>
         <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
       </a>
-      <a class="item" href="https://cowayshare.onelink.me/0RpM/wmaxegww">
+      <a class="item" href="https://cowayshare.onelink.me/0RpM/wmaxegww" data-tab="massage" data-label="마사지셋" data-name="BEREX 리클라이닝 마사지셋" data-code="MB-M05M" data-price="84600" data-promo="0">
         <span class="it-body">
           <span class="it-head"><span class="it-name">BEREX 리클라이닝 마사지셋</span><span class="it-code">MB-M05M</span></span>
           <span class="it-desc">기대어 쓰는 등·허리 마사지</span>
+          <span class="it-price">
+            <span class="it-won">월 84,600원~</span>
+          </span>
         </span>
         <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
       </a>
-      <a class="item" href="https://cowayshare.onelink.me/0RpM/6fdc5rm9">
+      <a class="item" href="https://cowayshare.onelink.me/0RpM/6fdc5rm9" data-tab="massage" data-label="마사지셋" data-name="BEREX 리클라이닝 코어셋" data-code="MB-R05M" data-price="78300" data-promo="0">
         <span class="it-body">
           <span class="it-head"><span class="it-name">BEREX 리클라이닝 코어셋</span><span class="it-code">MB-R05M</span></span>
           <span class="it-desc">코어까지 케어하는 리클라이너</span>
+          <span class="it-price">
+            <span class="it-won">월 78,300원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </section>
+  <section class="sec" id="more-massage" data-tab="massage">
+    <div class="sec-head">
+      <span class="sec-icon sec-emoji" aria-hidden="true">💆</span>
+      <div>
+        <h2>안마의자 · 전체 모델</h2>
+        <span class="sec-note">비렉스 안마의자 · 마사지셋 · 링크 없는 모델은 문자로 견적 문의</span>
+      </div>
+      <span class="sec-count">3종</span>
+    </div>
+    <div class="grid">
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20BEREX%20%EC%BD%94%EC%96%B4%EC%85%8B%20%28MB-R03M%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="massage" data-label="안마의자" data-name="BEREX 코어셋" data-code="MB-R03M" data-price="71100" data-promo="0">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">BEREX 코어셋</span><span class="it-code">MB-R03M</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">콤팩트 코어 마사지</span>
+          <span class="it-price">
+            <span class="it-won">월 71,100원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20BEREX%20%ED%8A%B8%EB%A6%AC%ED%94%8C%EC%B2%B4%EC%96%B4%20%5B%EB%AC%B4%EB%B9%99%ED%98%95%5D%20%28MC-R01M%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="massage" data-label="안마의자" data-name="BEREX 트리플체어 [무빙형]" data-code="MC-R01M" data-price="62900" data-promo="1" data-promo-price="10000" data-promo-months="24">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">BEREX 트리플체어 [무빙형]</span><span class="it-code">MC-R01M</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">워크+릴랙스+안마 3in1</span>
+          <span class="it-price">
+            <span class="it-won">월 10,000원</span>
+            <span class="it-promo">24개월 월 1만원</span>
+            <span class="it-after">25개월차부터 월 62,900원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20BEREX%20%ED%8E%98%EB%B8%94%EC%B2%B4%EC%96%B4%20%28MC-C01%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="massage" data-label="안마의자" data-name="BEREX 페블체어" data-code="MC-C01" data-price="53900" data-promo="1" data-promo-price="10000" data-promo-months="24">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">BEREX 페블체어</span><span class="it-code">MC-C01</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">핫스톤 테라피 라운지 체어</span>
+          <span class="it-price">
+            <span class="it-won">월 10,000원</span>
+            <span class="it-promo">24개월 월 1만원</span>
+            <span class="it-after">25개월차부터 월 53,900원~</span>
+          </span>
         </span>
         <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
       </a>
     </div>
   </section>
 
+
   <!-- 공기 -->
-  <section class="sec" id="air">
+  <section class="sec" id="air" data-tab="air">
     <div class="sec-head">
       <span class="sec-icon" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -937,46 +1868,332 @@
       <span class="sec-count">5종</span>
     </div>
     <div class="grid">
-      <a class="item" href="https://cowayshare.onelink.me/0RpM/9x4udhfg">
+      <a class="item" href="https://cowayshare.onelink.me/0RpM/9x4udhfg" data-tab="air" data-label="공기청정기" data-name="스퀘어핏 공기청정기 (38㎡)" data-code="AP-1125G" data-price="16400" data-promo="1" data-promo-price="10000" data-promo-months="12">
         <span class="it-body">
           <span class="it-head"><span class="it-name">스퀘어핏 공기청정기 (38㎡)</span></span>
           <span class="it-desc">원룸·작은 거실에</span>
+          <span class="it-price">
+            <span class="it-won">월 10,000원</span>
+            <span class="it-promo">12개월 월 1만원</span>
+            <span class="it-after">13개월차부터 월 16,400원~</span>
+          </span>
         </span>
         <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
       </a>
-      <a class="item" href="https://cowayshare.onelink.me/0RpM/34fwfp3a">
+      <a class="item" href="https://cowayshare.onelink.me/0RpM/34fwfp3a" data-tab="air" data-label="공기청정기" data-name="스퀘어핏 공기청정기 (50㎡)" data-code="AP-1526A" data-price="19400" data-promo="1" data-promo-price="10000" data-promo-months="12">
         <span class="it-body">
           <span class="it-head"><span class="it-name">스퀘어핏 공기청정기 (50㎡)</span><span class="it-code">AP-1526A</span></span>
           <span class="it-desc">거실·넓은 공간에</span>
+          <span class="it-price">
+            <span class="it-won">월 10,000원</span>
+            <span class="it-promo">12개월 월 1만원</span>
+            <span class="it-after">13개월차부터 월 19,400원~</span>
+          </span>
         </span>
         <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
       </a>
-      <a class="item" href="https://cowayshare.onelink.me/0RpM/xxm7xb38">
+      <a class="item" href="https://cowayshare.onelink.me/0RpM/xxm7xb38" data-tab="air" data-label="공기청정기" data-name="노블 공기청정기 플러스 (57㎡)" data-code="AP-1726J" data-price="32400" data-promo="1" data-promo-price="10000" data-promo-months="12">
         <span class="it-body">
           <span class="it-head"><span class="it-name">노블 공기청정기 플러스 (57㎡)</span><span class="it-code">AP-1726J</span></span>
           <span class="it-desc">UV-C 살균 · 12개월 월 1만 원(13개월차부터 월 32,400원)</span>
+          <span class="it-price">
+            <span class="it-won">월 10,000원</span>
+            <span class="it-promo">12개월 월 1만원</span>
+            <span class="it-after">13개월차부터 월 32,400원~</span>
+          </span>
         </span>
         <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
       </a>
-      <a class="item" href="https://cowayshare.onelink.me/0RpM/v5esidpr">
+      <a class="item" href="https://cowayshare.onelink.me/0RpM/v5esidpr" data-tab="air" data-label="제습기" data-name="인버터 제습기 20L" data-code="AD-2026C" data-price="16400" data-promo="0">
         <span class="it-body">
           <span class="it-head"><span class="it-name">인버터 제습기 20L</span><span class="it-code">AD-2026C</span></span>
           <span class="it-desc">장마철 습기·빨래 걱정 해결</span>
+          <span class="it-price">
+            <span class="it-won">월 16,400원~</span>
+          </span>
         </span>
         <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
       </a>
-      <a class="item" href="https://cowayshare.onelink.me/0RpM/1mhhvlwe">
+      <a class="item" href="https://cowayshare.onelink.me/0RpM/1mhhvlwe" data-tab="air" data-label="에어컨" data-name="벽걸이에어컨" data-code="ACAH-085AAS" data-price="22900" data-promo="0">
         <span class="it-body">
           <span class="it-head"><span class="it-name">벽걸이에어컨</span><span class="it-code">ACAH-085AA 등</span></span>
           <span class="it-desc">설치·관리까지 렌탈로</span>
+          <span class="it-price">
+            <span class="it-won">월 22,900원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </section>
+  <section class="sec" id="more-air" data-tab="air">
+    <div class="sec-head">
+      <span class="sec-icon sec-emoji" aria-hidden="true">🌬️</span>
+      <div>
+        <h2>공기 · 제습 · 전체 모델</h2>
+        <span class="sec-note">공기청정기 · 제습 · 가습 · 에어컨 · 링크 없는 모델은 문자로 견적 문의</span>
+      </div>
+      <span class="sec-count">23종</span>
+    </div>
+    <div class="grid">
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EB%85%B8%EB%B8%94%20%EA%B3%B5%EA%B8%B0%EC%B2%AD%EC%A0%95%EA%B8%B02%20%28133%E3%8E%A1%2F40%ED%8F%89%29%20%28AP-4025D%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="air" data-label="공기·제습" data-name="노블 공기청정기2 (133㎡/40평)" data-code="AP-4025D" data-price="51900" data-promo="1" data-promo-price="10000" data-promo-months="12">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">노블 공기청정기2 (133㎡/40평)</span><span class="it-code">AP-4025D</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">4D 입체 대형·펫모드</span>
+          <span class="it-price">
+            <span class="it-won">월 10,000원</span>
+            <span class="it-promo">12개월 월 1만원</span>
+            <span class="it-after">13개월차부터 월 51,900원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EB%85%B8%EB%B8%94%20%EA%B3%B5%EA%B8%B0%EC%B2%AD%EC%A0%95%EA%B8%B02%20%28100%E3%8E%A1%2F30%ED%8F%89%29%20%28AP-3024H%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="air" data-label="공기·제습" data-name="노블 공기청정기2 (100㎡/30평)" data-code="AP-3024H" data-price="47900" data-promo="1" data-promo-price="10000" data-promo-months="12">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">노블 공기청정기2 (100㎡/30평)</span><span class="it-code">AP-3024H</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">넓은 거실 인기</span>
+          <span class="it-price">
+            <span class="it-won">월 10,000원</span>
+            <span class="it-promo">12개월 월 1만원</span>
+            <span class="it-after">13개월차부터 월 47,900원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EB%85%B8%EB%B8%94%20%EA%B3%B5%EA%B8%B0%EC%B2%AD%EC%A0%95%EA%B8%B02%20%2867%E3%8E%A1%2F20%ED%8F%89%29%20%28AP-2023K%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="air" data-label="공기·제습" data-name="노블 공기청정기2 (67㎡/20평)" data-code="AP-2023K" data-price="33900" data-promo="1" data-promo-price="10000" data-promo-months="12">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">노블 공기청정기2 (67㎡/20평)</span><span class="it-code">AP-2023K</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">대표 프리미엄 오브제</span>
+          <span class="it-price">
+            <span class="it-won">월 10,000원</span>
+            <span class="it-promo">12개월 월 1만원</span>
+            <span class="it-after">13개월차부터 월 33,900원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EB%85%B8%EB%B8%94%20%EA%B3%B5%EA%B8%B0%EC%B2%AD%EC%A0%95%EA%B8%B02%20%2853%E3%8E%A1%2F16%ED%8F%89%29%20%28AP-1623M%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="air" data-label="공기·제습" data-name="노블 공기청정기2 (53㎡/16평)" data-code="AP-1623M" data-price="30900" data-promo="1" data-promo-price="10000" data-promo-months="12">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">노블 공기청정기2 (53㎡/16평)</span><span class="it-code">AP-1623M</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">안방·작은거실 인기</span>
+          <span class="it-price">
+            <span class="it-won">월 10,000원</span>
+            <span class="it-promo">12개월 월 1만원</span>
+            <span class="it-after">13개월차부터 월 30,900원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EC%BD%B0%ED%8A%B8%EB%A1%9C%ED%8C%8C%EC%9B%8C%20%EA%B3%B5%EA%B8%B0%EC%B2%AD%EC%A0%95%EA%B8%B0%20%28100%E3%8E%A1%29%20%28AP-3018B%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="air" data-label="공기·제습" data-name="콰트로파워 공기청정기 (100㎡)" data-code="AP-3018B" data-price="51900" data-promo="0">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">콰트로파워 공기청정기 (100㎡)</span><span class="it-code">AP-3018B</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">4면 흡입 대용량</span>
+          <span class="it-price">
+            <span class="it-won">월 51,900원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EB%85%B8%EB%B8%94%20%EA%B3%B5%EA%B8%B0%EC%B2%AD%EC%A0%95%EA%B8%B0%20%28100%E3%8E%A1%29%20%28AP-3021D%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="air" data-label="공기·제습" data-name="노블 공기청정기 (100㎡)" data-code="AP-3021D" data-price="47900" data-promo="0">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">노블 공기청정기 (100㎡)</span><span class="it-code">AP-3021D</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">아키텍처 프리미엄</span>
+          <span class="it-price">
+            <span class="it-won">월 47,900원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%ED%8C%8C%EC%9B%8C%EC%97%85%20%EA%B3%B5%EA%B8%B0%EC%B2%AD%EC%A0%95%EA%B8%B02%20%28AP-3525I%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="air" data-label="공기·제습" data-name="파워업 공기청정기2" data-code="AP-3525I" data-price="45900" data-promo="0">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">파워업 공기청정기2</span><span class="it-code">AP-3525I</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">상하 듀얼 흡입 넓은공간</span>
+          <span class="it-price">
+            <span class="it-won">월 45,900원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EB%A9%80%ED%8B%B0%EC%95%A1%EC%85%98%20%EA%B3%B5%EA%B8%B0%EC%B2%AD%EC%A0%95%EA%B8%B02%20%28AP-1523D%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="air" data-label="공기·제습" data-name="멀티액션 공기청정기2" data-code="AP-1523D" data-price="27900" data-promo="0">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">멀티액션 공기청정기2</span><span class="it-code">AP-1523D</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">멀티 순환 실속형</span>
+          <span class="it-price">
+            <span class="it-won">월 27,900원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EC%95%84%EC%9D%B4%EC%BD%98%20%EA%B3%B5%EA%B8%B0%EC%B2%AD%EC%A0%95%EA%B8%B0%20%28AP-1019D%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="air" data-label="공기·제습" data-name="아이콘 공기청정기" data-code="AP-1019D" data-price="27900" data-promo="0">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">아이콘 공기청정기</span><span class="it-code">AP-1019D</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">패브릭 감성 디자인</span>
+          <span class="it-price">
+            <span class="it-won">월 27,900원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EC%8A%A4%ED%80%98%EC%96%B4%ED%95%8F%20%2882%E3%8E%A1%2F25%ED%8F%89%29%20%28AP-2425H%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="air" data-label="공기·제습" data-name="스퀘어핏 (82㎡/25평)" data-code="AP-2425H" data-price="25400" data-promo="1" data-promo-price="10000" data-promo-months="12">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">스퀘어핏 (82㎡/25평)</span><span class="it-code">AP-2425H</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">넓은 공간 실속형</span>
+          <span class="it-price">
+            <span class="it-won">월 10,000원</span>
+            <span class="it-promo">12개월 월 1만원</span>
+            <span class="it-after">13개월차부터 월 25,400원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EC%8A%A4%ED%80%98%EC%96%B4%ED%95%8F%20%2866%E3%8E%A1%2F20%ED%8F%89%29%20%28AP-2026B%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="air" data-label="공기·제습" data-name="스퀘어핏 (66㎡/20평)" data-code="AP-2026B" data-price="22400" data-promo="1" data-promo-price="10000" data-promo-months="12">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">스퀘어핏 (66㎡/20평)</span><span class="it-code">AP-2026B</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">가성비 슬림 주력</span>
+          <span class="it-price">
+            <span class="it-won">월 10,000원</span>
+            <span class="it-promo">12개월 월 1만원</span>
+            <span class="it-after">13개월차부터 월 22,400원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EC%8B%B1%EA%B8%80%ED%8C%8C%EC%9B%8C%20%EA%B3%B5%EA%B8%B0%EC%B2%AD%EC%A0%95%EA%B8%B0%20%28AP-1023F%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="air" data-label="공기·제습" data-name="싱글파워 공기청정기" data-code="AP-1023F" data-price="18400" data-promo="1" data-promo-price="10000" data-promo-months="12">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">싱글파워 공기청정기</span><span class="it-code">AP-1023F</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">슬림 강력한 청정</span>
+          <span class="it-price">
+            <span class="it-won">월 10,000원</span>
+            <span class="it-promo">12개월 월 1만원</span>
+            <span class="it-after">13개월차부터 월 18,400원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EB%85%B8%EB%B8%94%20%EC%A0%9C%EC%8A%B5%EA%B3%B5%EA%B8%B0%EC%B2%AD%EC%A0%95%EA%B8%B0%20%28APD-1025E%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="air" data-label="공기·제습" data-name="노블 제습공기청정기" data-code="APD-1025E" data-price="37900" data-promo="1" data-promo-price="10000" data-promo-months="12">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">노블 제습공기청정기</span><span class="it-code">APD-1025E</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">프리미엄 제습+청정</span>
+          <span class="it-price">
+            <span class="it-won">월 10,000원</span>
+            <span class="it-promo">12개월 월 1만원</span>
+            <span class="it-after">13개월차부터 월 37,900원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EB%93%80%EC%96%BC%ED%81%B4%EB%A6%B0%20%EC%A0%9C%EC%8A%B5%EA%B3%B5%EA%B8%B0%EC%B2%AD%EC%A0%95%EA%B8%B0%20%28APD-1023A%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="air" data-label="공기·제습" data-name="듀얼클린 제습공기청정기" data-code="APD-1023A" data-price="33900" data-promo="1" data-promo-price="10000" data-promo-months="12">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">듀얼클린 제습공기청정기</span><span class="it-code">APD-1023A</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">실속 제습+청정</span>
+          <span class="it-price">
+            <span class="it-won">월 10,000원</span>
+            <span class="it-promo">12개월 월 1만원</span>
+            <span class="it-after">13개월차부터 월 33,900원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EB%93%80%EC%96%BC%ED%81%B4%EB%A6%B0%20%EA%B0%80%EC%8A%B5%EA%B3%B5%EA%B8%B0%EC%B2%AD%EC%A0%95%EA%B8%B02%20%28APM-1226H%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="air" data-label="공기·제습" data-name="듀얼클린 가습공기청정기2" data-code="APM-1226H" data-price="27900" data-promo="1" data-promo-price="10000" data-promo-months="12">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">듀얼클린 가습공기청정기2</span><span class="it-code">APM-1226H</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">겨울철 워터락 자연가습</span>
+          <span class="it-price">
+            <span class="it-won">월 10,000원</span>
+            <span class="it-promo">12개월 월 1만원</span>
+            <span class="it-after">13개월차부터 월 27,900원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%ED%9E%88%ED%8B%B0%EB%B8%8C%20%EC%98%A8%ED%92%8D%EA%B3%B5%EA%B8%B0%EC%B2%AD%EC%A0%95%EA%B8%B0%20%28APH-0525F%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="air" data-label="공기·제습" data-name="히티브 온풍공기청정기" data-code="APH-0525F" data-price="24400" data-promo="1" data-promo-price="10000" data-promo-months="12">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">히티브 온풍공기청정기</span><span class="it-code">APH-0525F</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">사계절 온풍+청정</span>
+          <span class="it-price">
+            <span class="it-won">월 10,000원</span>
+            <span class="it-promo">12개월 월 1만원</span>
+            <span class="it-after">13개월차부터 월 24,400원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EB%B2%BD%EA%B1%B8%EC%9D%B4%20%EB%8C%80%EC%9A%A9%EB%9F%89%20%EA%B3%B5%EA%B8%B0%EC%B2%AD%EC%A0%95%EA%B8%B0%20%28AP-3519A%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="air" data-label="공기·제습" data-name="벽걸이 대용량 공기청정기" data-code="AP-3519A" data-price="51900" data-promo="0">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">벽걸이 대용량 공기청정기</span><span class="it-code">AP-3519A</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">벽걸이/스탠드 겸용 최대면적</span>
+          <span class="it-price">
+            <span class="it-won">월 51,900원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EB%B2%BD%EA%B1%B8%EC%9D%B4%20%EA%B3%B5%EA%B8%B0%EC%B2%AD%EC%A0%95%EA%B8%B0%202%20%28AP-1225F%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="air" data-label="공기·제습" data-name="벽걸이 공기청정기 2" data-code="AP-1225F" data-price="27900" data-promo="0">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">벽걸이 공기청정기 2</span><span class="it-code">AP-1225F</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">공간 활용 벽걸이형</span>
+          <span class="it-price">
+            <span class="it-won">월 27,900원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EB%B2%BD%EA%B1%B8%EC%9D%B4%20%EC%97%90%EC%96%B4%EC%BB%A8%2010%ED%8F%89%20%285%EB%93%B1%EA%B8%89%29%20%28ACAH-105AAS%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="air" data-label="에어컨" data-name="벽걸이 에어컨 10평 (5등급)" data-code="ACAH-105AAS" data-price="25900" data-promo="0">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">벽걸이 에어컨 10평 (5등급)</span><span class="it-code">ACAH-105AAS</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">32.4㎡ 거실·안방</span>
+          <span class="it-price">
+            <span class="it-won">월 25,900원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EB%B2%BD%EA%B1%B8%EC%9D%B4%20%EC%97%90%EC%96%B4%EC%BB%A8%206%ED%8F%89%20%281%EB%93%B1%EA%B8%89%29%20%28ACAH-061AAS%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="air" data-label="에어컨" data-name="벽걸이 에어컨 6평 (1등급)" data-code="ACAH-061AAS" data-price="23900" data-promo="0">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">벽걸이 에어컨 6평 (1등급)</span><span class="it-code">ACAH-061AAS</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">고효율 1등급 절전형</span>
+          <span class="it-price">
+            <span class="it-won">월 23,900원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EB%B2%BD%EA%B1%B8%EC%9D%B4%20%EC%97%90%EC%96%B4%EC%BB%A8%206%ED%8F%89%20%285%EB%93%B1%EA%B8%89%29%20%28ACAH-065AAS%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="air" data-label="에어컨" data-name="벽걸이 에어컨 6평 (5등급)" data-code="ACAH-065AAS" data-price="17900" data-promo="0">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">벽걸이 에어컨 6평 (5등급)</span><span class="it-code">ACAH-065AAS</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">실속형 작은방 추천</span>
+          <span class="it-price">
+            <span class="it-won">월 17,900원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EC%9D%B8%EB%B2%84%ED%84%B0%20%EC%A0%9C%EC%8A%B5%EA%B8%B0%2025L%20%28AD-2526N%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="air" data-label="제습기" data-name="인버터 제습기 25L" data-code="AD-2526N" data-price="18900" data-promo="0">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">인버터 제습기 25L</span><span class="it-code">AD-2526N</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">25L/일 대용량 제습 · 서비스프리</span>
+          <span class="it-price">
+            <span class="it-won">월 18,900원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EC%9D%B8%EB%B2%84%ED%84%B0%20%EC%A0%9C%EC%8A%B5%EA%B8%B0%2023L%20%28AD-2325C%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="air" data-label="제습기" data-name="인버터 제습기 23L" data-code="AD-2325C" data-price="17900" data-promo="0">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">인버터 제습기 23L</span><span class="it-code">AD-2325C</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">23L/일 · 서비스프리</span>
+          <span class="it-price">
+            <span class="it-won">월 17,900원~</span>
+          </span>
         </span>
         <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
       </a>
     </div>
   </section>
 
+
   <!-- 주방 -->
-  <section class="sec" id="kitchen">
+  <section class="sec" id="kitchen" data-tab="kitchen">
     <div class="sec-head">
       <span class="sec-icon" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -992,53 +2209,160 @@
       <span class="sec-count">6종</span>
     </div>
     <div class="grid">
-      <a class="item" href="https://cowayshare.onelink.me/0RpM/ao1ypdqy">
+      <a class="item" href="https://cowayshare.onelink.me/0RpM/ao1ypdqy" data-tab="kitchen" data-label="주방가전" data-name="프라임 인덕션" data-code="CIP-30KS" data-price="16400" data-promo="0">
         <span class="it-body">
           <span class="it-head"><span class="it-name">프라임 인덕션</span><span class="it-code">CIP-30KS</span></span>
           <span class="it-desc">화력 좋은 프라임 인덕션</span>
+          <span class="it-price">
+            <span class="it-won">월 16,400원~</span>
+          </span>
         </span>
         <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
       </a>
-      <a class="item" href="https://cowayshare.onelink.me/0RpM/8lgak70y">
+      <a class="item" href="https://cowayshare.onelink.me/0RpM/8lgak70y" data-tab="kitchen" data-label="주방가전" data-name="제로 음식물 처리기 분쇄형 2L" data-code="WMG-2005" data-price="18900" data-promo="1" data-promo-price="9400" data-promo-months="4">
         <span class="it-body">
           <span class="it-head"><span class="it-name">제로 음식물 처리기 분쇄형 2L</span><span class="it-code">WMG-2005_WT</span></span>
           <span class="it-desc">부피·냄새 줄이는 분쇄형</span>
+          <span class="it-price">
+            <span class="it-won">월 9,400원</span>
+            <span class="it-promo">4개월 반값</span>
+            <span class="it-after">5개월차부터 월 18,900원~</span>
+          </span>
         </span>
         <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
       </a>
-      <a class="item" href="https://cowayshare.onelink.me/0RpM/zpp1gs1e">
+      <a class="item" href="https://cowayshare.onelink.me/0RpM/zpp1gs1e" data-tab="kitchen" data-label="주방가전" data-name="제로 음식물 처리기 분쇄형 3L" data-code="WMG-3004" data-price="20900" data-promo="1" data-promo-price="10400" data-promo-months="4">
         <span class="it-body">
           <span class="it-head"><span class="it-name">제로 음식물 처리기 분쇄형 3L</span><span class="it-code">WMG-3004_WT</span></span>
           <span class="it-desc">넉넉한 용량의 분쇄형</span>
+          <span class="it-price">
+            <span class="it-won">월 10,400원</span>
+            <span class="it-promo">4개월 반값</span>
+            <span class="it-after">5개월차부터 월 20,900원~</span>
+          </span>
         </span>
         <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
       </a>
-      <a class="item" href="https://cowayshare.onelink.me/0RpM/00xvtjh5">
+      <a class="item" href="https://cowayshare.onelink.me/0RpM/00xvtjh5" data-tab="kitchen" data-label="주방가전" data-name="제로 음식물처리기 미생물형 미니" data-code="WMB-0703" data-price="27900" data-promo="1" data-promo-price="14000" data-promo-months="4">
         <span class="it-body">
           <span class="it-head"><span class="it-name">제로 음식물처리기 미생물형 미니</span><span class="it-code">WMB-0703_WT</span></span>
           <span class="it-desc">1~2인 가구용 미생물형</span>
+          <span class="it-price">
+            <span class="it-won">월 14,000원</span>
+            <span class="it-promo">4개월 반값</span>
+            <span class="it-after">5개월차부터 월 27,900원~</span>
+          </span>
         </span>
         <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
       </a>
-      <a class="item" href="https://cowayshare.onelink.me/0RpM/ww9mvofi">
+      <a class="item" href="https://cowayshare.onelink.me/0RpM/ww9mvofi" data-tab="kitchen" data-label="주방가전" data-name="제로 음식물처리기 미생물형 맥스" data-code="WMB-1502" data-price="39900" data-promo="0">
         <span class="it-body">
           <span class="it-head"><span class="it-name">제로 음식물처리기 미생물형 맥스</span><span class="it-code">WMB-1502_WT</span></span>
           <span class="it-desc">4인 이상 가구에 넉넉한 용량</span>
+          <span class="it-price">
+            <span class="it-won">월 39,900원~</span>
+          </span>
         </span>
         <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
       </a>
-      <a class="item" href="https://cowayshare.onelink.me/0RpM/k8rfuhcn">
+      <a class="item" href="https://cowayshare.onelink.me/0RpM/k8rfuhcn" data-tab="kitchen" data-label="주방가전" data-name="제로 음식물처리기 미생물형 맥스 프로" data-code="WMB-1501" data-price="39900" data-promo="0">
         <span class="it-body">
           <span class="it-head"><span class="it-name">제로 음식물처리기 미생물형 맥스 프로</span><span class="it-code">WMB-1501_SL</span></span>
           <span class="it-desc">대용량 프리미엄 미생물형</span>
+          <span class="it-price">
+            <span class="it-won">월 39,900원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </section>
+  <section class="sec" id="more-kitchen" data-tab="kitchen">
+    <div class="sec-head">
+      <span class="sec-icon sec-emoji" aria-hidden="true">🍳</span>
+      <div>
+        <h2>주방가전 · 전체 모델</h2>
+        <span class="sec-note">전기레인지 · 음식물처리기 · 링크 없는 모델은 문자로 견적 문의</span>
+      </div>
+      <span class="sec-count">7종</span>
+    </div>
+    <div class="grid">
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EB%85%B8%EB%B8%94%20%EC%9D%B8%EB%8D%95%EC%85%98%20%ED%94%84%EB%A6%AC%EB%8D%A4%20Wide%206%EA%B5%AC%20%28CIR-F60GS%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="kitchen" data-label="전기레인지" data-name="노블 인덕션 프리덤 Wide 6구" data-code="CIR-F60GS" data-price="55900" data-promo="0">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">노블 인덕션 프리덤 Wide 6구</span><span class="it-code">CIR-F60GS</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">전기공사형 프리미엄</span>
+          <span class="it-price">
+            <span class="it-won">월 55,900원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EB%85%B8%EB%B8%94%20%EC%9D%B8%EB%8D%95%EC%85%98%20%ED%94%84%EB%A6%AC%EB%8D%A4%204%EA%B5%AC%28%EC%BD%94%EB%93%9C%ED%98%95%29%20%28CIR-F41%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="kitchen" data-label="전기레인지" data-name="노블 인덕션 프리덤 4구(코드형)" data-code="CIR-F41" data-price="27900" data-promo="0">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">노블 인덕션 프리덤 4구(코드형)</span><span class="it-code">CIR-F41</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">화구경계 없는 자유 조리</span>
+          <span class="it-price">
+            <span class="it-won">월 27,900원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20W%20%EC%9D%B8%EB%8D%95%EC%85%98%20%ED%94%84%EB%A1%9C%203%EA%B5%AC%20%28CIP-31W%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="kitchen" data-label="전기레인지" data-name="W 인덕션 프로 3구" data-code="CIP-31W" data-price="23900" data-promo="0">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">W 인덕션 프로 3구</span><span class="it-code">CIP-31W</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">신형 고화력 인덕션</span>
+          <span class="it-price">
+            <span class="it-won">월 23,900원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20S%20%EC%9D%B8%EB%8D%95%EC%85%98%203%EA%B5%AC%20%28CUP-30KS%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="kitchen" data-label="전기레인지" data-name="S 인덕션 3구" data-code="CUP-30KS" data-price="20900" data-promo="0">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">S 인덕션 3구</span><span class="it-code">CUP-30KS</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">스마트하이브리드 1구 포함</span>
+          <span class="it-price">
+            <span class="it-won">월 20,900원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EC%9D%B8%EB%8D%95%EC%85%98%20%ED%94%84%EB%9D%BC%EC%9E%84%203%EA%B5%AC%20%28NIP-31KE%29%20%28NIP-31KE%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="kitchen" data-label="전기레인지" data-name="인덕션 프라임 3구 (NIP-31KE)" data-code="NIP-31KE" data-price="16400" data-promo="0">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">인덕션 프라임 3구 (NIP-31KE)</span><span class="it-code">NIP-31KE</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">가성비 3구 인덕션</span>
+          <span class="it-price">
+            <span class="it-won">월 16,400원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%ED%95%98%EC%9D%B4%EB%B8%8C%EB%A6%AC%EB%93%9C%20%ED%94%84%EB%9D%BC%EC%9E%84%203%EA%B5%AC%20%28NHP-31KE%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="kitchen" data-label="전기레인지" data-name="하이브리드 프라임 3구" data-code="NHP-31KE" data-price="16400" data-promo="0">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">하이브리드 프라임 3구</span><span class="it-code">NHP-31KE</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">인덕션2+하이라이트1</span>
+          <span class="it-price">
+            <span class="it-won">월 16,400원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%ED%95%98%EC%9D%B4%EB%9D%BC%EC%9D%B4%ED%8A%B8%20%ED%94%84%EB%9D%BC%EC%9E%84S%203%EA%B5%AC%20%28CER-04%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="kitchen" data-label="전기레인지" data-name="하이라이트 프라임S 3구" data-code="CER-04" data-price="14400" data-promo="0">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">하이라이트 프라임S 3구</span><span class="it-code">CER-04</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">용기 제한 없는 하이라이트</span>
+          <span class="it-price">
+            <span class="it-won">월 14,400원~</span>
+          </span>
         </span>
         <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
       </a>
     </div>
   </section>
 
+
   <!-- 비데 -->
-  <section class="sec" id="bath">
+  <section class="sec" id="bath" data-tab="kitchen">
     <div class="sec-head">
       <span class="sec-icon" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -1055,25 +2379,219 @@
       <span class="sec-count">2종</span>
     </div>
     <div class="grid">
-      <a class="item" href="https://cowayshare.onelink.me/0RpM/lld1gcos">
+      <a class="item" href="https://cowayshare.onelink.me/0RpM/lld1gcos" data-tab="bath" data-label="비데" data-name="더블케어 비데" data-code="BAS37-D" data-price="23400" data-promo="1" data-promo-price="10000" data-promo-months="12">
         <span class="it-body">
           <span class="it-head"><span class="it-name">더블케어 비데</span><span class="it-code">BAS37-D</span></span>
           <span class="it-desc">세정·건조 기본에 충실한 인기형</span>
+          <span class="it-price">
+            <span class="it-won">월 10,000원</span>
+            <span class="it-promo">12개월 월 1만원</span>
+            <span class="it-after">13개월차부터 월 23,400원~</span>
+          </span>
         </span>
         <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
       </a>
-      <a class="item" href="https://cowayshare.onelink.me/0RpM/ro54gi9x">
+      <a class="item" href="https://cowayshare.onelink.me/0RpM/ro54gi9x" data-tab="bath" data-label="비데" data-name="더매너 비데" data-code="BAS50-A" data-price="25900" data-promo="1" data-promo-price="10000" data-promo-months="12">
         <span class="it-body">
           <span class="it-head"><span class="it-name">더매너 비데</span><span class="it-code">BAS50-A</span></span>
           <span class="it-desc">욕실에 깔끔하게 어울리는 디자인</span>
+          <span class="it-price">
+            <span class="it-won">월 10,000원</span>
+            <span class="it-promo">12개월 월 1만원</span>
+            <span class="it-after">13개월차부터 월 25,900원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </section>
+  <section class="sec" id="more-bath" data-tab="bath">
+    <div class="sec-head">
+      <span class="sec-icon sec-emoji" aria-hidden="true">🚽</span>
+      <div>
+        <h2>비데 · 전체 모델</h2>
+        <span class="sec-note">비데 단품 · 링크 없는 모델은 문자로 견적 문의</span>
+      </div>
+      <span class="sec-count">9종</span>
+    </div>
+    <div class="grid">
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EB%8D%94%EB%A7%A4%EB%84%88%20%EB%B9%84%EB%8D%B0%20%ED%94%8C%EB%9F%AC%EC%8A%A4%20%28BAS51-A%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="bath" data-label="비데" data-name="더매너 비데 플러스" data-code="BAS51-A" data-price="28900" data-promo="1" data-promo-price="10000" data-promo-months="12">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">더매너 비데 플러스</span><span class="it-code">BAS51-A</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">향기케어+자동개폐 최상위</span>
+          <span class="it-price">
+            <span class="it-won">월 10,000원</span>
+            <span class="it-promo">12개월 월 1만원</span>
+            <span class="it-after">13개월차부터 월 28,900원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EB%8D%94%EB%B8%94%EC%BC%80%EC%96%B4%20%EB%B9%84%EB%8D%B0%20%ED%94%8C%EB%9F%AC%EC%8A%A4%20%28BAS38-C%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="bath" data-label="비데" data-name="더블케어 비데 플러스" data-code="BAS38-C" data-price="24400" data-promo="1" data-promo-price="10000" data-promo-months="18">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">더블케어 비데 플러스</span><span class="it-code">BAS38-C</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">이중살균 주력 베스트</span>
+          <span class="it-price">
+            <span class="it-won">월 10,000원</span>
+            <span class="it-promo">18개월 월 1만원</span>
+            <span class="it-after">19개월차부터 월 24,400원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EC%BB%B4%ED%8C%A9%ED%8A%B8%20%EB%B9%84%EB%8D%B0%201%20%28BAS25-C%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="bath" data-label="비데" data-name="컴팩트 비데 1" data-code="BAS25-C" data-price="21400" data-promo="1" data-promo-price="10000" data-promo-months="12">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">컴팩트 비데 1</span><span class="it-code">BAS25-C</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">리모컨 위생설계</span>
+          <span class="it-price">
+            <span class="it-won">월 10,000원</span>
+            <span class="it-promo">12개월 월 1만원</span>
+            <span class="it-after">13개월차부터 월 21,400원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EC%8A%AC%EB%A6%AC%EB%AF%B9%20%EB%B9%84%EB%8D%B0%20%28BAS49-A%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="bath" data-label="비데" data-name="슬리믹 비데" data-code="BAS49-A" data-price="20900" data-promo="1" data-promo-price="10000" data-promo-months="12">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">슬리믹 비데</span><span class="it-code">BAS49-A</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">슬림 미니멀 디자인</span>
+          <span class="it-price">
+            <span class="it-won">월 10,000원</span>
+            <span class="it-promo">12개월 월 1만원</span>
+            <span class="it-after">13개월차부터 월 20,900원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EC%A0%80%EC%88%98%EC%95%95%EC%9A%A9%20%EB%B9%84%EB%8D%B0%20%28BAS39-A%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="bath" data-label="비데" data-name="저수압용 비데" data-code="BAS39-A" data-price="20400" data-promo="1" data-promo-price="10000" data-promo-months="12">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">저수압용 비데</span><span class="it-code">BAS39-A</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">수압 약한 구축·고층용</span>
+          <span class="it-price">
+            <span class="it-won">월 10,000원</span>
+            <span class="it-promo">12개월 월 1만원</span>
+            <span class="it-after">13개월차부터 월 20,400원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EC%BB%B4%ED%8C%A9%ED%8A%B8%20%EB%B9%84%EB%8D%B0%202%20%28BAS47-BR%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="bath" data-label="비데" data-name="컴팩트 비데 2" data-code="BAS47-BR" data-price="22400" data-promo="1" data-promo-price="10000" data-promo-months="18">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">컴팩트 비데 2</span><span class="it-code">BAS47-BR</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">작은 도기·원룸 추천</span>
+          <span class="it-price">
+            <span class="it-won">월 10,000원</span>
+            <span class="it-promo">18개월 월 1만원</span>
+            <span class="it-after">19개월차부터 월 22,400원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EC%8A%A4%ED%83%80%EC%9D%BC%20%EB%B9%84%EB%8D%B0%20%ED%94%8C%EB%9F%AC%EC%8A%A4%20%28BAS41-B%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="bath" data-label="비데" data-name="스타일 비데 플러스" data-code="BAS41-B" data-price="18900" data-promo="1" data-promo-price="10000" data-promo-months="18">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">스타일 비데 플러스</span><span class="it-code">BAS41-B</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">인기 가성비+자동물내림</span>
+          <span class="it-price">
+            <span class="it-won">월 10,000원</span>
+            <span class="it-promo">18개월 월 1만원</span>
+            <span class="it-after">19개월차부터 월 18,900원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EC%8A%A4%ED%83%80%EC%9D%BC%20%EB%B9%84%EB%8D%B0%20%28BAS40-B%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="bath" data-label="비데" data-name="스타일 비데" data-code="BAS40-B" data-price="17400" data-promo="1" data-promo-price="10000" data-promo-months="12">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">스타일 비데</span><span class="it-code">BAS40-B</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">패키지 추가 1순위</span>
+          <span class="it-price">
+            <span class="it-won">월 10,000원</span>
+            <span class="it-promo">12개월 월 1만원</span>
+            <span class="it-after">13개월차부터 월 17,400원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%ED%94%84%EB%9D%BC%EC%9E%84%20%EB%B9%84%EB%8D%B0%20%28BA52-A%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="bath" data-label="비데" data-name="프라임 비데" data-code="BA52-A" data-price="15900" data-promo="1" data-promo-price="10000" data-promo-months="12">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">프라임 비데</span><span class="it-code">BA52-A</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">최저가 실속형 비데</span>
+          <span class="it-price">
+            <span class="it-won">월 10,000원</span>
+            <span class="it-promo">12개월 월 1만원</span>
+            <span class="it-after">13개월차부터 월 15,900원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </section>
+  <section class="sec" id="more-etc" data-tab="kitchen">
+    <div class="sec-head">
+      <span class="sec-icon sec-emoji" aria-hidden="true">🚿</span>
+      <div>
+        <h2>연수기 · 의류청정기</h2>
+        <span class="sec-note">연수기 · 의류청정기 · 링크 없는 모델은 문자로 견적 문의</span>
+      </div>
+      <span class="sec-count">5종</span>
+    </div>
+    <div class="grid">
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EC%8A%A4%ED%82%A8%ED%94%8C%EB%9F%AC%EC%8A%A4%20%EC%88%98%EC%A0%84%EC%9D%BC%EC%B2%B4%ED%98%95%20%28BB17-A%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="etc" data-label="연수기" data-name="스킨플러스 수전일체형" data-code="BB17-A" data-price="30900" data-promo="0">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">스킨플러스 수전일체형</span><span class="it-code">BB17-A</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">욕실 일체형 고급</span>
+          <span class="it-price">
+            <span class="it-won">월 30,900원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EC%8A%A4%ED%82%A8%ED%94%8C%EB%9F%AC%EC%8A%A4%20%EC%9D%BC%EB%B0%98%ED%98%95%20%28BB16-A%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="etc" data-label="연수기" data-name="스킨플러스 일반형" data-code="BB16-A" data-price="27900" data-promo="0">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">스킨플러스 일반형</span><span class="it-code">BB16-A</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">피부·모발 보습 주력</span>
+          <span class="it-price">
+            <span class="it-won">월 27,900원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EC%97%B0%EC%88%98%EA%B8%B0%20%EA%B8%B0%EB%B3%B8%ED%98%95%20%28BB15-A%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="etc" data-label="연수기" data-name="연수기 기본형" data-code="BB15-A" data-price="26900" data-promo="0">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">연수기 기본형</span><span class="it-code">BB15-A</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">실속형 연수 케어</span>
+          <span class="it-price">
+            <span class="it-won">월 26,900원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EC%82%AC%EA%B3%84%EC%A0%88%20%EB%8D%94%EB%B8%94%EC%BC%80%EC%96%B4%20%28FAD-01S%29%20%28FAD-01S%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="etc" data-label="의류청정기" data-name="사계절 더블케어 (FAD-01S)" data-code="FAD-01S" data-price="42900" data-promo="0">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">사계절 더블케어 (FAD-01S)</span><span class="it-code">FAD-01S</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">의류관리 + 공간청정 강화형</span>
+          <span class="it-price">
+            <span class="it-won">월 42,900원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EC%82%AC%EA%B3%84%EC%A0%88%20%EB%8D%94%EB%B8%94%EC%BC%80%EC%96%B4%20%EC%9D%BC%EB%B0%98%20%28FAD-02S%29%20%28FAD-02S%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="etc" data-label="의류청정기" data-name="사계절 더블케어 일반 (FAD-02S)" data-code="FAD-02S" data-price="40900" data-promo="0">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">사계절 더블케어 일반 (FAD-02S)</span><span class="it-code">FAD-02S</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">3-WAY 블로윙·미스트살균+7L 제습</span>
+          <span class="it-price">
+            <span class="it-won">월 40,900원~</span>
+          </span>
         </span>
         <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
       </a>
     </div>
   </section>
 
+
+
   <!-- 웰니스 -->
-  <section class="sec" id="wellness">
+  <section class="sec" id="wellness" data-tab="kitchen">
     <div class="sec-head">
       <span class="sec-icon" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -1090,25 +2608,68 @@
       <span class="sec-count">2종</span>
     </div>
     <div class="grid">
-      <a class="item" href="https://cowayshare.onelink.me/0RpM/ly5jlwoa">
+      <a class="item" href="https://cowayshare.onelink.me/0RpM/ly5jlwoa" data-tab="wellness" data-label="웰니스" data-name="보행보조 웨어러블 로봇" data-code="HCW-W01" data-price="57900" data-promo="0">
         <span class="it-body">
           <span class="it-head"><span class="it-name">보행보조 웨어러블 로봇</span><span class="it-code">HCW-W01</span></span>
           <span class="it-desc">걷기 힘들 때 힘을 보태는 로봇</span>
+          <span class="it-price">
+            <span class="it-won">월 57,900원~</span>
+          </span>
         </span>
         <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
       </a>
-      <a class="item" href="https://cowayshare.onelink.me/0RpM/j0ip7rni">
+      <a class="item" href="https://cowayshare.onelink.me/0RpM/j0ip7rni" data-tab="wellness" data-label="웰니스" data-name="보행보조 웨어러블 로봇 (단기렌탈)" data-code="HCW-W01_GR/ST" data-price="99000" data-promo="0">
         <span class="it-body">
           <span class="it-head"><span class="it-name">보행보조 웨어러블 로봇 (단기렌탈)</span><span class="it-code">HCW-W01_GR/ST</span></span>
           <span class="it-desc">재활·회복 기간만 짧게</span>
+          <span class="it-price">
+            <span class="it-won">월 99,000원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </section>
+  <section class="sec" id="more-wellness" data-tab="wellness">
+    <div class="sec-head">
+      <span class="sec-icon sec-emoji" aria-hidden="true">🩺</span>
+      <div>
+        <h2>헬스케어 · 전체 모델</h2>
+        <span class="sec-note">의료기기 · 테라솔 · 링크 없는 모델은 문자로 견적 문의</span>
+      </div>
+      <span class="sec-count">2종</span>
+    </div>
+    <div class="grid">
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%ED%85%8C%EB%9D%BC%EC%86%94%20U%20%28HCM-U01%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="wellness" data-label="헬스케어" data-name="테라솔 U" data-code="HCM-U01" data-price="26400" data-promo="1" data-promo-price="13200" data-promo-months="24">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">테라솔 U</span><span class="it-code">HCM-U01</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">요실금 치료 의료기기</span>
+          <span class="it-price">
+            <span class="it-won">월 13,200원</span>
+            <span class="it-promo">24개월 반값</span>
+            <span class="it-after">25개월차부터 월 26,400원~</span>
+          </span>
+        </span>
+        <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a class="item" href="sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%ED%85%8C%EB%9D%BC%EC%86%94%20P%20%28HCM-P01%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." data-tab="wellness" data-label="헬스케어" data-name="테라솔 P" data-code="HCM-P01" data-price="25900" data-promo="1" data-promo-price="13000" data-promo-months="24">
+        <span class="it-body">
+          <span class="it-head"><span class="it-name">테라솔 P</span><span class="it-code">HCM-P01</span><span class="it-badge">견적 문의</span></span>
+          <span class="it-desc">통증 완화·마사지 TENS</span>
+          <span class="it-price">
+            <span class="it-won">월 13,000원</span>
+            <span class="it-promo">24개월 반값</span>
+            <span class="it-after">25개월차부터 월 25,900원~</span>
+          </span>
         </span>
         <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
       </a>
     </div>
   </section>
 
+
   <!-- BEST 케어 패키지 -->
-  <section class="sec" id="pkgs">
+  <section class="sec" id="pkgs" data-tab="pkg">
     <div class="sec-head">
       <span class="sec-icon" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -1225,7 +2786,7 @@
   </section>
 
   <!-- 패키지 -->
-  <section class="sec" id="offers">
+  <section class="sec" id="offers" data-tab="pkg">
     <div class="sec-head">
       <span class="sec-icon" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -1280,55 +2841,248 @@
     </div>
   </section>
 
+  </section>
 </main>
 
 <footer>
-  <p class="foot-line">문의는 <span class="mint">DM</span> 또는 방문 상담으로</p>
+  <p class="foot-line">문의 <a class="foot-tel" href="tel:01073428883">010-7342-8883</a> · <span class="mint">문자 견적 요청</span> 환영</p>
   <p class="foot-mark">COWAY · BEREX</p>
 </footer>
 
+
 <script>
   (function () {
-    var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
-    var links = chips.map(function (c) { return document.querySelector(c.getAttribute('href')); });
-    var bar = document.querySelector('.chips');
-    var ticking = false;
-    var shown = null;
+    var $ = function (s, r) { return (r || document).querySelector(s); };
+    var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+    var fmt = function (n) { return n.toLocaleString('ko-KR'); };
 
-    function setActive(i) {
-      if (i === shown) return;
-      shown = i;
-      chips.forEach(function (c, k) { c.classList.toggle('is-on', k === i); });
-      if (i < 0 || !bar) return;
-      var chip = chips[i];
-      var left = chip.offsetLeft - 16;
-      if (left < bar.scrollLeft || chip.offsetLeft + chip.offsetWidth > bar.scrollLeft + bar.clientWidth) {
-        bar.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+    var home = $('#homeView'), detail = $('#detailView'), searchView = $('#searchView');
+    var tabsRow = $('#tabsRow'), ctrl = $('#ctrl'), tabs = $$('.tab');
+    var qInput = $('#q'), qClear = $('#qClear');
+    var promoOnlyBtn = $('#promoOnly'), discNote = $('#discNote');
+    var currentTab = 'promo', view = 'home', prevView = 'home';
+    var disc = 0, promoOnly = false;
+    var allItems = $$('.item');
+
+    function renderPrices() {
+      $$('.item').forEach(function (el) {
+        var base = parseInt(el.getAttribute('data-price'), 10) || 0;
+        var promoPrice = parseInt(el.getAttribute('data-promo-price'), 10) || 0;
+        var months = el.getAttribute('data-promo-months') || '';
+        var won = el.querySelector('.it-won');
+        var after = el.querySelector('.it-after');
+        if (!won || !base) return;
+        if (promoPrice) {
+          won.textContent = '월 ' + fmt(Math.max(0, promoPrice - disc)) + '원';
+          if (after) after.textContent = (parseInt(months, 10) + 1) + '개월차부터 월 ' + fmt(Math.max(0, base - disc)) + '원~';
+        } else {
+          won.textContent = '월 ' + fmt(Math.max(0, base - disc)) + '원~';
+          if (after) after.textContent = '';
+        }
+        el.classList.toggle('is-zero', Math.max(0, (promoPrice || base) - disc) === 0);
+      });
+      if (discNote) discNote.hidden = disc === 0;
+    }
+
+    function showView(v) {
+      view = v;
+      home.hidden = v !== 'home';
+      detail.hidden = v !== 'detail';
+      searchView.hidden = v !== 'search';
+      tabsRow.hidden = v === 'home';
+      ctrl.hidden = v !== 'detail';
+      if (v === 'home') setUrl('');
+    }
+
+    function setUrl(tab) {
+      try {
+        var base = location.pathname + location.hash;
+        history.replaceState(null, '', tab ? base + '?tab=' + tab : base);
+      } catch (e) {}
+    }
+
+    function applyPromoOnly() {
+      $$('.sec').forEach(function (sec) {
+        var items = $$('.item', sec);
+        if (!items.length) return;
+        var visible = 0;
+        items.forEach(function (el) {
+          var out = promoOnly && el.getAttribute('data-promo') !== '1';
+          el.classList.toggle('filtered-out', out);
+          if (!out) visible++;
+        });
+        if (promoOnly) sec.hidden = visible === 0;
+      });
+    }
+
+    function setTab(id, fromUser) {
+      currentTab = id;
+      tabs.forEach(function (t) {
+        var on = t.getAttribute('data-tab') === id;
+        t.classList.toggle('is-on', on);
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      $$('.sec').forEach(function (sec) {
+        var tag = sec.getAttribute('data-tab');
+        sec.hidden = (id === 'all') ? (sec.id === 'promo') : (tag !== id);
+      });
+      if (promoOnlyBtn) promoOnlyBtn.hidden = (id === 'promo' || id === 'pkg' || id === 'all');
+      promoOnly = false;
+      if (promoOnlyBtn) {
+        promoOnlyBtn.classList.remove('is-on');
+        promoOnlyBtn.setAttribute('aria-pressed', 'false');
+      }
+      applyPromoOnly();
+      showView('detail');
+      if (fromUser) {
+        setUrl(id);
+        var barH = $('#stick').offsetHeight;
+        var top = detail.getBoundingClientRect().top + window.pageYOffset - barH - 4;
+        window.scrollTo(0, Math.max(0, top));
       }
     }
 
-    function update() {
-      ticking = false;
-      var line = 120;
-      var current = 0;
-      for (var i = 0; i < links.length; i++) {
-        if (links[i] && links[i].getBoundingClientRect().top <= line) current = i;
-      }
-      setActive(current);
+    function buildPromo() {
+      var grid = $('#promoGrid');
+      if (!grid || grid.getAttribute('data-built')) return;
+      var promoItems = allItems.filter(function (el) { return el.getAttribute('data-promo') === '1'; });
+      promoItems.forEach(function (el) {
+        var c = el.cloneNode(true);
+        var head = c.querySelector('.it-head');
+        var label = el.getAttribute('data-label');
+        if (head && label) {
+          var lab = document.createElement('span');
+          lab.className = 'it-cat';
+          lab.textContent = label;
+          head.appendChild(lab);
+        }
+        grid.appendChild(c);
+      });
+      $('#promoCount').textContent = promoItems.length + '종';
+      grid.setAttribute('data-built', '1');
     }
 
-    function onScroll() {
-      if (!ticking) {
-        ticking = true;
-        window.requestAnimationFrame(update);
-      }
+    function hay(el) {
+      var d = el.querySelector('.it-desc');
+      return [el.getAttribute('data-name'), el.getAttribute('data-code'), el.getAttribute('data-label'),
+              d ? d.textContent : ''].join(' ').toLowerCase();
+    }
+    function runSearch(raw) {
+      var q = (raw || '').trim().toLowerCase();
+      qClear.hidden = !q;
+      if (!q) { showView(prevView); return; }
+      if (view !== 'search') prevView = view;
+      var hits = allItems.filter(function (el) {
+        return el.getAttribute('data-price') && hay(el).indexOf(q) >= 0;
+      });
+      var grid = $('#searchGrid');
+      grid.innerHTML = '';
+      hits.forEach(function (el) {
+        var c = el.cloneNode(true);
+        c.classList.remove('filtered-out');
+        var head = c.querySelector('.it-head');
+        var label = el.getAttribute('data-label');
+        if (head && label) {
+          var lab = document.createElement('span');
+          lab.className = 'it-cat';
+          lab.textContent = label;
+          head.appendChild(lab);
+        }
+        grid.appendChild(c);
+      });
+      $('#searchTitle').textContent = '“' + raw.trim() + '” 검색 결과';
+      $('#searchNote').textContent = '제품명·모델명 기준';
+      $('#searchCount').textContent = hits.length + '종';
+      $('#searchEmpty').hidden = hits.length > 0;
+      showView('search');
+      renderPrices();
     }
 
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
-    update();
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () { setTab(t.getAttribute('data-tab'), true); });
+    });
+    $$('.tile').forEach(function (t) {
+      t.addEventListener('click', function () { setTab(t.getAttribute('data-go'), true); });
+    });
+    $('#backBtn').addEventListener('click', function () {
+      qInput.value = '';
+      qClear.hidden = true;
+      showView('home');
+      window.scrollTo(0, 0);
+    });
+    promoOnlyBtn.addEventListener('click', function () {
+      promoOnly = !promoOnly;
+      promoOnlyBtn.classList.toggle('is-on', promoOnly);
+      promoOnlyBtn.setAttribute('aria-pressed', promoOnly ? 'true' : 'false');
+      $$('.sec').forEach(function (s) {
+        if (currentTab === 'all') s.hidden = (s.id === 'promo');
+        else s.hidden = s.getAttribute('data-tab') !== currentTab;
+      });
+      applyPromoOnly();
+    });
+    $$('#discSeg .seg-btn').forEach(function (b) {
+      b.addEventListener('click', function () {
+        $$('#discSeg .seg-btn').forEach(function (x) { x.classList.remove('is-on'); });
+        b.classList.add('is-on');
+        disc = parseInt(b.getAttribute('data-d'), 10) || 0;
+        renderPrices();
+      });
+    });
+    var timer = null;
+    qInput.addEventListener('input', function () {
+      clearTimeout(timer);
+      timer = setTimeout(function () { runSearch(qInput.value); }, 120);
+    });
+    $('#searchForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      runSearch(qInput.value);
+      qInput.blur();
+    });
+    qClear.addEventListener('click', function () {
+      qInput.value = '';
+      qClear.hidden = true;
+      showView(prevView);
+      qInput.focus();
+    });
+
+    buildPromo();
+    renderPrices();
+
+    var counts = {};
+    $$('.sec').forEach(function (sec) {
+      var tag = sec.id === 'promo' ? 'promo' : sec.getAttribute('data-tab');
+      if (!tag) return;
+      var n = $$('.item', sec).length + $$('.pkg', sec).length;
+      counts[tag] = (counts[tag] || 0) + n;
+    });
+    $$('[data-count]').forEach(function (el) {
+      var k = el.getAttribute('data-count');
+      el.textContent = (k === 'pkg')
+        ? $$('#pkgs .pkg').length + '종 패키지'
+        : (counts[k] || 0) + '종';
+    });
+
+    var startTab = null;
+    try { startTab = new URLSearchParams(location.search).get('tab'); } catch (e) {}
+    var valid = tabs.map(function (t) { return t.getAttribute('data-tab'); });
+    if (startTab && valid.indexOf(startTab) >= 0) {
+      setTab(startTab, false);
+      setTimeout(function () {
+        var barH = document.getElementById('stick').offsetHeight;
+        var top = detail.getBoundingClientRect().top + window.pageYOffset - barH - 4;
+        window.scrollTo(0, Math.max(0, top));
+      }, 0);
+    } else showView('home');
   })();
 </script>
 
+
+
+<div class="contact-bar">
+  <div class="cb-inner">
+    <a class="cb cb-tel" href="tel:01073428883"><span aria-hidden="true">📞</span> 전화 문의</a>
+    <a class="cb cb-sms" href="sms:01073428883"><span aria-hidden="true">💬</span> 문자 견적 요청</a>
+  </div>
+</div>
 </body>
 </html>
