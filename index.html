@@ -2502,7 +2502,7 @@
 
       <!-- 1528 기본 안심 -->
       <div class="pkg">
-        <span class="pkg-thumb"><img src="img/pkg-basic-safe.jpg" alt="기본 안심 패키지 구성 사진" loading="lazy"></span>
+        <span class="pkg-thumb"><img src="assets/p/00-pkg-basic-safe.jpg" alt="기본 안심 패키지 구성 사진" loading="lazy"></span>
         <span class="pkg-body">
           <span class="pkg-top">
             <span class="pkg-name">기본 안심 패키지</span>
@@ -2518,7 +2518,7 @@
 
       <!-- 1606 깔끔 욕실 -->
       <a class="pkg" href="https://cowayshare.onelink.me/0RpM/mzxtrddt">
-        <span class="pkg-thumb"><img src="img/pkg-clean-bathroom.jpg" alt="깔끔 욕실 패키지 구성 사진" loading="lazy"></span>
+        <span class="pkg-thumb"><img src="assets/p/00-pkg-clean-bathroom.jpg" alt="깔끔 욕실 패키지 구성 사진" loading="lazy"></span>
         <span class="pkg-body">
           <span class="pkg-top">
             <span class="pkg-name">깔끔 욕실 패키지</span>
@@ -2535,7 +2535,7 @@
 
       <!-- 1531 주방 해방 -->
       <div class="pkg">
-        <span class="pkg-thumb"><img src="img/pkg-kitchen-free.jpg" alt="주방 해방 패키지 구성 사진" loading="lazy"></span>
+        <span class="pkg-thumb"><img src="assets/p/00-pkg-kitchen-free.jpg" alt="주방 해방 패키지 구성 사진" loading="lazy"></span>
         <span class="pkg-body">
           <span class="pkg-top">
             <span class="pkg-name">주방 해방 패키지</span>
@@ -2551,7 +2551,7 @@
 
       <!-- 1595 겨울 안심 -->
       <a class="pkg" href="https://cowayshare.onelink.me/0RpM/roj7va5w">
-        <span class="pkg-thumb"><img src="img/pkg-winter-safe.jpg" alt="겨울 안심 패키지 구성 사진" loading="lazy"></span>
+        <span class="pkg-thumb"><img src="assets/p/00-pkg-winter-safe.jpg" alt="겨울 안심 패키지 구성 사진" loading="lazy"></span>
         <span class="pkg-body">
           <span class="pkg-top">
             <span class="pkg-name">겨울 안심 패키지</span>
@@ -2568,7 +2568,7 @@
 
       <!-- 1387 스마트 핏 -->
       <a class="pkg" href="https://cowayshare.onelink.me/0RpM/j959xbmo">
-        <span class="pkg-thumb"><img src="img/pkg-smart-fit.jpg" alt="스마트 핏 패키지 구성 사진" loading="lazy"></span>
+        <span class="pkg-thumb"><img src="assets/p/00-pkg-smart-fit.jpg" alt="스마트 핏 패키지 구성 사진" loading="lazy"></span>
         <span class="pkg-body">
           <span class="pkg-top">
             <span class="pkg-name">스마트 핏 패키지</span>
@@ -2915,6 +2915,11 @@
         card.removeAttribute('data-promo-months');
       }
       var href = d.u || d.m || '';
+      var appMode = !/^https?:$/.test(location.protocol);
+      var promptTxt = '';
+      var mainA = card.querySelector('.it-main');
+      if (mainA) promptTxt = mainA.getAttribute('data-prompt') || '';
+      if (appMode && href.indexOf('sms:') === 0 && promptTxt) href = 'prompt:' + promptTxt;
       ['.it-main', '.it-cta'].forEach(function (sel) {
         var a = card.querySelector(sel);
         if (a && href) a.setAttribute('href', href);
