@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><title>mobile preview</title>
+<style>html,body{margin:0;background:#222;display:flex;justify-content:center;padding:0}
+iframe{width:390px;height:844px;border:0;background:#fff}</style></head>
+<body><iframe id="f" src="./index.html?tab=bed" title="mobile"></iframe>
+<script>
+var f=document.getElementById('f');
+f.addEventListener('load', function(){
+  try{
+    var d=f.contentDocument;
+    var cards=[].slice.call(d.querySelectorAll('#bed .item.is-model'));
+    var card=cards.filter(function(c){var n=c.querySelector('.it-name').textContent;return n.indexOf('S6+')>=0 && n.indexOf('슬립')<0;})[0];
+    if(!card) return;
+    var btns=[].slice.call(card.querySelectorAll('.sz'));
+    var k=btns.filter(function(b){return b.textContent==='K';})[0];
+    if(k) k.click();
+    card.scrollIntoView({block:'center'});
+  }catch(e){}
+});
+</script>
+</body></html>
