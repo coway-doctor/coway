@@ -776,8 +776,8 @@
   .qk-e { font-size: 15px; }
   .qk-t { margin-top: 1px; font-size: 11px; }
   .qk-s { font-size: 9px; }
-  .tiles { gap: 7px; margin-top: 8px; }
-  .tile { min-height: 74px; padding: 10px 11px 9px; border-radius: 14px; }
+  .tiles { gap: 6px; margin-top: 7px; }
+  .tile { min-height: 66px; padding: 9px 11px 8px; border-radius: 13px; }
   .tile-emoji { font-size: 19px; }
   .tile-name { margin-top: 3px; font-size: 12.5px; }
   .tile-count { font-size: 10px; }
@@ -3307,6 +3307,14 @@
       document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') closeGuide();
       });
+      var hm = /#guide-([a-z]+)/.exec(location.hash || '');
+      if (hm) {
+        var hmDoc = document.getElementById('gdoc-' + hm[1]);
+        if (hmDoc) {
+          var lead = hmDoc.querySelector('.gdoc-lead');
+          openGuide(hm[1], lead ? lead.textContent.replace(/^\S+\s/, '') : '');
+        }
+      }
     }
   })();
 </script>
