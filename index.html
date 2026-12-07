@@ -909,7 +909,7 @@
     width: 100%; padding: 14px 12px; border: 0; border-radius: 14px;
     background: linear-gradient(150deg, #12c3ae 0%, #0a9e8e 100%); color: #fff;
     font: inherit; font-size: 15px; font-weight: 800; letter-spacing: -0.01em; cursor: pointer;
-    box-shadow: 0 8px 18px rgba(15, 184, 166, 0.28);
+    box-shadow: 0 8px 18px rgba(15, 184, 166, 0.28); text-decoration: none;
   }
   .gal-send:active { transform: translateY(1px); }
   .gal-sub { display: flex; gap: 8px; margin-top: 8px; }
@@ -3410,7 +3410,7 @@
       <div class="gal-sub">
         <button class="gal-alt" id="galCopy" type="button">예약 내용 복사</button>
         <a class="gal-alt" href="tel:01073428883">전화 문의</a>
-        <a class="gal-alt" id="galPrompt" href="prompt:코웨이 갤러리 체험 예약 화면에서 고른 내용으로 예약을 도와줘" hidden>닥터에게 요청</a>
+        <a class="gal-alt" id="galPrompt" href="prompt:코웨이 갤러리 체험 예약 화면에서 고른 내용으로 예약을 도와줘" hidden>닥터에게 예약 요청</a>
       </div>
       <p class="gal-help" id="galHelp">문자 앱이 열리면 그대로 보내 주세요. 열리지 않으면 [예약 내용 복사]를 눌러 010-7342-8883으로 붙여넣어 보내 주세요.</p>
     </div>
@@ -4161,10 +4161,15 @@
       });
 
       if (appMode) {
-        sendBtn.textContent = '예약 내용 복사';
         copyBtn.hidden = true;
+        sendBtn.hidden = true;
         promptA.hidden = false;
-        help.textContent = '앱에서는 문자 앱이 바로 열리지 않아 내용을 복사합니다. 복사한 내용을 010-7342-8883으로 보내시거나 [닥터에게 요청]을 눌러 주세요.';
+        promptA.className = 'gal-send';
+        sendBtn.parentNode.insertBefore(promptA, sendBtn);
+        promptA.addEventListener('click', function () {
+          try { localStorage.setItem('gal_body', compose()); } catch (e) {}
+        });
+        help.textContent = '앱에서는 문자 앱이 바로 열리지 않습니다. [보낼 문자 미리보기]를 길게 눌러 복사한 뒤 010-7342-8883으로 보내시거나, [닥터에게 예약 요청]을 눌러 주세요.';
       }
 
       /* 열기 / 닫기 */
