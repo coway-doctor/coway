@@ -828,6 +828,100 @@
     .gv-panel { border-radius: 20px; max-height: 86vh; }
     .gv-head { border-radius: 20px 20px 0 0; }
   }
+  /* ── 갤러리 체험 예약 시트 ───────────────────── */
+  .gal-panel { max-width: 560px; }
+  .gal-lead {
+    display: flex; gap: 9px; align-items: flex-start;
+    margin: 12px 0 0; padding: 10px 12px; border-radius: 13px;
+    background: var(--mint-soft); border: 1px solid rgba(15, 184, 166, 0.28);
+    color: var(--mint-text); font-size: 11.5px; font-weight: 700; line-height: 1.5;
+  }
+  .gal-lead b { font-weight: 800; }
+  .gal-field { margin-top: 15px; }
+  .gal-lab {
+    display: flex; align-items: center; gap: 5px;
+    margin-bottom: 7px; font-size: 12.5px; font-weight: 800; letter-spacing: -0.01em;
+  }
+  .gal-lab i { font-style: normal; font-size: 10px; font-weight: 800; color: var(--mint-text); }
+  .gal-lab i.opt { color: var(--muted); }
+  .gal-geo {
+    margin-left: auto; padding: 5px 9px; border-radius: 999px;
+    border: 1px solid rgba(15, 184, 166, 0.4); background: var(--mint-soft); color: var(--mint-text);
+    font: inherit; font-size: 10.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
+  }
+  .gal-geo:disabled { opacity: 0.55; }
+  .gal-note { margin: 0 0 7px; font-size: 10.5px; font-weight: 700; color: var(--muted); }
+  .gal-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .gal-chip {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 8px 11px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--chip-bg); color: var(--text);
+    font: inherit; font-size: 12px; font-weight: 700; line-height: 1.2;
+    cursor: pointer; transition: background .12s ease, color .12s ease, border-color .12s ease;
+    word-break: keep-all;
+  }
+  .gal-chip:active { transform: scale(0.98); }
+  .gal-chip.is-on { background: var(--chip-on-bg); color: var(--chip-on-text); border-color: var(--chip-on-bg); }
+  .gal-badge {
+    font-style: normal; padding: 2px 5px; border-radius: 6px;
+    background: rgba(75, 227, 205, 0.22); color: #046a5c; font-size: 9.5px; font-weight: 800;
+  }
+  .gal-chip.is-on .gal-badge { background: rgba(255, 255, 255, 0.22); color: inherit; }
+  @media (prefers-color-scheme: dark) {
+    .gal-badge { background: rgba(75, 227, 205, 0.18); color: #8df5e4; }
+  }
+  .gal-km { font-size: 9.5px; font-weight: 800; opacity: 0.62; }
+  .gal-sel, .gal-in, .gal-ta {
+    width: 100%; padding: 10px 11px; border-radius: 11px;
+    border: 1px solid var(--line); background: var(--surface); color: var(--text);
+    font: inherit; font-size: 13px; line-height: 1.4;
+  }
+  .gal-sel { margin-top: 7px; }
+  .gal-in { margin-top: 7px; }
+  .gal-ta { margin-top: 7px; resize: vertical; min-height: 46px; }
+  .gal-sel:focus, .gal-in:focus, .gal-ta:focus, .gal-date:focus,
+  .gal-chip:focus-visible, .gal-geo:focus-visible { outline: 2px solid rgba(15, 184, 166, 0.45); outline-offset: 1px; }
+  .gal-daterow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .gal-date {
+    flex: 1 1 150px; min-width: 0; margin: 0; padding: 9px 11px; border-radius: 11px;
+    border: 1px solid var(--line); background: var(--surface); color: var(--text);
+    font: inherit; font-size: 13px; color-scheme: light dark;
+  }
+  .gal-field.is-missing .gal-chips,
+  .gal-field.is-missing .gal-sel,
+  .gal-field.is-missing .gal-in,
+  .gal-field.is-missing .gal-daterow { box-shadow: 0 0 0 2px rgba(214, 69, 108, 0.35); border-radius: 12px; }
+  .gal-prev { margin-top: 16px; border-radius: 13px; background: var(--surface-2); border: 1px solid var(--line); overflow: hidden; }
+  .gal-prev-h {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 8px 11px; border-bottom: 1px dashed var(--line);
+    font-size: 10.5px; font-weight: 800; color: var(--muted); letter-spacing: 0.02em;
+  }
+  .gal-prev-b { padding: 10px 11px 11px; white-space: pre-wrap; word-break: break-word; font-size: 11.5px; line-height: 1.6; color: var(--text); }
+  .gal-foot {
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line); background: var(--navbg);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  }
+  .gal-err { margin: 0 0 8px; font-size: 11.5px; font-weight: 800; color: #d6456c; }
+  .gal-send {
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    width: 100%; padding: 14px 12px; border: 0; border-radius: 14px;
+    background: linear-gradient(150deg, #12c3ae 0%, #0a9e8e 100%); color: #fff;
+    font: inherit; font-size: 15px; font-weight: 800; letter-spacing: -0.01em; cursor: pointer;
+    box-shadow: 0 8px 18px rgba(15, 184, 166, 0.28);
+  }
+  .gal-send:active { transform: translateY(1px); }
+  .gal-sub { display: flex; gap: 8px; margin-top: 8px; }
+  .gal-alt {
+    flex: 1 1 0; display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    padding: 10px 8px; border-radius: 11px; border: 1px solid var(--line);
+    background: var(--surface); color: var(--text);
+    font: inherit; font-size: 12.5px; font-weight: 800; text-decoration: none; cursor: pointer;
+  }
+  .gal-alt:active { transform: translateY(1px); }
+  .gal-help { margin: 8px 2px 0; font-size: 10.5px; line-height: 1.5; color: var(--muted); }
+  .foot-gal { color: var(--mint-text); text-decoration: none; font-weight: 700; }
 
   /* ── 패키지 분류 칩 ───────────────────────── */
   .pfilter {
@@ -936,7 +1030,7 @@
     <p class="quick-head">무료 체험 · 혜택 바로가기</p>
     <div class="quick">
       <a class="qk" href="https://cowayshare.onelink.me/0RpM/t1nsrbrf"><span class="qk-e" aria-hidden="true">🛏️</span><span class="qk-t">무상케어</span><span class="qk-s">45,000원 상당</span></a>
-      <a class="qk is-hero" href="https://cowayshare.onelink.me/0RpM/lo318efk"><span class="qk-e" aria-hidden="true">🛋️</span><span class="qk-t">갤러리 예약</span><span class="qk-s">전국 46개 매장</span></a>
+      <a class="qk is-hero" href="#gallery" data-gallery><span class="qk-e" aria-hidden="true">🛋️</span><span class="qk-t">갤러리 체험 예약</span><span class="qk-s">가까운 지점에서 체험</span></a>
       <a class="qk" href="https://cowayshare.onelink.me/0RpM/owrwybe9"><span class="qk-e" aria-hidden="true">💳</span><span class="qk-t">코라솔 할인</span><span class="qk-s">최대 600만 원</span></a>
     </div>
     <div class="tiles">
@@ -3231,10 +3325,104 @@
 </main>
 
 <footer>
-  <p class="foot-line">문의 <a class="foot-tel" href="tel:01073428883">010-7342-8883</a> · <span class="mint">문자 견적 요청</span> 환영</p>
+  <p class="foot-line">문의 <a class="foot-tel" href="tel:01073428883">010-7342-8883</a> · <a class="foot-gal" href="#gallery" data-gallery>갤러리 체험 예약</a> · <span class="mint">문자 견적 요청</span> 환영</p>
   <p class="foot-mark">COWAY · BEREX</p>
 </footer>
 
+
+<div class="gview" id="galview" hidden>
+  <div class="gv-dim" data-galclose></div>
+  <section class="gv-panel gal-panel" role="dialog" aria-modal="true" aria-labelledby="galTitle">
+    <header class="gv-head">
+      <span class="gv-title" id="galTitle">🛋️ 코웨이 갤러리 체험 예약</span>
+      <button class="gv-x" type="button" data-galclose aria-label="닫기">✕</button>
+    </header>
+    <div class="gv-body" id="galBody">
+      <div class="gal-lead">
+        <span aria-hidden="true">✅</span>
+        <span><b>홍승우 닥터</b>가 신청 내용을 확인한 뒤 <b>지점·시간 예약 확정</b>을 문자로 안내드립니다. 전국 46개 코웨이 갤러리에서 제품을 직접 보고 만져보세요.</span>
+      </div>
+
+      <div class="gal-field" id="galFStore">
+        <div class="gal-lab">희망 지점 <i>필수</i>
+          <button class="gal-geo" id="galGeo" type="button">📍 내 위치로 찾기</button>
+        </div>
+        <p class="gal-note" id="galStoreNote">양재·도곡(강남·서초)에서 가까운 순 · 직선거리</p>
+        <div class="gal-chips" id="galStoreChips"></div>
+        <select class="gal-sel" id="galStoreSel" aria-label="전체 지점에서 고르기">
+          <option value="">다른 지점 찾기 — 전체 46개 갤러리</option>
+        </select>
+        <input class="gal-in" id="galStoreCustom" type="text" placeholder="지점명 또는 지역 (예: 대전 직영점, 제주)" hidden>
+      </div>
+
+      <div class="gal-field" id="galFDate">
+        <div class="gal-lab">희망 날짜 <i>필수</i></div>
+        <div class="gal-daterow">
+          <input class="gal-date" id="galDate" type="date">
+          <div class="gal-chips" id="galDayChips">
+            <button class="gal-chip" type="button" data-day="0">오늘</button>
+            <button class="gal-chip" type="button" data-day="1">내일</button>
+            <button class="gal-chip" type="button" data-day="2">모레</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="gal-field" id="galFTime">
+        <div class="gal-lab">희망 시간대 <i>필수</i></div>
+        <div class="gal-chips" id="galTimeChips">
+          <button class="gal-chip" type="button" data-time="오전 10~12시">오전 10~12시</button>
+          <button class="gal-chip" type="button" data-time="오후 12~15시">오후 12~15시</button>
+          <button class="gal-chip" type="button" data-time="오후 15~18시">오후 15~18시</button>
+          <button class="gal-chip" type="button" data-time="오후 18~20시">오후 18~20시</button>
+        </div>
+      </div>
+
+      <div class="gal-field">
+        <div class="gal-lab">체험 희망 제품 <i class="opt">여러 개 선택 가능</i></div>
+        <div class="gal-chips" id="galProdChips">
+          <button class="gal-chip" type="button" data-prod="BEREX 안마의자·트리플체어·페블체어2">BEREX 안마의자·트리플체어·페블체어2</button>
+          <button class="gal-chip" type="button" data-prod="BEREX 스마트·안마매트리스">BEREX 스마트·안마매트리스</button>
+          <button class="gal-chip" type="button" data-prod="아이콘 정수기·얼음정수기">아이콘 정수기·얼음정수기</button>
+          <button class="gal-chip" type="button" data-prod="공기청정기·인덕션">공기청정기·인덕션</button>
+          <button class="gal-chip" type="button" data-prod="__custom">기타(직접 입력)</button>
+        </div>
+        <input class="gal-in" id="galProdCustom" type="text" placeholder="보고 싶은 제품 (예: 비렉스 R7 모션베드)" hidden>
+      </div>
+
+      <div class="gal-field">
+        <div class="gal-lab">방문 인원 <i class="opt">선택</i></div>
+        <div class="gal-chips" id="galPeopleChips">
+          <button class="gal-chip" type="button" data-people="1명">1명</button>
+          <button class="gal-chip" type="button" data-people="2명">2명</button>
+          <button class="gal-chip" type="button" data-people="가족(3명+)">가족(3명+)</button>
+        </div>
+        <textarea class="gal-ta" id="galMemo" rows="2" placeholder="메모 (선택) — 예: 오후 6시 이후 도착, 아이와 함께 방문"></textarea>
+      </div>
+
+      <div class="gal-prev">
+        <div class="gal-prev-h"><span>보낼 문자 미리보기</span><span>010-7342-8883</span></div>
+        <div class="gal-prev-b" id="galPrev"></div>
+      </div>
+    </div>
+    <div class="gal-foot">
+      <p class="gal-err" id="galErr" hidden>지점·날짜·시간대를 먼저 골라 주세요.</p>
+      <button class="gal-send" id="galSend" type="button">선택한 내용으로 예약 문자 보내기</button>
+      <div class="gal-sub">
+        <button class="gal-alt" id="galCopy" type="button">예약 내용 복사</button>
+        <a class="gal-alt" href="tel:01073428883">전화 문의</a>
+        <a class="gal-alt" id="galPrompt" href="prompt:코웨이 갤러리 체험 예약 화면에서 고른 내용으로 예약을 도와줘" hidden>닥터에게 요청</a>
+      </div>
+      <p class="gal-help" id="galHelp">문자 앱이 열리면 그대로 보내 주세요. 열리지 않으면 [예약 내용 복사]를 눌러 010-7342-8883으로 붙여넣어 보내 주세요.</p>
+    </div>
+  </section>
+</div>
+
+<script>window.__GAL_DEEP = (function () {
+  try {
+    var q = new URLSearchParams(location.search);
+    return q.get('gallery') === '1' || q.get('tab') === 'gallery' || location.hash === '#gallery';
+  } catch (e) { return location.hash === '#gallery'; }
+})();</script>
 
 <script>
   (function () {
@@ -3630,6 +3818,384 @@
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initGuides);
     else initGuides();
+
+    /* ── 갤러리 체험 예약 시트 ───────────────────── */
+    function initGallery() {
+      var sheet = document.getElementById('galview');
+      if (!sheet) return;
+
+      var GAL_STORES = [
+        ['롯데 강남 직영점','강남구 도곡로 401, 롯데백화점 강남점 8층','롯데 강남','서울',37.496979324799,127.053254695846],
+        ['강남 직영점','강남구 논현로 606, 1-2층','강남 직영점','서울',37.5078638298168,127.033990162107],
+        ['아이파크몰 용산 직영점','용산구 한강대로23길 55, 리빙파크 5층','용산 아이파크몰','서울',37.5298530903314,126.964803689291],
+        ['현대 천호 직영점','강동구 천호대로 1005, 현대백화점 천호점 10층','현대 천호','서울',37.5389750482546,127.124440988259],
+        ['롯데 청량리 직영점','동대문구 왕산로 214, 롯데백화점 청량리점 7층','롯데 청량리','서울',37.5809769,127.0469926],
+        ['강동 직영점','강동구 양재대로 1444','강동','서울',37.534713746072,127.139231289262],
+        ['신세계 타임스퀘어 직영점','영등포구 영중로 9, 타임스퀘어점 리빙관 2층','타임스퀘어','서울',37.5171899712591,126.905567071705],
+        ['구로 직영점','구로구 디지털로26길 38, 구로 지타워 2층','구로','서울',37.4799022,126.8952238],
+        ['현대 미아 직영점','성북구 동소문로 315, 현대백화점 미아점 7층','현대 미아','서울',37.6083741,127.0287248],
+        ['현대 목동 직영점','양천구 목동 916, 현대백화점 목동점 지하1층','현대 목동','서울',37.5268539,126.8750349],
+        ['노원 직영점','노원구 동일로 1091','노원','서울',37.627308,127.0717819],
+        ['롯데 노원 직영점','노원구 동일로 1414, 롯데백화점 노원점 7층','롯데 노원','서울',37.6552795424894,127.061391618274],
+        ['현대 판교 직영점','성남시 분당구 판교역로146번길 20, 현대백화점 판교점 8층','현대 판교','경기·인천',37.39279369494,127.112017130086],
+        ['분당점','성남시 분당구 황새울로 348','분당','경기·인천',37.3865448156968,127.123697539493],
+        ['수원점','수원시 영통구 덕영대로 1513','수원','경기·인천',37.2461692598182,127.056234678513],
+        ['리빙파워센터 용인 직영점','용인시 기흥구 신고매로 59, 리빙파워센터 지하 3층','용인 리빙파워센터','경기·인천',37.2237221,127.1148643],
+        ['스타필드 고양 직영점','고양시 덕양구 고양대로 1955, 스타필드 고양점 B1','스타필드 고양','경기·인천',37.6469771187284,126.89477806511],
+        ['현대 킨텍스 직영점','고양시 일산서구 호수로 817, 현대백화점 킨텍스점 7층','현대 킨텍스','경기·인천',37.6679852145335,126.751647571454],
+        ['롯데 인천 직영점','인천 미추홀구 연남로 35, 롯데백화점 인천점 5층','롯데 인천','경기·인천',37.4427212,126.7011454],
+        ['인천 직영점','인천 남동구 남동대로 767','인천','경기·인천',37.4509317231547,126.707447756106],
+        ['롯데 안산 직영점','안산시 단원구 중앙대로 873, 롯데백화점 안산점 신관 3층','롯데 안산','경기·인천',37.3174820881024,126.833787823399],
+        ['현대 중동 직영점','부천시 원미구 길주로 180, 현대백화점 중동점 7층','현대 중동','경기·인천',37.5043163132049,126.76208267382],
+        ['신세계 의정부 직영점','의정부시 평화로 525, 신세계백화점 의정부점 8층','신세계 의정부','경기·인천',37.7379562781405,127.0458721684],
+        ['롯데 구리 직영점','구리시 경춘로 261, 롯데백화점 구리점 7층','롯데 구리','경기·인천',37.6027360022071,127.143796142875],
+        ['AK 원주 직영점','원주시 봉화로 1, AK플라자 원주점 6층','AK 원주','강원',37.345730271733,127.927649555629],
+        ['현대 충청 직영점','청주시 흥덕구 직지대로 308, 현대백화점 충청점 5층','현대 충청','충청',36.6447633,127.4262629],
+        ['청주점','청주시 서원구 1순환로 1044','청주','충청',36.6064604,127.4821746],
+        ['신세계 천안아산 직영점','천안시 동남구 만남로 43, 신세계 천안아산점 A관 4층','신세계 천안아산','충청',36.8202827,127.1567089],
+        ['대전 직영점','대전 서구 대덕대로 203','대전','충청',36.3512439449449,127.377927544831],
+        ['순천 직영점','순천시 백강로 367','순천','전라',34.96645350000001,127.5212097],
+        ['전주 직영점','전주시 완산구 홍산로 254','전주','전라',35.8163712,127.1064547],
+        ['광주점','광주 서구 상무중앙로 58','광주','전라',35.1521187862479,126.848918457002],
+        ['신세계 센텀시티몰점','부산 해운대구 센텀4로 15, 센텀시티몰 지하2층','센텀시티몰','경상',35.1698614224623,129.12829006113],
+        ['부산해운대','부산 해운대구 해운대로 601','부산 해운대','경상',35.1631637907768,129.157263432598],
+        ['롯데 광복 직영점','부산 중구 중앙대로 2, 롯데백화점 광복점 9층','롯데 광복','경상',35.0979848964696,129.036632251021],
+        ['롯데 동래 직영점','부산 동래구 중앙대로 1393, 롯데백화점 동래점 7층','롯데 동래','경상',35.2118021,129.0774473],
+        ['현대 울산 직영점','울산 남구 삼산로 261, 현대백화점 울산점 11층','현대 울산','경상',35.5395698929406,129.335811485046],
+        ['울산 직영점','울산 남구 삼산중로 65','울산','경상',35.5393147062958,129.335114300306],
+        ['롯데 창원 직영점','창원시 성산구 중앙대로 124, 롯데백화점 창원점 지하 1층','롯데 창원','경상',35.2245696276926,128.681839748806],
+        ['신세계 마산 직영점','창원시 마산합포구 합포로 251, 신세계백화점 마산점 8층','신세계 마산','경상',35.2195839321275,128.586590721846],
+        ['신세계 김해 직영점','김해시 김해대로 2232, 신세계백화점 김해점 4층','신세계 김해','경상',35.2293396295983,128.872242572055],
+        ['갤러리아 진주 직영점','진주시 진주대로 1095, 갤러리아백화점 진주점 6층','갤러리아 진주','경상',35.1967109130245,128.082322184482],
+        ['포항 직영점','포항시 남구 포스코대로 390','포항','경상',36.0150908,129.3648784],
+        ['대구달서 직영점','대구 달서구 달구벌대로 1676','대구달서','경상',35.8543469654109,128.549249082075],
+        ['대구수성 직영점','대구 수성구 동대구로 133','대구수성','경상',35.8424114,128.6236677],
+        ['제주점','제주시 1100로 3323-1','제주','제주',33.48322279926,126.480350903377]
+      ];
+      var GAL_REF = [37.4844, 127.0343];   // 양재역 (강남·서초 중심)
+      var GAL_N = 6;                        // 칩으로 보여줄 가까운 지점 수
+
+      var body = document.getElementById('galBody');
+      var prev = document.getElementById('galPrev');
+      var err = document.getElementById('galErr');
+      var help = document.getElementById('galHelp');
+      var sendBtn = document.getElementById('galSend');
+      var copyBtn = document.getElementById('galCopy');
+      var promptA = document.getElementById('galPrompt');
+      var storeChips = document.getElementById('galStoreChips');
+      var storeNote = document.getElementById('galStoreNote');
+      var geoBtn = document.getElementById('galGeo');
+      var dateIn = document.getElementById('galDate');
+      var memoIn = document.getElementById('galMemo');
+      var selStore = document.getElementById('galStoreSel');
+      var inStore = document.getElementById('galStoreCustom');
+      var inProd = document.getElementById('galProdCustom');
+      var fStore = document.getElementById('galFStore');
+      var fDate = document.getElementById('galFDate');
+      var fTime = document.getElementById('galFTime');
+      var WD = ['일', '월', '화', '수', '목', '금', '토'];
+      var appMode = !/^https?:$/.test(location.protocol);
+      var store = '', time = '', people = '', customStore = false, customProd = false;
+
+      function chips(sel) { return Array.prototype.slice.call(document.querySelectorAll(sel + ' .gal-chip')); }
+      function iso(d) {
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      }
+      function esc(s) {
+        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+      function label(s) { return s[0] + ' · ' + s[1]; }
+      function km(pt, s) {
+        var R = 6371, p = Math.PI / 180;
+        var la = s[4], lo = s[5];
+        var dla = (la - pt[0]) * p, dlo = (lo - pt[1]) * p;
+        var h = Math.sin(dla / 2) * Math.sin(dla / 2)
+          + Math.cos(pt[0] * p) * Math.cos(la * p) * Math.sin(dlo / 2) * Math.sin(dlo / 2);
+        return 2 * R * Math.asin(Math.sqrt(h));
+      }
+      function near(pt) {
+        return GAL_STORES.slice().sort(function (a, b) { return km(pt, a) - km(pt, b); });
+      }
+      function kmText(d) {
+        return (d < 10 ? (Math.round(d * 10) / 10).toFixed(1) : String(Math.round(d))) + 'km';
+      }
+      function renderChips(list, pt, badge) {
+        var h = '';
+        list.forEach(function (s, i) {
+          var d = km(pt, s);
+          h += '<button class="gal-chip' + (label(s) === store ? ' is-on' : '') + '" type="button" data-store="' + esc(label(s)) + '">'
+            + (i === 0 && badge ? '<em class="gal-badge">' + badge + '</em>' : '')
+            + esc(s[2]) + '<span class="gal-km">' + kmText(d) + '</span></button>';
+        });
+        h += '<button class="gal-chip" type="button" data-store="__custom">기타 지점 직접 입력</button>';
+        storeChips.innerHTML = h;
+      }
+      function fillSelect() {
+        var groups = {}, order = [];
+        GAL_STORES.forEach(function (s) {
+          if (!groups[s[3]]) { groups[s[3]] = []; order.push(s[3]); }
+          groups[s[3]].push(s);
+        });
+        var h = '<option value="">다른 지점 찾기 — 전체 46개 갤러리</option>';
+        order.forEach(function (r) {
+          var arr = (r === '서울' || r === '경기·인천')
+            ? near(GAL_REF).filter(function (s) { return s[3] === r; })
+            : groups[r];
+          h += '<optgroup label="' + esc(r) + '">';
+          arr.forEach(function (s) {
+            h += '<option value="' + esc(label(s)) + '">' + esc(s[0]) + '</option>';
+          });
+          h += '</optgroup>';
+        });
+        selStore.innerHTML = h;
+      }
+
+      /* 날짜 */
+      var today = new Date(); today.setHours(0, 0, 0, 0);
+      dateIn.min = iso(today);
+      dateIn.value = iso(new Date(today.getTime() + 86400000));
+      function dateLabel(v) {
+        if (!v) return '';
+        var p = v.split('-');
+        var d = new Date(+p[0], +p[1] - 1, +p[2]);
+        return p[0] + '.' + (+p[1]) + '.' + (+p[2]) + '(' + WD[d.getDay()] + ')';
+      }
+
+      function storeText() { return customStore ? inStore.value.trim() : store; }
+      function prodText() {
+        var out = [];
+        chips('#galProdChips').forEach(function (c) {
+          var v = c.getAttribute('data-prod');
+          if (v !== '__custom' && c.classList.contains('is-on')) out.push(v);
+        });
+        if (customProd && inProd.value.trim()) out.push(inProd.value.trim());
+        return out.join(', ');
+      }
+      function compose() {
+        var memo = (memoIn.value || '').replace(/\s+/g, ' ').trim();
+        return '[코웨이 갤러리 체험 예약 문의]\n'
+          + '- 희망 지점: ' + (storeText() || '미정') + '\n'
+          + '- 희망 날짜/시간: ' + (dateLabel(dateIn.value) || '미정') + (time ? ' ' + time : '') + '\n'
+          + '- 체험 제품: ' + (prodText() || '미지정 (매장에서 둘러보기)') + '\n'
+          + '- 인원/메모: ' + (people || '미정') + (memo ? ' / ' + memo : '');
+      }
+      function valid() { return !!(storeText() && dateIn.value && time); }
+      function refresh() {
+        prev.textContent = compose();
+        if (valid()) {
+          fStore.classList.remove('is-missing');
+          fDate.classList.remove('is-missing');
+          fTime.classList.remove('is-missing');
+          err.hidden = true;
+        }
+      }
+      function markMissing() {
+        fStore.classList.toggle('is-missing', !storeText());
+        fDate.classList.toggle('is-missing', !dateIn.value);
+        fTime.classList.toggle('is-missing', !time);
+        var miss = [];
+        if (!storeText()) miss.push('지점을');
+        if (!dateIn.value) miss.push('날짜를');
+        if (!time) miss.push('시간대를');
+        err.textContent = miss.join(' · ') + ' 골라 주세요.';
+        var first = !storeText() ? fStore : (!dateIn.value ? fDate : fTime);
+        err.hidden = false;
+        try { first.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) { first.scrollIntoView(); }
+      }
+
+      /* 기본 선택: 양재·도곡에서 가장 가까운 지점 */
+      var initial = near(GAL_REF);
+      store = label(initial[0]);
+      fillSelect();
+      renderChips(initial.slice(0, GAL_N), GAL_REF, '가까운 곳');
+      selStore.value = store;
+
+      /* 지점 칩 (위임) */
+      storeChips.addEventListener('click', function (ev) {
+        var c = ev.target.closest ? ev.target.closest('.gal-chip') : null;
+        if (!c) return;
+        var v = c.getAttribute('data-store');
+        Array.prototype.forEach.call(storeChips.querySelectorAll('.gal-chip'), function (x) {
+          x.classList.toggle('is-on', x === c);
+        });
+        if (v === '__custom') {
+          customStore = true; store = ''; selStore.value = '';
+          inStore.hidden = false; inStore.focus();
+        } else {
+          customStore = false; store = v; inStore.hidden = true; selStore.value = v;
+        }
+        refresh();
+      });
+      selStore.addEventListener('change', function () {
+        if (!selStore.value) return;
+        Array.prototype.forEach.call(storeChips.querySelectorAll('.gal-chip'), function (x) {
+          x.classList.remove('is-on');
+        });
+        customStore = false;
+        store = selStore.value;
+        inStore.hidden = true;
+        refresh();
+      });
+      inStore.addEventListener('input', refresh);
+
+      /* 내 위치로 가까운 지점 찾기 */
+      geoBtn.addEventListener('click', function () {
+        if (!navigator.geolocation) {
+          storeNote.textContent = '이 브라우저에서는 위치를 쓸 수 없습니다. 아래 목록에서 골라 주세요.';
+          return;
+        }
+        geoBtn.disabled = true;
+        geoBtn.textContent = '위치 확인 중…';
+        navigator.geolocation.getCurrentPosition(function (pos) {
+          var pt = [pos.coords.latitude, pos.coords.longitude];
+          var list = near(pt);
+          customStore = false; inStore.hidden = true;
+          store = label(list[0]);
+          renderChips(list.slice(0, GAL_N), pt, '가장 가까움');
+          selStore.value = store;
+          storeNote.textContent = '내 위치에서 가까운 순 · 직선거리';
+          geoBtn.disabled = false;
+          geoBtn.textContent = '📍 내 위치로 다시 찾기';
+          refresh();
+        }, function () {
+          geoBtn.disabled = false;
+          geoBtn.textContent = '📍 내 위치로 찾기';
+          storeNote.textContent = '위치를 확인하지 못했어요. 아래 [다른 지점 찾기]에서 골라 주세요.';
+        }, { timeout: 8000, maximumAge: 600000 });
+      });
+
+      /* 날짜 · 시간대 */
+      $$('#galDayChips .gal-chip').forEach(function (c) {
+        c.addEventListener('click', function () {
+          var n = parseInt(c.getAttribute('data-day'), 10) || 0;
+          dateIn.value = iso(new Date(today.getTime() + n * 86400000));
+          refresh();
+        });
+      });
+      dateIn.addEventListener('change', refresh);
+      chips('#galTimeChips').forEach(function (c) {
+        c.addEventListener('click', function () {
+          var on = !c.classList.contains('is-on');
+          chips('#galTimeChips').forEach(function (x) { x.classList.remove('is-on'); });
+          if (on) { c.classList.add('is-on'); time = c.getAttribute('data-time'); }
+          else time = '';
+          refresh();
+        });
+      });
+
+      /* 제품 */
+      chips('#galProdChips').forEach(function (c) {
+        c.addEventListener('click', function () {
+          if (c.getAttribute('data-prod') === '__custom') {
+            customProd = !customProd;
+            c.classList.toggle('is-on', customProd);
+            inProd.hidden = !customProd;
+            if (customProd) inProd.focus();
+          } else {
+            c.classList.toggle('is-on');
+          }
+          refresh();
+        });
+      });
+      inProd.addEventListener('input', refresh);
+
+      /* 인원 */
+      chips('#galPeopleChips').forEach(function (c) {
+        c.addEventListener('click', function () {
+          var on = !c.classList.contains('is-on');
+          chips('#galPeopleChips').forEach(function (x) { x.classList.remove('is-on'); });
+          if (on) { c.classList.add('is-on'); people = c.getAttribute('data-people'); }
+          else people = '';
+          refresh();
+        });
+      });
+      memoIn.addEventListener('input', refresh);
+
+      /* 복사 */
+      function fallbackCopy(t) {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = t;
+          ta.setAttribute('readonly', '');
+          ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;';
+          document.body.appendChild(ta);
+          ta.select();
+          ta.setSelectionRange(0, t.length);
+          var ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          return ok;
+        } catch (e) { return false; }
+      }
+      function copyText(t) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(t).catch(function () { fallbackCopy(t); });
+        } else fallbackCopy(t);
+      }
+      function flash(btn, txt) {
+        var old = btn.getAttribute('data-old') || btn.textContent;
+        btn.setAttribute('data-old', old);
+        btn.textContent = txt;
+        clearTimeout(btn._t);
+        btn._t = setTimeout(function () { btn.textContent = old; }, 1800);
+      }
+      copyBtn.addEventListener('click', function () {
+        copyText(compose());
+        flash(copyBtn, '복사했어요 ✓');
+      });
+
+      /* 예약 문자 보내기 */
+      sendBtn.addEventListener('click', function () {
+        if (!valid()) { markMissing(); return; }
+        var text = compose();
+        try { localStorage.setItem('gal_body', text); } catch (e) {}
+        if (!appMode) {
+          var isIOS = /iP(hone|od|ad)/.test(navigator.userAgent)
+            || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+          location.href = 'sms:01073428883' + (isIOS ? '&body=' : '?body=') + encodeURIComponent(text);
+          help.textContent = '문자 앱이 열리지 않으면 [예약 내용 복사]를 눌러 010-7342-8883으로 붙여넣어 보내 주세요.';
+        } else {
+          copyText(text);
+          flash(sendBtn, '복사했어요 ✓');
+          help.textContent = '앱에서는 문자 앱이 바로 열리지 않습니다. 내용을 복사했으니 문자 앱에 붙여넣어 010-7342-8883으로 보내 주세요.';
+        }
+      });
+
+      if (appMode) {
+        sendBtn.textContent = '예약 내용 복사';
+        copyBtn.hidden = true;
+        promptA.hidden = false;
+        help.textContent = '앱에서는 문자 앱이 바로 열리지 않아 내용을 복사합니다. 복사한 내용을 010-7342-8883으로 보내시거나 [닥터에게 요청]을 눌러 주세요.';
+      }
+
+      /* 열기 / 닫기 */
+      var scrollY = 0;
+      function open(ev) {
+        if (ev) ev.preventDefault();
+        scrollY = window.pageYOffset;
+        sheet.hidden = false;
+        document.body.style.overflow = 'hidden';
+        body.scrollTop = 0;
+        refresh();
+      }
+      function close() {
+        if (sheet.hidden) return;
+        sheet.hidden = true;
+        document.body.style.overflow = '';
+        window.scrollTo(0, scrollY);
+      }
+      sheet.addEventListener('click', function (e) {
+        if (e.target.closest('[data-galclose]')) close();
+      });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+      $$('[data-gallery]').forEach(function (a) { a.addEventListener('click', open); });
+
+      var deep = window.__GAL_DEEP === true;
+      if (deep) setTimeout(function () { open(); }, 60);
+
+      refresh();
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initGallery);
+    else initGallery();
   })();
 </script>
 
