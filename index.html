@@ -579,14 +579,15 @@
   @media (hover: hover) { .tile:hover { border-color: var(--mint); } }
   .tile-emoji { font-size: 22px; line-height: 1.15; }
   .tile-name { margin-top: 5px; font-size: 13.5px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; }
-  .tile-count { margin-top: 2px; font-size: 10.5px; font-weight: 700; color: var(--muted); }
+  .tile-items { margin-top: 3px; font-size: 10.5px; font-weight: 700; color: var(--muted); line-height: 1.45; letter-spacing: -0.01em; word-break: keep-all; }
+  .tile-count { margin-top: 3px; font-size: 10.5px; font-weight: 700; color: var(--muted); }
   .tile.is-promo {
     background:
       radial-gradient(120% 90% at 90% -10%, rgba(75, 227, 205, 0.35) 0%, rgba(75, 227, 205, 0) 60%),
       linear-gradient(155deg, #0b3a30 0%, #0a1e35 100%);
     border-color: transparent; color: #eafff9;
   }
-  .tile.is-promo .tile-count { color: rgba(214, 255, 247, 0.78); }
+  .tile.is-promo .tile-count, .tile.is-promo .tile-items { color: rgba(214, 255, 247, 0.82); }
 
   /* ── 스티키 바 · 검색 · 탭 ─────────────────── */
   .stick {
@@ -861,7 +862,8 @@
   .tile { min-height: 66px; padding: 9px 11px 8px; border-radius: 13px; }
   .tile-emoji { font-size: 19px; }
   .tile-name { margin-top: 3px; font-size: 12.5px; }
-  .tile-count { font-size: 10px; }
+  .tile-items { margin-top: 2px; font-size: 9.8px; line-height: 1.42; }
+  .tile-count { margin-top: 3px; font-size: 10px; }
   .guide-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 9px; }
   .gcard {
     display: flex; flex-direction: column; align-items: flex-start; gap: 1px;
@@ -1117,14 +1119,14 @@
       <a class="qk" href="https://cowayshare.onelink.me/0RpM/owrwybe9"><span class="qk-e" aria-hidden="true">💳</span><span class="qk-t">코라솔 할인</span><span class="qk-s">최대 600만 원</span></a>
     </div>
     <div class="tiles">
-        <button class="tile is-promo" type="button" data-go="promo"><span class="tile-emoji" aria-hidden="true">🔥</span><span class="tile-name">12월 행사 모아보기</span><span class="tile-count" data-count="promo"></span></button>
-        <button class="tile " type="button" data-go="water"><span class="tile-emoji" aria-hidden="true">💧</span><span class="tile-name">정수기</span><span class="tile-count" data-count="water"></span></button>
-        <button class="tile " type="button" data-go="ice"><span class="tile-emoji" aria-hidden="true">🧊</span><span class="tile-name">얼음정수기</span><span class="tile-count" data-count="ice"></span></button>
-        <button class="tile " type="button" data-go="bed"><span class="tile-emoji" aria-hidden="true">🛏️</span><span class="tile-name">매트리스·프레임</span><span class="tile-count" data-count="bed"></span></button>
-        <button class="tile " type="button" data-go="massage"><span class="tile-emoji" aria-hidden="true">💆</span><span class="tile-name">안마의자·마사지</span><span class="tile-count" data-count="massage"></span></button>
-        <button class="tile " type="button" data-go="air"><span class="tile-emoji" aria-hidden="true">🌬️</span><span class="tile-name">공기·제습</span><span class="tile-count" data-count="air"></span></button>
-        <button class="tile " type="button" data-go="kitchen"><span class="tile-emoji" aria-hidden="true">🚿</span><span class="tile-name">비데·주방·기타</span><span class="tile-count" data-count="kitchen"></span></button>
-        <button class="tile " type="button" data-go="pkg"><span class="tile-emoji" aria-hidden="true">🎁</span><span class="tile-name">베스트 케어 패키지</span><span class="tile-count" data-count="pkg"></span></button>
+        <button class="tile is-promo" type="button" data-go="promo"><span class="tile-emoji" aria-hidden="true">🔥</span><span class="tile-name">12월 행사 모아보기</span><span class="tile-items">만원의 행복 · 반값의 행복 · 24개월 힐링</span><span class="tile-count" data-count="promo"></span></button>
+        <button class="tile " type="button" data-go="water"><span class="tile-emoji" aria-hidden="true">💧</span><span class="tile-name">정수기</span><span class="tile-items">아이콘 · 노블 · 엘리트 · 스위치 · 워터스탠드</span><span class="tile-count" data-count="water"></span></button>
+        <button class="tile " type="button" data-go="ice"><span class="tile-emoji" aria-hidden="true">🧊</span><span class="tile-name">얼음정수기</span><span class="tile-items">아이콘 얼음 · 카페 · 아이스 스탠드 · 스파클링 · 엘리트 RO</span><span class="tile-count" data-count="ice"></span></button>
+        <button class="tile " type="button" data-go="bed"><span class="tile-emoji" aria-hidden="true">🛏️</span><span class="tile-name">매트리스·프레임</span><span class="tile-items">매트리스 · 모션베드 · 프레임 · 파운데이션</span><span class="tile-count" data-count="bed"></span></button>
+        <button class="tile " type="button" data-go="massage"><span class="tile-emoji" aria-hidden="true">💆</span><span class="tile-name">안마의자·마사지</span><span class="tile-items">안마의자 · 마사지셋 · 코어셋</span><span class="tile-count" data-count="massage"></span></button>
+        <button class="tile " type="button" data-go="air"><span class="tile-emoji" aria-hidden="true">🌬️</span><span class="tile-name">공기·제습</span><span class="tile-items">공기청정기 · 제습기 · 가습 · 벽걸이 에어컨</span><span class="tile-count" data-count="air"></span></button>
+        <button class="tile " type="button" data-go="kitchen"><span class="tile-emoji" aria-hidden="true">🚿</span><span class="tile-name">비데·주방·기타</span><span class="tile-items">비데 · 인덕션 · 전기레인지 · 음식물처리기 · 연수기 · 의류청정기 · 보행보조 로봇 · 테라솔</span><span class="tile-count" data-count="kitchen"></span></button>
+        <button class="tile " type="button" data-go="pkg"><span class="tile-emoji" aria-hidden="true">🎁</span><span class="tile-name">베스트 케어 패키지</span><span class="tile-items">가전 결합 · 침실·라이프 · 침대 세트</span><span class="tile-count" data-count="pkg"></span></button>
     </div>
     <p class="price-note">표기 요금은 2026년 12월 기준 기본 약정 최저가(약정·관리유형·사이즈별 상이)이며, 제휴카드·코라솔 결합 시 추가 할인됩니다.</p>
     <p class="price-note discNote" id="discNote" hidden>카드 할인은 예상치입니다. 전월 실적·카드사·프로모션 회차에 따라 실제 청구할인은 달라질 수 있습니다(0원 면제 회차 제외).</p>
@@ -1185,7 +1187,7 @@
       </span>
       <div>
         <h2>정수기</h2>
-        <span class="sec-note">직수·빌트인·스탠드 · 링크 없는 모델은 문자로 견적 문의</span>
+        <span class="sec-note">아이콘 · 노블 · 엘리트 · 스위치 · 워터스탠드 · 링크 없는 모델은 문자로 견적 문의</span>
       </div>
       <span class="sec-count">15종</span>
     </div>
@@ -1379,7 +1381,7 @@
       </span>
       <div>
         <h2>얼음정수기</h2>
-        <span class="sec-note">얼음·스파클링·스탠드 · 링크 없는 모델은 문자로 견적 문의</span>
+        <span class="sec-note">아이콘 얼음 · 카페 · 아이스 스탠드 · 스파클링 · 엘리트 RO · 링크 없는 모델은 문자로 견적 문의</span>
       </div>
       <span class="sec-count">7종</span>
     </div>
@@ -1472,7 +1474,7 @@
       <span class="sec-icon sec-emoji" aria-hidden="true">🛏️</span>
       <div>
         <h2>매트리스 · 프레임</h2>
-        <span class="sec-note">모델을 고르고 사이즈를 눌러 요금을 확인하세요</span>
+        <span class="sec-note">매트리스 · 모션베드 · 프레임 · 파운데이션 · 사이즈를 눌러 요금 확인</span>
       </div>
       <span class="sec-count">44모델</span>
     </div>
@@ -2017,7 +2019,7 @@
       </span>
       <div>
         <h2>안마의자 · 마사지</h2>
-        <span class="sec-note">비렉스 안마의자·마사지셋 · 링크 없는 모델은 문자로 견적 문의</span>
+        <span class="sec-note">안마의자 · 마사지셋 · 코어셋 · 링크 없는 모델은 문자로 견적 문의</span>
       </div>
       <span class="sec-count">6종</span>
     </div>
@@ -2115,7 +2117,7 @@
       </span>
       <div>
         <h2>공기 · 제습 · 냉방</h2>
-        <span class="sec-note">공기청정기·제습·가습·에어컨 · 링크 없는 모델은 문자로 견적 문의</span>
+        <span class="sec-note">공기청정기 · 제습기 · 가습 · 벽걸이 에어컨 · 링크 없는 모델은 문자로 견적 문의</span>
       </div>
       <span class="sec-count">20종</span>
     </div>
@@ -2365,8 +2367,8 @@
         </svg>
       </span>
       <div>
-        <h2>주방가전</h2>
-        <span class="sec-note">전기레인지·음식물처리기 · 링크 없는 모델은 문자로 견적 문의</span>
+        <h2>주방 · 인덕션</h2>
+        <span class="sec-note">인덕션 · 전기레인지 · 하이라이트 · 음식물처리기 · 링크 없는 모델은 문자로 견적 문의</span>
       </div>
       <span class="sec-count">9종</span>
     </div>
@@ -2492,7 +2494,7 @@
       </span>
       <div>
         <h2>비데</h2>
-        <span class="sec-note">비데 단품 · 링크 없는 모델은 문자로 견적 문의</span>
+        <span class="sec-note">더블케어 · 더매너 · 컴팩트 · 슬리믹 · 스타일 · 저수압 · 프라임 · 링크 없는 모델은 문자로 견적 문의</span>
       </div>
       <span class="sec-count">8종</span>
     </div>
@@ -2601,8 +2603,8 @@
     <div class="sec-head">
       <span class="sec-icon sec-emoji" aria-hidden="true">🚿</span>
       <div>
-        <h2>연수기 · 의류청정기</h2>
-        <span class="sec-note">연수기 · 의류청정기 · 링크 없는 모델은 문자로 견적 문의</span>
+        <h2>기타 · 연수기·의류청정기</h2>
+        <span class="sec-note">스킨플러스 연수기 · 연수기 기본형 · 사계절 더블케어 의류청정기 · 링크 없는 모델은 문자로 견적 문의</span>
       </div>
       <span class="sec-count">4종</span>
     </div>
@@ -2667,7 +2669,7 @@
       </span>
       <div>
         <h2>웰니스 · 헬스케어</h2>
-        <span class="sec-note">보행보조 로봇 · 의료기기 테라솔 · 링크 없는 모델은 문자로 견적 문의</span>
+        <span class="sec-note">보행보조 웨어러블 로봇 · 테라솔 U · 테라솔 P · 링크 없는 모델은 문자로 견적 문의</span>
       </div>
       <span class="sec-count">4종</span>
     </div>
