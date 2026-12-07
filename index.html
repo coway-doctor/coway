@@ -3,6 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5TBQH103NN"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-5TBQH103NN');
+</script>
 <meta name="theme-color" content="#0a1e35">
 <title>코웨이 상품 링크</title>
 <style>
@@ -4736,6 +4744,106 @@
       if (e.key === 'Escape' && !view.hidden) close();
     });
   })();
+</script>
+
+<!-- GA4 이벤트: 고객이 어떤 제품군·모달·문의 버튼을 보는지 -->
+<script>
+(function () {
+  var TABS = {
+    promo: '12월 행사', water: '정수기', ice: '얼음정수기', bed: '매트리스·프레임',
+    massage: '안마의자', air: '공기·제습', kitchen: '주방·비데·로봇', pkg: '패키지', all: '전체'
+  };
+  function send(name, params) {
+    if (typeof window.gtag !== 'function') return;
+    try {
+      var p = params || {};
+      p.transport_type = 'beacon';
+      window.gtag('event', name, p);
+    } catch (e) {}
+  }
+  function txt(el, sel, n) {
+    var t = el.querySelector(sel);
+    return t ? (t.textContent || '').replace(/\s+/g, ' ').trim().slice(0, n || 50) : '';
+  }
+  function product(el) {
+    var name = el.getAttribute('data-name') || txt(el, '.it-name') || txt(el, '.pkg-name');
+    var code = el.getAttribute('data-code') || txt(el, '.it-code') || txt(el, '.pkg-no');
+    var tab = el.getAttribute('data-tab') || el.getAttribute('data-pcat') || '';
+    var p = { item_name: name, item_id: code };
+    if (tab) { p.item_tab = tab; p.item_tab_name = TABS[tab] || tab; }
+    var price = parseInt(el.getAttribute('data-price'), 10) || 0;
+    if (!price) {
+      var won = el.querySelector('.it-won') || el.querySelector('.pkg-won');
+      var m = won ? /([\d,]+)/.exec(won.textContent || '') : null;
+      if (m) price = parseInt(m[1].replace(/,/g, ''), 10) || 0;
+    }
+    if (price) p.value = price;
+    return p;
+  }
+
+  document.addEventListener('click', function (ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+
+    /* 모달·자료 */
+    if (t.closest('[data-gallery]')) { send('modal_open', { modal: 'gallery_booking' }); return; }
+    if (t.closest('[data-cardben]')) { send('modal_open', { modal: 'card_benefit' }); return; }
+    var gd = t.closest('[data-guide]');
+    if (gd) { send('guide_open', { guide_id: gd.getAttribute('data-guide') || '' }); return; }
+
+    /* 갤러리 예약 진행 */
+    if (t.closest('#galSend')) { send('gallery_submit', { method: 'sms' }); return; }
+    if (t.closest('#galCopy')) { send('gallery_submit', { method: 'copy' }); return; }
+
+    /* 문의(전화·문자·앱 메시지) */
+    if (t.closest('a[href^="tel:"]')) { send('contact_click', { method: 'phone' }); return; }
+    if (t.closest('a[href^="sms:"]')) { send('contact_click', { method: 'sms' }); return; }
+    if (t.closest('a[href^="prompt:"]')) { send('contact_click', { method: 'message' }); return; }
+
+    /* 제품군 탭 전환 */
+    var tab = t.closest('.tab[data-tab]');
+    if (tab) { var id = tab.getAttribute('data-tab'); send('tab_view', { tab_id: id, tab_name: TABS[id] || id, from: 'tab_bar' }); return; }
+    var tile = t.closest('.tile[data-go]');
+    if (tile) { var go = tile.getAttribute('data-go'); send('tab_view', { tab_id: go, tab_name: TABS[go] || go, from: 'home_tile' }); return; }
+
+    /* 옵션·필터 */
+    var sz = t.closest('.sz');
+    if (sz) {
+      var card = sz.closest('.item');
+      var pp = card ? product(card) : {};
+      pp.size_label = (sz.textContent || '').trim().slice(0, 20);
+      send('size_select', pp); return;
+    }
+    var pf = t.closest('.pf');
+    if (pf) {
+      var f = pf.getAttribute('data-pcat') || pf.getAttribute('data-bcat') || (pf.textContent || '').trim().slice(0, 20);
+      send('filter_click', { filter: f }); return;
+    }
+    var cbt = t.closest('[data-cbt-f]');
+    if (cbt) { send('filter_click', { filter: 'card_' + (cbt.getAttribute('data-cbt-f') || '') }); return; }
+    var seg = t.closest('#discSeg .seg-btn');
+    if (seg) { send('filter_click', { filter: 'discount_' + (seg.getAttribute('data-d') || '0') }); return; }
+    if (t.closest('#promoOnly')) { send('filter_click', { filter: 'promo_only' }); return; }
+
+    /* 제품 카드 */
+    var pkg = t.closest('.pkg');
+    if (pkg) { send('item_click', product(pkg)); return; }
+    var it = t.closest('.item');
+    if (it) { send('item_click', product(it)); return; }
+
+    /* 상단 혜택 타일 */
+    var qk = t.closest('.qk');
+    if (qk) { send('hero_click', { label: txt(qk, '.qk-t') }); return; }
+  }, true);
+
+  /* 검색어 */
+  var form = document.getElementById('searchForm');
+  if (form) form.addEventListener('submit', function () {
+    var q = document.getElementById('q');
+    var v = q && q.value ? q.value.trim() : '';
+    if (v) send('search', { search_term: v.slice(0, 40) });
+  });
+})();
 </script>
 
 </body>
