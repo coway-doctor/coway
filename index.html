@@ -1062,6 +1062,52 @@
   @media (prefers-color-scheme: dark) {
     .qk.is-hero { border-color: rgba(75, 227, 205, 0.42); }
   }
+
+  /* ── 모아보기: 제품군 칩·묶음·혜택 안내 ─────────────── */
+  .pgrp-hint { margin: -2px 0 8px; font-size: 10.8px; line-height: 1.45; color: var(--muted); letter-spacing: -0.01em; }
+  .pgrp-bar { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+  .pf-grp { font-size: 11.5px; padding: 6px 10px; }
+  .pgrp-list { display: block; }
+  .pgrp { margin: 0 0 15px; }
+  .pgrp[hidden] { display: none; }
+  .pgrp-head {
+    display: flex; align-items: center; gap: 6px;
+    margin: 0 0 8px; padding-bottom: 6px; border-bottom: 1px solid var(--line);
+  }
+  .pgrp-e { font-size: 14px; line-height: 1; }
+  .pgrp-t { font-size: 12.5px; font-weight: 800; letter-spacing: -0.02em; }
+  .pgrp-n { margin-left: 1px; font-size: 10.5px; font-weight: 800; color: var(--muted); }
+  .pbn {
+    margin: 0 0 9px; padding: 11px 12px 11px 13px; border-radius: 13px;
+    background: linear-gradient(180deg, #fff8f0 0%, #fffdfa 100%);
+    border: 1px solid #f6ddc2;
+  }
+  .pbn-top { display: flex; align-items: center; gap: 6px; }
+  .pbn-e { font-size: 15px; line-height: 1; }
+  .pbn-tag {
+    font-size: 9.5px; font-weight: 800; color: #b45309;
+    background: #fff3e4; border: 1px solid #f6ddc2; border-radius: 999px; padding: 1px 7px;
+  }
+  .pbn-t { margin: 6px 0 0; font-size: 12.5px; font-weight: 800; line-height: 1.35; letter-spacing: -0.02em; word-break: keep-all; }
+  .pbn-l { margin: 5px 0 0; padding: 0; list-style: none; }
+  .pbn-l li { position: relative; padding-left: 9px; font-size: 11px; line-height: 1.5; color: var(--muted); word-break: keep-all; }
+  .pbn-l li::before { content: '·'; position: absolute; left: 2px; top: 0; }
+  .it-new {
+    display: inline-block; margin-top: 5px; font-size: 9.5px; font-weight: 800;
+    color: #6d28d9; background: #f3edff; border: 1px solid #ded0ff; border-radius: 999px; padding: 1px 6px;
+  }
+  .promo-more { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 2px; }
+  .pm-btn {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 7px 11px; border-radius: 10px; border: 1px solid var(--line);
+    background: var(--surface); color: var(--text); font: inherit; font-size: 11.5px; font-weight: 800;
+    text-decoration: none; cursor: pointer;
+  }
+  @media (prefers-color-scheme: dark) {
+    .pbn { background: linear-gradient(180deg, rgba(120, 82, 36, 0.22) 0%, rgba(120, 82, 36, 0.08) 100%); border-color: rgba(246, 200, 140, 0.34); }
+    .pbn-tag { color: #fbbf24; background: rgba(180, 83, 9, 0.28); border-color: rgba(246, 200, 140, 0.34); }
+    .it-new { color: #c4b5fd; background: rgba(109, 40, 217, 0.22); border-color: rgba(167, 139, 250, 0.42); }
+  }
 </style>
 </head>
 <body>
@@ -1129,6 +1175,7 @@
     </div>
     <div class="tiles">
         <button class="tile is-promo" type="button" data-go="promo"><span class="tile-emoji" aria-hidden="true">🔥</span><span class="tile-name">12월 행사 모아보기</span><span class="tile-items">만원의 행복 · 반값 · 24개월 힐링</span><span class="tile-count" data-count="promo"></span></button>
+        <button class="tile is-new" type="button" data-go="newprod"><span class="tile-emoji" aria-hidden="true">✨</span><span class="tile-name">신제품 모아보기</span><span class="tile-items">2026년 출시 · 제품군별</span><span class="tile-count" data-count="newprod"></span></button>
         <button class="tile " type="button" data-go="water"><span class="tile-emoji" aria-hidden="true">💧</span><span class="tile-name">정수기</span><span class="tile-items">아이콘 · 노블 · 엘리트 · 스위치 · 워터스탠드</span><span class="tile-count" data-count="water"></span></button>
         <button class="tile " type="button" data-go="ice"><span class="tile-emoji" aria-hidden="true">🧊</span><span class="tile-name">얼음정수기</span><span class="tile-items">아이콘 얼음 · 카페 · 아이스 스탠드 · 스파클링 · 엘리트 RO</span><span class="tile-count" data-count="ice"></span></button>
         <button class="tile " type="button" data-go="bed"><span class="tile-emoji" aria-hidden="true">🛏️</span><span class="tile-name">매트리스·프레임</span><span class="tile-items">매트리스 · 모션베드 · 프레임 · 파운데이션</span><span class="tile-count" data-count="bed"></span></button>
@@ -1182,7 +1229,28 @@
         </div>
         <span class="sec-count" id="promoCount">0종</span>
       </div>
-      <div class="grid compact" id="promoGrid"></div>
+      <p class="pgrp-hint">보고 싶은 제품군을 고르면 그 행사만 모아 봅니다.</p>
+      <div class="pgrp-bar" id="promoFilter" role="tablist" aria-label="12월 행사 제품군"></div>
+      <div id="promoGrid" class="pgrp-list" data-bar="promoFilter"></div>
+      <div class="promo-more">
+        <button type="button" class="pm-btn" data-cardben>💳 카드 혜택표</button>
+        <a class="pm-btn" href="https://cowayshare.onelink.me/0RpM/owrwybe9">🤝 코라솔 결합 할인</a>
+        <button type="button" class="pm-btn" data-go="pkg">🎁 패키지 2대 이상</button>
+      </div>
+    </section>
+
+    <section class="sec" id="newprod" data-tab="newprod">
+      <div class="sec-head">
+        <span class="sec-icon sec-emoji" aria-hidden="true">✨</span>
+        <div>
+          <h2>신제품 모아보기</h2>
+          <span class="sec-note">2026년 출시 모델 · 코웨이 공식몰 출시월 기준</span>
+        </div>
+        <span class="sec-count" id="newCount">0종</span>
+      </div>
+      <p class="pgrp-hint">출시월이 확인된 모델만 모았습니다. 원래 제품군에도 그대로 있습니다.</p>
+      <div class="pgrp-bar" id="newFilter" role="tablist" aria-label="신제품 제품군"></div>
+      <div id="newGrid" class="pgrp-list" data-bar="newFilter"></div>
     </section>
 
   <!-- 정수기 -->
@@ -1201,7 +1269,7 @@
       <span class="sec-count">15종</span>
     </div>
     <div class="grid">
-      <a class="item" href="https://cowayshare.onelink.me/0RpM/d06rj4lb" data-tab="water" data-label="정수기" data-name="아이콘 정수기 2" data-code="CHP-7211N_V2" data-price="27900" data-promo="1" data-promo-price="10000" data-promo-months="12"><span class="it-thumb"><span class="t-e" aria-hidden="true">💧</span><img src="assets/p/ID0101_5618.jpg" alt="" loading="lazy" width="56" height="56" onerror="this.style.display='none'"></span>
+      <a class="item" href="https://cowayshare.onelink.me/0RpM/d06rj4lb" data-tab="water" data-label="정수기" data-name="아이콘 정수기 2" data-new="2026-05" data-code="CHP-7211N_V2" data-price="27900" data-promo="1" data-promo-price="10000" data-promo-months="12"><span class="it-thumb"><span class="t-e" aria-hidden="true">💧</span><img src="assets/p/ID0101_5618.jpg" alt="" loading="lazy" width="56" height="56" onerror="this.style.display='none'"></span>
         <span class="it-body">
           <span class="it-head"><span class="it-name">아이콘 정수기 2</span></span>
           <span class="it-desc">실속형 기본 직수 정수기</span>
@@ -1214,7 +1282,7 @@
         <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
       </a>
 
-      <a class="item" href="https://cowayshare.onelink.me/0RpM/k0eopfzu" data-tab="water" data-label="정수기" data-name="아이콘 정수기 3" data-code="CHP-7220N" data-price="28900" data-promo="1" data-promo-price="10000" data-promo-months="12"><span class="it-thumb"><span class="t-e" aria-hidden="true">💧</span><img src="assets/p/ID0101_7323.jpg" alt="" loading="lazy" width="56" height="56" onerror="this.style.display='none'"></span>
+      <a class="item" href="https://cowayshare.onelink.me/0RpM/k0eopfzu" data-tab="water" data-label="정수기" data-name="아이콘 정수기 3" data-new="2026-02" data-code="CHP-7220N" data-price="28900" data-promo="1" data-promo-price="10000" data-promo-months="12"><span class="it-thumb"><span class="t-e" aria-hidden="true">💧</span><img src="assets/p/ID0101_7323.jpg" alt="" loading="lazy" width="56" height="56" onerror="this.style.display='none'"></span>
         <span class="it-body">
           <span class="it-head"><span class="it-name">아이콘 정수기 3</span></span>
           <span class="it-desc">얇고 깔끔한 인기 직수 정수기</span>
@@ -1408,7 +1476,7 @@
         <a class="it-cta" href="https://cowayshare.onelink.me/0RpM/0gyei50d" data-prompt="코웨이 상품 링크에서 아이콘 얼음정수기 월 렌탈료·할인 조건을 문자로 문의하고 싶어" aria-label="아이콘 얼음정수기 상세·문의">상세<span aria-hidden="true">→</span></a>
       </div>
 
-      <a class="item" href="https://cowayshare.onelink.me/0RpM/jiceg4wr" data-tab="ice" data-label="얼음정수기" data-name="카페 얼음정수기" data-code="CHPCI-8400N" data-price="53900" data-promo="0"><span class="it-thumb"><span class="t-e" aria-hidden="true">🧊</span><img src="assets/p/ID0101_8512.jpg" alt="" loading="lazy" width="56" height="56" onerror="this.style.display='none'"></span>
+      <a class="item" href="https://cowayshare.onelink.me/0RpM/jiceg4wr" data-tab="ice" data-label="얼음정수기" data-name="카페 얼음정수기" data-new="2026-09" data-code="CHPCI-8400N" data-price="53900" data-promo="0"><span class="it-thumb"><span class="t-e" aria-hidden="true">🧊</span><img src="assets/p/ID0101_8512.jpg" alt="" loading="lazy" width="56" height="56" onerror="this.style.display='none'"></span>
         <span class="it-body">
           <span class="it-head"><span class="it-name">카페 얼음정수기</span><span class="it-code">CHPCI-8400N_WT</span></span>
           <span class="it-desc">카페 감성 디자인, 거실 인테리어</span>
@@ -1494,7 +1562,7 @@
     </div>
     <div class="bed-sub" data-bcat="mattress"><span class="bed-sub-t">매트리스</span><span class="bed-sub-n">22개 모델</span></div>
     <div class="grid">
-      <div class="item is-model" data-active="Q" data-sizes='[{"s":"SS","c":"CMSS-AS05SD","p":90900,"pp":10000,"pm":24,"u":"https://cowayshare.onelink.me/0RpM/9bvsytq7","m":"sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20BEREX%20%EC%8A%A4%EB%A7%88%ED%8A%B8%20%EB%A7%A4%ED%8A%B8%EB%A6%AC%EC%8A%A4%20S8%2B%20%EC%8A%AC%EB%A6%BD%20%EC%8B%B1%ED%81%AC%20%EC%8A%88%ED%8D%BC%EC%8B%B1%EA%B8%80%20SS%20%28CMSS-AS05SD%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4."},{"s":"Q","c":"CMQ-AS05SD","p":112900,"pp":10000,"pm":24,"u":"https://cowayshare.onelink.me/0RpM/33o783pz","m":"sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20BEREX%20%EC%8A%A4%EB%A7%88%ED%8A%B8%20%EB%A7%A4%ED%8A%B8%EB%A6%AC%EC%8A%A4%20S8%2B%20%EC%8A%AC%EB%A6%BD%20%EC%8B%B1%ED%81%AC%20%ED%80%B8%20Q%20%28CMQ-AS05SD%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4."}]' data-tab="bed" data-label="매트리스" data-name="BEREX 스마트 매트리스 S8+ 슬립 싱크" data-code="CMSS-AS05SD · CMQ-AS05SD" data-price="112900" data-promo="1" data-promo-price="10000" data-promo-months="24">
+      <div class="item is-model" data-active="Q" data-sizes='[{"s":"SS","c":"CMSS-AS05SD","p":90900,"pp":10000,"pm":24,"u":"https://cowayshare.onelink.me/0RpM/9bvsytq7","m":"sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20BEREX%20%EC%8A%A4%EB%A7%88%ED%8A%B8%20%EB%A7%A4%ED%8A%B8%EB%A6%AC%EC%8A%A4%20S8%2B%20%EC%8A%AC%EB%A6%BD%20%EC%8B%B1%ED%81%AC%20%EC%8A%88%ED%8D%BC%EC%8B%B1%EA%B8%80%20SS%20%28CMSS-AS05SD%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4."},{"s":"Q","c":"CMQ-AS05SD","p":112900,"pp":10000,"pm":24,"u":"https://cowayshare.onelink.me/0RpM/33o783pz","m":"sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20BEREX%20%EC%8A%A4%EB%A7%88%ED%8A%B8%20%EB%A7%A4%ED%8A%B8%EB%A6%AC%EC%8A%A4%20S8%2B%20%EC%8A%AC%EB%A6%BD%20%EC%8B%B1%ED%81%AC%20%ED%80%B8%20Q%20%28CMQ-AS05SD%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4."}]' data-tab="bed" data-label="매트리스" data-name="BEREX 스마트 매트리스 S8+ 슬립 싱크" data-new="2026-09" data-code="CMSS-AS05SD · CMQ-AS05SD" data-price="112900" data-promo="1" data-promo-price="10000" data-promo-months="24">
         <span class="it-thumb"><span class="t-e" aria-hidden="true">🛏️</span><img src="assets/p/ID0101_8768.jpg" alt="" loading="lazy" width="68" height="68" onerror="this.style.display='none'"></span>
         <span class="it-body">
           <a class="it-main" href="https://cowayshare.onelink.me/0RpM/33o783pz" data-prompt="코웨이 상품 링크에서 BEREX 스마트 매트리스 S8+ 슬립 싱크 월 렌탈료·할인 조건을 문자로 문의하고 싶어">
@@ -1518,7 +1586,7 @@
         </span>
         <a class="it-cta" href="https://cowayshare.onelink.me/0RpM/33qt8qnm" data-prompt="코웨이 상품 링크에서 BEREX 스마트 매트리스 S8+ 월 렌탈료·할인 조건을 문자로 문의하고 싶어" aria-label="BEREX 스마트 매트리스 S8+ 상세·문의">상세<span aria-hidden="true">→</span></a>
       </div>
-      <div class="item is-model" data-active="Q" data-sizes='[{"s":"SS","c":"CMSS-AS04SD","p":76900,"pp":10000,"pm":24,"u":"https://cowayshare.onelink.me/0RpM/ci4m9zoz","m":"sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20BEREX%20%EC%8A%A4%EB%A7%88%ED%8A%B8%20%EB%A7%A4%ED%8A%B8%EB%A6%AC%EC%8A%A4%20S6%2B%20%EC%8A%AC%EB%A6%BD%20%EC%8B%B1%ED%81%AC%20%EC%8A%88%ED%8D%BC%EC%8B%B1%EA%B8%80%20SS%20%28CMSS-AS04SD%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4."},{"s":"Q","c":"CMQ-AS04SD","p":91900,"pp":10000,"pm":24,"u":"https://cowayshare.onelink.me/0RpM/l49w61li","m":"sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20BEREX%20%EC%8A%A4%EB%A7%88%ED%8A%B8%20%EB%A7%A4%ED%8A%B8%EB%A6%AC%EC%8A%A4%20S6%2B%20%EC%8A%AC%EB%A6%BD%20%EC%8B%B1%ED%81%AC%20%ED%80%B8%20Q%20%28CMQ-AS04SD%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4."}]' data-tab="bed" data-label="매트리스" data-name="BEREX 스마트 매트리스 S6+ 슬립 싱크" data-code="CMSS-AS04SD · CMQ-AS04SD" data-price="91900" data-promo="1" data-promo-price="10000" data-promo-months="24">
+      <div class="item is-model" data-active="Q" data-sizes='[{"s":"SS","c":"CMSS-AS04SD","p":76900,"pp":10000,"pm":24,"u":"https://cowayshare.onelink.me/0RpM/ci4m9zoz","m":"sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20BEREX%20%EC%8A%A4%EB%A7%88%ED%8A%B8%20%EB%A7%A4%ED%8A%B8%EB%A6%AC%EC%8A%A4%20S6%2B%20%EC%8A%AC%EB%A6%BD%20%EC%8B%B1%ED%81%AC%20%EC%8A%88%ED%8D%BC%EC%8B%B1%EA%B8%80%20SS%20%28CMSS-AS04SD%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4."},{"s":"Q","c":"CMQ-AS04SD","p":91900,"pp":10000,"pm":24,"u":"https://cowayshare.onelink.me/0RpM/l49w61li","m":"sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20BEREX%20%EC%8A%A4%EB%A7%88%ED%8A%B8%20%EB%A7%A4%ED%8A%B8%EB%A6%AC%EC%8A%A4%20S6%2B%20%EC%8A%AC%EB%A6%BD%20%EC%8B%B1%ED%81%AC%20%ED%80%B8%20Q%20%28CMQ-AS04SD%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4."}]' data-tab="bed" data-label="매트리스" data-name="BEREX 스마트 매트리스 S6+ 슬립 싱크" data-new="2026-09" data-code="CMSS-AS04SD · CMQ-AS04SD" data-price="91900" data-promo="1" data-promo-price="10000" data-promo-months="24">
         <span class="it-thumb"><span class="t-e" aria-hidden="true">🛏️</span><img src="assets/p/ID0101_8770.jpg" alt="" loading="lazy" width="68" height="68" onerror="this.style.display='none'"></span>
         <span class="it-body">
           <a class="it-main" href="https://cowayshare.onelink.me/0RpM/l49w61li" data-prompt="코웨이 상품 링크에서 BEREX 스마트 매트리스 S6+ 슬립 싱크 월 렌탈료·할인 조건을 문자로 문의하고 싶어">
@@ -1542,7 +1610,7 @@
         </span>
         <a class="it-cta" href="https://cowayshare.onelink.me/0RpM/tg4ed715" data-prompt="코웨이 상품 링크에서 BEREX 스마트 매트리스 S6+ 월 렌탈료·할인 조건을 문자로 문의하고 싶어" aria-label="BEREX 스마트 매트리스 S6+ 상세·문의">상세<span aria-hidden="true">→</span></a>
       </div>
-      <div class="item is-model" data-active="Q" data-sizes='[{"s":"SS","c":"CMSS-SP02SD","p":72900,"pp":10000,"pm":24,"u":"https://cowayshare.onelink.me/0RpM/3vu2ab4h","m":"sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20BEREX%20%EC%8B%9C%EA%B7%B8%EB%8B%88%EC%B2%98%20%ED%8C%8C%EC%9D%B4%EC%96%B4%EC%89%B4%EB%93%9C%20%EB%A7%A4%ED%8A%B8%EB%A6%AC%EC%8A%A4%20%EC%8A%AC%EB%A6%BD%20%EC%8B%B1%ED%81%AC%20%EC%8A%88%ED%8D%BC%EC%8B%B1%EA%B8%80%20SS%20%28CMSS-SP02SD%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4."},{"s":"Q","c":"CMQ-SP02SD","p":79900,"pp":10000,"pm":24,"u":"https://cowayshare.onelink.me/0RpM/az3oba2a","m":"sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20BEREX%20%EC%8B%9C%EA%B7%B8%EB%8B%88%EC%B2%98%20%ED%8C%8C%EC%9D%B4%EC%96%B4%EC%89%B4%EB%93%9C%20%EB%A7%A4%ED%8A%B8%EB%A6%AC%EC%8A%A4%20%EC%8A%AC%EB%A6%BD%20%EC%8B%B1%ED%81%AC%20%ED%80%B8%20Q%20%28CMQ-SP02SD%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4."}]' data-tab="bed" data-label="매트리스" data-name="BEREX 시그니처 파이어쉴드 매트리스 슬립 싱크" data-code="CMSS-SP02SD · CMQ-SP02SD" data-price="79900" data-promo="1" data-promo-price="10000" data-promo-months="24">
+      <div class="item is-model" data-active="Q" data-sizes='[{"s":"SS","c":"CMSS-SP02SD","p":72900,"pp":10000,"pm":24,"u":"https://cowayshare.onelink.me/0RpM/3vu2ab4h","m":"sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20BEREX%20%EC%8B%9C%EA%B7%B8%EB%8B%88%EC%B2%98%20%ED%8C%8C%EC%9D%B4%EC%96%B4%EC%89%B4%EB%93%9C%20%EB%A7%A4%ED%8A%B8%EB%A6%AC%EC%8A%A4%20%EC%8A%AC%EB%A6%BD%20%EC%8B%B1%ED%81%AC%20%EC%8A%88%ED%8D%BC%EC%8B%B1%EA%B8%80%20SS%20%28CMSS-SP02SD%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4."},{"s":"Q","c":"CMQ-SP02SD","p":79900,"pp":10000,"pm":24,"u":"https://cowayshare.onelink.me/0RpM/az3oba2a","m":"sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20BEREX%20%EC%8B%9C%EA%B7%B8%EB%8B%88%EC%B2%98%20%ED%8C%8C%EC%9D%B4%EC%96%B4%EC%89%B4%EB%93%9C%20%EB%A7%A4%ED%8A%B8%EB%A6%AC%EC%8A%A4%20%EC%8A%AC%EB%A6%BD%20%EC%8B%B1%ED%81%AC%20%ED%80%B8%20Q%20%28CMQ-SP02SD%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4."}]' data-tab="bed" data-label="매트리스" data-name="BEREX 시그니처 파이어쉴드 매트리스 슬립 싱크" data-new="2026-09" data-code="CMSS-SP02SD · CMQ-SP02SD" data-price="79900" data-promo="1" data-promo-price="10000" data-promo-months="24">
         <span class="it-thumb"><span class="t-e" aria-hidden="true">🛏️</span><img src="assets/p/ID0101_8772.jpg" alt="" loading="lazy" width="68" height="68" onerror="this.style.display='none'"></span>
         <span class="it-body">
           <a class="it-main" href="https://cowayshare.onelink.me/0RpM/az3oba2a" data-prompt="코웨이 상품 링크에서 BEREX 시그니처 파이어쉴드 매트리스 슬립 싱크 월 렌탈료·할인 조건을 문자로 문의하고 싶어">
@@ -1836,7 +1904,7 @@
         </span>
         <a class="it-cta" href="https://cowayshare.onelink.me/0RpM/pot9qnzf" data-prompt="코웨이 상품 링크에서 BEREX 소프트 쿠션 프레임 월 렌탈료·할인 조건을 문자로 문의하고 싶어" aria-label="BEREX 소프트 쿠션 프레임 상세·문의">상세<span aria-hidden="true">→</span></a>
       </div>
-      <div class="item is-model" data-active="Q" data-sizes='[{"s":"SS","c":"CFSS-HT01","p":21500,"pp":10000,"pm":24,"u":"https://cowayshare.onelink.me/0RpM/1z7u2sxw","m":"sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20BEREX%20%EC%8A%A4%EC%9C%84%ED%8A%B8%20%ED%98%B8%ED%85%94%20%ED%94%84%EB%A0%88%EC%9E%84%20%EC%8A%88%ED%8D%BC%EC%8B%B1%EA%B8%80%20SS%20%28CFSS-HT01%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4."},{"s":"Q","c":"CFQ-HT01","p":24200,"pp":10000,"pm":24,"u":"https://cowayshare.onelink.me/0RpM/43zj7cxp","m":"sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20BEREX%20%EC%8A%A4%EC%9C%84%ED%8A%B8%20%ED%98%B8%ED%85%94%20%ED%94%84%EB%A0%88%EC%9E%84%20%ED%80%B8%20Q%20%28CFQ-HT01%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4."},{"s":"K","c":"CFK-HT01","p":26900,"pp":10000,"pm":24,"u":"https://cowayshare.onelink.me/0RpM/43zj7cxp","m":"sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20BEREX%20%EC%8A%A4%EC%9C%84%ED%8A%B8%20%ED%98%B8%ED%85%94%20%ED%94%84%EB%A0%88%EC%9E%84%20%ED%82%B9%20K%20%28CFK-HT01%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4."},{"s":"LK","c":"CFLK-HT01","p":29600,"pp":10000,"pm":24,"u":"https://cowayshare.onelink.me/0RpM/43zj7cxp","m":"sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20BEREX%20%EC%8A%A4%EC%9C%84%ED%8A%B8%20%ED%98%B8%ED%85%94%20%ED%94%84%EB%A0%88%EC%9E%84%20%EB%9D%BC%EC%A7%80%ED%82%B9%20LK%20%28CFLK-HT01%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4."}]' data-tab="bed" data-label="프레임" data-name="BEREX 스위트 호텔 프레임" data-code="CFSS-HT01 · CFQ-HT01 · CFK-HT01 · CFLK-HT01" data-price="24200" data-promo="1" data-promo-price="10000" data-promo-months="24">
+      <div class="item is-model" data-active="Q" data-sizes='[{"s":"SS","c":"CFSS-HT01","p":21500,"pp":10000,"pm":24,"u":"https://cowayshare.onelink.me/0RpM/1z7u2sxw","m":"sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20BEREX%20%EC%8A%A4%EC%9C%84%ED%8A%B8%20%ED%98%B8%ED%85%94%20%ED%94%84%EB%A0%88%EC%9E%84%20%EC%8A%88%ED%8D%BC%EC%8B%B1%EA%B8%80%20SS%20%28CFSS-HT01%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4."},{"s":"Q","c":"CFQ-HT01","p":24200,"pp":10000,"pm":24,"u":"https://cowayshare.onelink.me/0RpM/43zj7cxp","m":"sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20BEREX%20%EC%8A%A4%EC%9C%84%ED%8A%B8%20%ED%98%B8%ED%85%94%20%ED%94%84%EB%A0%88%EC%9E%84%20%ED%80%B8%20Q%20%28CFQ-HT01%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4."},{"s":"K","c":"CFK-HT01","p":26900,"pp":10000,"pm":24,"u":"https://cowayshare.onelink.me/0RpM/43zj7cxp","m":"sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20BEREX%20%EC%8A%A4%EC%9C%84%ED%8A%B8%20%ED%98%B8%ED%85%94%20%ED%94%84%EB%A0%88%EC%9E%84%20%ED%82%B9%20K%20%28CFK-HT01%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4."},{"s":"LK","c":"CFLK-HT01","p":29600,"pp":10000,"pm":24,"u":"https://cowayshare.onelink.me/0RpM/43zj7cxp","m":"sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20BEREX%20%EC%8A%A4%EC%9C%84%ED%8A%B8%20%ED%98%B8%ED%85%94%20%ED%94%84%EB%A0%88%EC%9E%84%20%EB%9D%BC%EC%A7%80%ED%82%B9%20LK%20%28CFLK-HT01%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4."}]' data-tab="bed" data-label="프레임" data-name="BEREX 스위트 호텔 프레임" data-new="2026-04" data-code="CFSS-HT01 · CFQ-HT01 · CFK-HT01 · CFLK-HT01" data-price="24200" data-promo="1" data-promo-price="10000" data-promo-months="24">
         <span class="it-thumb"><span class="t-e" aria-hidden="true">🛏️</span><img src="assets/p/ID0101_7462.jpg" alt="" loading="lazy" width="68" height="68" onerror="this.style.display='none'"></span>
         <span class="it-body">
           <a class="it-main" href="https://cowayshare.onelink.me/0RpM/43zj7cxp" data-prompt="코웨이 상품 링크에서 BEREX 스위트 호텔 프레임 월 렌탈료·할인 조건을 문자로 문의하고 싶어">
@@ -1999,7 +2067,7 @@
         </span>
         <a class="it-cta" href="https://cowayshare.onelink.me/0RpM/befo1y5r" data-prompt="코웨이 상품 링크에서 BEREX 모던 파운데이션 월 렌탈료·할인 조건을 문자로 문의하고 싶어" aria-label="BEREX 모던 파운데이션 상세·문의">상세<span aria-hidden="true">→</span></a>
       </div>
-      <div class="item is-model" data-active="Q" data-sizes='[{"s":"SS","c":"CFSS-F05","p":14300,"pp":0,"pm":0,"u":"https://cowayshare.onelink.me/0RpM/pkf7e5qy","m":"sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20BEREX%20%EB%AA%A8%EB%8D%98%20%ED%94%8C%EB%9F%AC%EC%8A%A4%20%ED%8C%8C%EC%9A%B4%EB%8D%B0%EC%9D%B4%EC%85%98%20%EC%8A%88%ED%8D%BC%EC%8B%B1%EA%B8%80%20SS%20%28CFSS-F05%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4."},{"s":"Q","c":"CFQ-F05","p":15200,"pp":0,"pm":0,"u":"https://cowayshare.onelink.me/0RpM/ctgrsrfg","m":"sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20BEREX%20%EB%AA%A8%EB%8D%98%20%ED%94%8C%EB%9F%AC%EC%8A%A4%20%ED%8C%8C%EC%9A%B4%EB%8D%B0%EC%9D%B4%EC%85%98%20%ED%80%B8%20Q%20%28CFQ-F05%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4."},{"s":"K","c":"CFK-F05","p":16100,"pp":0,"pm":0,"u":"https://cowayshare.onelink.me/0RpM/ctgrsrfg","m":"sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20BEREX%20%EB%AA%A8%EB%8D%98%20%ED%94%8C%EB%9F%AC%EC%8A%A4%20%ED%8C%8C%EC%9A%B4%EB%8D%B0%EC%9D%B4%EC%85%98%20%ED%82%B9%20K%20%28CFK-F05%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4."},{"s":"LK","c":"CFLK-F05","p":17000,"pp":0,"pm":0,"u":"https://cowayshare.onelink.me/0RpM/ctgrsrfg","m":"sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20BEREX%20%EB%AA%A8%EB%8D%98%20%ED%94%8C%EB%9F%AC%EC%8A%A4%20%ED%8C%8C%EC%9A%B4%EB%8D%B0%EC%9D%B4%EC%85%98%20%EB%9D%BC%EC%A7%80%ED%82%B9%20LK%20%28CFLK-F05%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4."}]' data-tab="bed" data-label="파운데이션" data-name="BEREX 모던 플러스 파운데이션" data-code="CFSS-F05 · CFQ-F05 · CFK-F05 · CFLK-F05" data-price="15200" data-promo="0">
+      <div class="item is-model" data-active="Q" data-sizes='[{"s":"SS","c":"CFSS-F05","p":14300,"pp":0,"pm":0,"u":"https://cowayshare.onelink.me/0RpM/pkf7e5qy","m":"sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20BEREX%20%EB%AA%A8%EB%8D%98%20%ED%94%8C%EB%9F%AC%EC%8A%A4%20%ED%8C%8C%EC%9A%B4%EB%8D%B0%EC%9D%B4%EC%85%98%20%EC%8A%88%ED%8D%BC%EC%8B%B1%EA%B8%80%20SS%20%28CFSS-F05%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4."},{"s":"Q","c":"CFQ-F05","p":15200,"pp":0,"pm":0,"u":"https://cowayshare.onelink.me/0RpM/ctgrsrfg","m":"sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20BEREX%20%EB%AA%A8%EB%8D%98%20%ED%94%8C%EB%9F%AC%EC%8A%A4%20%ED%8C%8C%EC%9A%B4%EB%8D%B0%EC%9D%B4%EC%85%98%20%ED%80%B8%20Q%20%28CFQ-F05%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4."},{"s":"K","c":"CFK-F05","p":16100,"pp":0,"pm":0,"u":"https://cowayshare.onelink.me/0RpM/ctgrsrfg","m":"sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20BEREX%20%EB%AA%A8%EB%8D%98%20%ED%94%8C%EB%9F%AC%EC%8A%A4%20%ED%8C%8C%EC%9A%B4%EB%8D%B0%EC%9D%B4%EC%85%98%20%ED%82%B9%20K%20%28CFK-F05%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4."},{"s":"LK","c":"CFLK-F05","p":17000,"pp":0,"pm":0,"u":"https://cowayshare.onelink.me/0RpM/ctgrsrfg","m":"sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20BEREX%20%EB%AA%A8%EB%8D%98%20%ED%94%8C%EB%9F%AC%EC%8A%A4%20%ED%8C%8C%EC%9A%B4%EB%8D%B0%EC%9D%B4%EC%85%98%20%EB%9D%BC%EC%A7%80%ED%82%B9%20LK%20%28CFLK-F05%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4."}]' data-tab="bed" data-label="파운데이션" data-name="BEREX 모던 플러스 파운데이션" data-new="2026-04" data-code="CFSS-F05 · CFQ-F05 · CFK-F05 · CFLK-F05" data-price="15200" data-promo="0">
         <span class="it-thumb"><span class="t-e" aria-hidden="true">🛏️</span><img src="assets/p/ID0101_7463.jpg" alt="" loading="lazy" width="68" height="68" onerror="this.style.display='none'"></span>
         <span class="it-body">
           <a class="it-main" href="https://cowayshare.onelink.me/0RpM/ctgrsrfg" data-prompt="코웨이 상품 링크에서 BEREX 모던 플러스 파운데이션 월 렌탈료·할인 조건을 문자로 문의하고 싶어">
@@ -2046,7 +2114,7 @@
         <a class="it-cta" href="https://cowayshare.onelink.me/0RpM/e51x756w" data-prompt="코웨이 상품 링크에서 BEREX 트리플체어 월 렌탈료·할인 조건을 문자로 문의하고 싶어" aria-label="BEREX 트리플체어 상세·문의">상세<span aria-hidden="true">→</span></a>
       </div>
 
-      <a class="item" href="https://cowayshare.onelink.me/0RpM/ojig7a3e" data-tab="massage" data-label="안마의자" data-name="BEREX 안마의자 페블체어2" data-code="MC-C02AT" data-price="58900" data-promo="1" data-promo-price="10000" data-promo-months="24"><span class="it-thumb"><span class="t-e" aria-hidden="true">💆</span><img src="assets/p/ID0101_7402.jpg" alt="" loading="lazy" width="56" height="56" onerror="this.style.display='none'"></span>
+      <a class="item" href="https://cowayshare.onelink.me/0RpM/ojig7a3e" data-tab="massage" data-label="안마의자" data-name="BEREX 안마의자 페블체어2" data-new="2026-02" data-code="MC-C02AT" data-price="58900" data-promo="1" data-promo-price="10000" data-promo-months="24"><span class="it-thumb"><span class="t-e" aria-hidden="true">💆</span><img src="assets/p/ID0101_7402.jpg" alt="" loading="lazy" width="56" height="56" onerror="this.style.display='none'"></span>
         <span class="it-body">
           <span class="it-head"><span class="it-name">BEREX 안마의자 페블체어2</span><span class="it-code">MC-C02AT</span></span>
           <span class="it-desc">조약돌 디자인, 거실에 스며드는</span>
@@ -2144,7 +2212,7 @@
         <a class="it-cta" href="https://cowayshare.onelink.me/0RpM/r5e8n7cq" data-prompt="코웨이 상품 링크에서 스퀘어핏 공기청정기 월 렌탈료·할인 조건을 문자로 문의하고 싶어" aria-label="스퀘어핏 공기청정기 상세·문의">상세<span aria-hidden="true">→</span></a>
       </div>
 
-      <div class="item is-model" data-active="57㎡" data-alias="57㎡ · 70㎡" data-sizes='[{"s":"57㎡","c":"AP-1726J","p":32400,"pp":10000,"pm":12,"pl":"12개월 월 1만원","u":"https://cowayshare.onelink.me/0RpM/xxm7xb38","m":"sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EB%85%B8%EB%B8%94%20%EA%B3%B5%EA%B8%B0%EC%B2%AD%EC%A0%95%EA%B8%B0%20%ED%94%8C%EB%9F%AC%EC%8A%A4%2057%E3%8E%A1%20%28AP-1726J%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.","i":"ID0101_8643"},{"s":"70㎡","c":"AP-2126I","p":34400,"pp":10000,"pm":12,"pl":"12개월 월 1만원","u":"https://cowayshare.onelink.me/0RpM/37yeo9ty","m":"sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EB%85%B8%EB%B8%94%20%EA%B3%B5%EA%B8%B0%EC%B2%AD%EC%A0%95%EA%B8%B0%20%ED%94%8C%EB%9F%AC%EC%8A%A4%2070%E3%8E%A1%20%28AP-2126I%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.","i":"ID0101_8695"}]' data-tab="air" data-label="공기청정기" data-name="노블 공기청정기 플러스" data-code="AP-1726J" data-price="32400" data-promo="1" data-promo-price="10000" data-promo-months="12">
+      <div class="item is-model" data-active="57㎡" data-alias="57㎡ · 70㎡" data-sizes='[{"s":"57㎡","c":"AP-1726J","p":32400,"pp":10000,"pm":12,"pl":"12개월 월 1만원","u":"https://cowayshare.onelink.me/0RpM/xxm7xb38","m":"sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EB%85%B8%EB%B8%94%20%EA%B3%B5%EA%B8%B0%EC%B2%AD%EC%A0%95%EA%B8%B0%20%ED%94%8C%EB%9F%AC%EC%8A%A4%2057%E3%8E%A1%20%28AP-1726J%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.","i":"ID0101_8643"},{"s":"70㎡","c":"AP-2126I","p":34400,"pp":10000,"pm":12,"pl":"12개월 월 1만원","u":"https://cowayshare.onelink.me/0RpM/37yeo9ty","m":"sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EB%85%B8%EB%B8%94%20%EA%B3%B5%EA%B8%B0%EC%B2%AD%EC%A0%95%EA%B8%B0%20%ED%94%8C%EB%9F%AC%EC%8A%A4%2070%E3%8E%A1%20%28AP-2126I%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.","i":"ID0101_8695"}]' data-tab="air" data-label="공기청정기" data-name="노블 공기청정기 플러스" data-new="2026-09" data-code="AP-1726J" data-price="32400" data-promo="1" data-promo-price="10000" data-promo-months="12">
         <span class="it-thumb"><span class="t-e" aria-hidden="true">🌬️</span><img src="assets/p/ID0101_8643.jpg" alt="" loading="lazy" width="56" height="56" onerror="this.style.display=&#39;none&#39;"></span>
         <span class="it-body">
           <a class="it-main" href="https://cowayshare.onelink.me/0RpM/xxm7xb38" data-prompt="코웨이 상품 링크에서 노블 공기청정기 플러스 월 렌탈료·할인 조건을 문자로 문의하고 싶어">
@@ -2157,7 +2225,7 @@
         <a class="it-cta" href="https://cowayshare.onelink.me/0RpM/xxm7xb38" data-prompt="코웨이 상품 링크에서 노블 공기청정기 플러스 월 렌탈료·할인 조건을 문자로 문의하고 싶어" aria-label="노블 공기청정기 플러스 상세·문의">상세<span aria-hidden="true">→</span></a>
       </div>
 
-      <div class="item is-model" data-active="20L" data-alias="20L · 23L · 25L" data-sizes='[{"s":"20L","c":"AD-2026C","p":16400,"pp":0,"pm":0,"pl":"","u":"https://cowayshare.onelink.me/0RpM/v5esidpr","m":"sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EC%9D%B8%EB%B2%84%ED%84%B0%20%EC%A0%9C%EC%8A%B5%EA%B8%B0%2020L%20%28AD-2026C%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.","i":"ID0101_7874"},{"s":"23L","c":"AD-2325C","p":17900,"pp":0,"pm":0,"pl":"","u":"https://cowayshare.onelink.me/0RpM/tl6muzy3","m":"sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EC%9D%B8%EB%B2%84%ED%84%B0%20%EC%A0%9C%EC%8A%B5%EA%B8%B0%2023L%20%28AD-2325C%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.","i":"ID0101_6368"},{"s":"25L","c":"AD-2526N","p":18900,"pp":0,"pm":0,"pl":"","u":"https://cowayshare.onelink.me/0RpM/vjoyf8i1","m":"sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EC%9D%B8%EB%B2%84%ED%84%B0%20%EC%A0%9C%EC%8A%B5%EA%B8%B0%2025L%20%28AD-2526N%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.","i":"ID0101_8455"}]' data-tab="air" data-label="제습기" data-name="인버터 제습기" data-code="AD-2026C" data-price="16400" data-promo="0">
+      <div class="item is-model" data-active="20L" data-alias="20L · 23L · 25L" data-sizes='[{"s":"20L","c":"AD-2026C","p":16400,"pp":0,"pm":0,"pl":"","u":"https://cowayshare.onelink.me/0RpM/v5esidpr","m":"sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EC%9D%B8%EB%B2%84%ED%84%B0%20%EC%A0%9C%EC%8A%B5%EA%B8%B0%2020L%20%28AD-2026C%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.","i":"ID0101_7874"},{"s":"23L","c":"AD-2325C","p":17900,"pp":0,"pm":0,"pl":"","u":"https://cowayshare.onelink.me/0RpM/tl6muzy3","m":"sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EC%9D%B8%EB%B2%84%ED%84%B0%20%EC%A0%9C%EC%8A%B5%EA%B8%B0%2023L%20%28AD-2325C%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.","i":"ID0101_6368"},{"s":"25L","c":"AD-2526N","p":18900,"pp":0,"pm":0,"pl":"","u":"https://cowayshare.onelink.me/0RpM/vjoyf8i1","m":"sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EC%9D%B8%EB%B2%84%ED%84%B0%20%EC%A0%9C%EC%8A%B5%EA%B8%B0%2025L%20%28AD-2526N%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.","i":"ID0101_8455"}]' data-tab="air" data-label="제습기" data-name="인버터 제습기" data-new="2026-04" data-code="AD-2026C" data-price="16400" data-promo="0">
         <span class="it-thumb"><span class="t-e" aria-hidden="true">🌬️</span><img src="assets/p/ID0101_7874.jpg" alt="" loading="lazy" width="56" height="56" onerror="this.style.display=&#39;none&#39;"></span>
         <span class="it-body">
           <a class="it-main" href="https://cowayshare.onelink.me/0RpM/v5esidpr" data-prompt="코웨이 상품 링크에서 인버터 제습기 월 렌탈료·할인 조건을 문자로 문의하고 싶어">
@@ -2170,13 +2238,13 @@
         <a class="it-cta" href="https://cowayshare.onelink.me/0RpM/v5esidpr" data-prompt="코웨이 상품 링크에서 인버터 제습기 월 렌탈료·할인 조건을 문자로 문의하고 싶어" aria-label="인버터 제습기 상세·문의">상세<span aria-hidden="true">→</span></a>
       </div>
 
-      <div class="item is-model" data-active="8평" data-alias="8평 · 6평 1등급 · 6평 5등급 · 10평" data-sizes='[{"s":"8평","c":"ACAH-085AAS","p":22900,"pp":0,"pm":0,"pl":"","u":"https://cowayshare.onelink.me/0RpM/1mhhvlwe","m":"sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EB%B2%BD%EA%B1%B8%EC%9D%B4%20%EC%97%90%EC%96%B4%EC%BB%A8%208%ED%8F%89%20%28ACAH-085AAS%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.","i":""},{"s":"6평 1등급","c":"ACAH-061AAS","p":23900,"pp":0,"pm":0,"pl":"","u":"","m":"sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EB%B2%BD%EA%B1%B8%EC%9D%B4%20%EC%97%90%EC%96%B4%EC%BB%A8%206%ED%8F%89%20%281%EB%93%B1%EA%B8%89%29%20%28ACAH-061AAS%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.","i":"ID0101_8043"},{"s":"6평 5등급","c":"ACAH-065AAS","p":17900,"pp":0,"pm":0,"pl":"","u":"https://cowayshare.onelink.me/0RpM/hjhnr91s","m":"sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EB%B2%BD%EA%B1%B8%EC%9D%B4%20%EC%97%90%EC%96%B4%EC%BB%A8%206%ED%8F%89%205%EB%93%B1%EA%B8%89%20%28ACAH-065AAS%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.","i":""},{"s":"10평","c":"ACAH-105AAS","p":25900,"pp":0,"pm":0,"pl":"","u":"","m":"sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EB%B2%BD%EA%B1%B8%EC%9D%B4%20%EC%97%90%EC%96%B4%EC%BB%A8%2010%ED%8F%89%20%285%EB%93%B1%EA%B8%89%29%20%28ACAH-105AAS%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.","i":""}]' data-tab="air" data-label="에어컨" data-name="벽걸이 에어컨" data-code="ACAH-085AAS" data-price="22900" data-promo="0">
+      <div class="item is-model" data-active="8평" data-alias="8평 · 6평 1등급 · 6평 5등급 · 10평" data-sizes='[{"s":"8평","c":"ACAH-085AAS","p":22900,"pp":0,"pm":0,"pl":"","u":"https://cowayshare.onelink.me/0RpM/1mhhvlwe","m":"sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EB%B2%BD%EA%B1%B8%EC%9D%B4%20%EC%97%90%EC%96%B4%EC%BB%A8%208%ED%8F%89%20%28ACAH-085AAS%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.","i":""},{"s":"6평 1등급","c":"ACAH-061AAS","p":23900,"pp":0,"pm":0,"pl":"","u":"","m":"sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EB%B2%BD%EA%B1%B8%EC%9D%B4%20%EC%97%90%EC%96%B4%EC%BB%A8%206%ED%8F%89%20%281%EB%93%B1%EA%B8%89%29%20%28ACAH-061AAS%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.","i":"ID0101_8043"},{"s":"6평 5등급","c":"ACAH-065AAS","p":17900,"pp":0,"pm":0,"pl":"","u":"https://cowayshare.onelink.me/0RpM/hjhnr91s","m":"sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EB%B2%BD%EA%B1%B8%EC%9D%B4%20%EC%97%90%EC%96%B4%EC%BB%A8%206%ED%8F%89%205%EB%93%B1%EA%B8%89%20%28ACAH-065AAS%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.","i":""},{"s":"10평","c":"ACAH-105AAS","p":25900,"pp":0,"pm":0,"pl":"","u":"","m":"sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EB%B2%BD%EA%B1%B8%EC%9D%B4%20%EC%97%90%EC%96%B4%EC%BB%A8%2010%ED%8F%89%20%285%EB%93%B1%EA%B8%89%29%20%28ACAH-105AAS%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.","i":""}]' data-tab="air" data-label="에어컨" data-name="벽걸이 에어컨" data-new="2026-05" data-code="ACAH-085AAS" data-price="22900" data-promo="1">
         <span class="it-thumb is-emoji" aria-hidden="true">❄️</span>
         <span class="it-body">
           <a class="it-main" href="https://cowayshare.onelink.me/0RpM/1mhhvlwe" data-prompt="코웨이 상품 링크에서 벽걸이 에어컨 월 렌탈료·할인 조건을 문자로 문의하고 싶어">
             <span class="it-head"><span class="it-name">벽걸이 에어컨</span><span class="it-code">ACAH-085AAS</span></span>
             <span class="it-desc">8평 · 6평 · 10평 중 선택 (등급 상이)</span>
-            <span class="it-price"><span class="it-won">월 22,900원~</span></span>
+            <span class="it-price"><span class="it-won">월 22,900원~</span><span class="it-promo">6·9개월 면제</span></span>
           </a>
           <span class="size-row" role="group" aria-label="옵션 선택"><button type="button" class="sz is-on" data-i="0" aria-pressed="true">8평</button><button type="button" class="sz" data-i="1" aria-pressed="false">6평 1등급</button><button type="button" class="sz" data-i="2" aria-pressed="false">6평 5등급</button><button type="button" class="sz" data-i="3" aria-pressed="false">10평</button></span>
         </span>
@@ -2290,7 +2358,7 @@
         <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
       </a>
 
-      <a class="item" href="https://cowayshare.onelink.me/0RpM/esmy4a7t" data-tab="air" data-label="공기·제습" data-name="듀얼클린 가습공기청정기2" data-code="APM-1226H" data-price="27900" data-promo="1" data-promo-price="10000" data-promo-months="12"><span class="it-thumb"><span class="t-e" aria-hidden="true">🌬️</span><img src="assets/p/ID0101_8133.jpg" alt="" loading="lazy" width="56" height="56" onerror="this.style.display='none'"></span>
+      <a class="item" href="https://cowayshare.onelink.me/0RpM/esmy4a7t" data-tab="air" data-label="공기·제습" data-name="듀얼클린 가습공기청정기2" data-new="2026-05" data-code="APM-1226H" data-price="27900" data-promo="1" data-promo-price="10000" data-promo-months="12"><span class="it-thumb"><span class="t-e" aria-hidden="true">🌬️</span><img src="assets/p/ID0101_8133.jpg" alt="" loading="lazy" width="56" height="56" onerror="this.style.display='none'"></span>
         <span class="it-body">
           <span class="it-head"><span class="it-name">듀얼클린 가습공기청정기2</span><span class="it-code">APM-1226H</span></span>
           <span class="it-desc">겨울철 워터락 자연가습</span>
@@ -2382,7 +2450,7 @@
       <span class="sec-count">9종</span>
     </div>
     <div class="grid">
-      <a class="item" href="https://cowayshare.onelink.me/0RpM/jz8np6xs" data-tab="kitchen" data-label="주방가전" data-name="프라임 인덕션" data-code="CIP-30KS" data-price="16400" data-promo="0"><span class="it-thumb"><span class="t-e" aria-hidden="true">🍳</span><img src="assets/p/ID0101_9113.jpg" alt="" loading="lazy" width="56" height="56" onerror="this.style.display='none'"></span>
+      <a class="item" href="https://cowayshare.onelink.me/0RpM/jz8np6xs" data-tab="kitchen" data-label="주방가전" data-name="프라임 인덕션" data-new="2026-11" data-code="CIP-30KS" data-price="16400" data-promo="0"><span class="it-thumb"><span class="t-e" aria-hidden="true">🍳</span><img src="assets/p/ID0101_9113.jpg" alt="" loading="lazy" width="56" height="56" onerror="this.style.display='none'"></span>
         <span class="it-body">
           <span class="it-head"><span class="it-name">프라임 인덕션</span><span class="it-code">CIP-30KS</span></span>
           <span class="it-desc">화력 좋은 프라임 인덕션</span>
@@ -2406,7 +2474,7 @@
         <a class="it-cta" href="https://cowayshare.onelink.me/0RpM/c0y0ro2x" data-prompt="코웨이 상품 링크에서 노블 인덕션 프리덤 월 렌탈료·할인 조건을 문자로 문의하고 싶어" aria-label="노블 인덕션 프리덤 상세·문의">상세<span aria-hidden="true">→</span></a>
       </div>
 
-      <a class="item" href="https://cowayshare.onelink.me/0RpM/891vua22" data-prompt="코웨이 상품 링크에서 W 인덕션 프로 3구 월 렌탈료·할인 조건을 문자로 문의하고 싶어" data-tab="kitchen" data-label="전기레인지" data-name="W 인덕션 프로 3구" data-code="CIP-31W" data-price="23900" data-promo="0"><span class="it-thumb"><span class="t-e" aria-hidden="true">🍳</span><img src="assets/p/ID0101_7898.jpg" alt="" loading="lazy" width="56" height="56" onerror="this.style.display='none'"></span>
+      <a class="item" href="https://cowayshare.onelink.me/0RpM/891vua22" data-prompt="코웨이 상품 링크에서 W 인덕션 프로 3구 월 렌탈료·할인 조건을 문자로 문의하고 싶어" data-tab="kitchen" data-label="전기레인지" data-name="W 인덕션 프로 3구" data-new="2026-05" data-code="CIP-31W" data-price="23900" data-promo="0"><span class="it-thumb"><span class="t-e" aria-hidden="true">🍳</span><img src="assets/p/ID0101_7898.jpg" alt="" loading="lazy" width="56" height="56" onerror="this.style.display='none'"></span>
         <span class="it-body">
           <span class="it-head"><span class="it-name">W 인덕션 프로 3구</span><span class="it-code">CIP-31W</span></span>
           <span class="it-desc">신형 고화력 인덕션</span>
@@ -2461,7 +2529,7 @@
         <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
       </a>
 
-      <div class="item is-model" data-active="2L" data-alias="2L · 3L" data-sizes='[{"s":"2L","c":"WMG-2005","p":18900,"pp":9450,"pm":4,"pl":"4개월 반값","u":"https://cowayshare.onelink.me/0RpM/dla50tms","m":"sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EC%A0%9C%EB%A1%9C%20%EC%9D%8C%EC%8B%9D%EB%AC%BC%EC%B2%98%EB%A6%AC%EA%B8%B0%20%EB%B6%84%EC%87%84%ED%98%95%202L%20%28WMG-2005%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.","i":"ID0101_8347"},{"s":"3L","c":"WMG-3004","p":20900,"pp":10450,"pm":4,"pl":"4개월 반값","u":"https://cowayshare.onelink.me/0RpM/g468geis","m":"sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EC%A0%9C%EB%A1%9C%20%EC%9D%8C%EC%8B%9D%EB%AC%BC%EC%B2%98%EB%A6%AC%EA%B8%B0%20%EB%B6%84%EC%87%84%ED%98%95%203L%20%28WMG-3004%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.","i":"ID0101_8357"}]' data-tab="kitchen" data-label="주방가전" data-name="제로 음식물처리기 분쇄형" data-code="WMG-2005" data-price="18900" data-promo="1" data-promo-price="9450" data-promo-months="4">
+      <div class="item is-model" data-active="2L" data-alias="2L · 3L" data-sizes='[{"s":"2L","c":"WMG-2005","p":18900,"pp":9450,"pm":4,"pl":"4개월 반값","u":"https://cowayshare.onelink.me/0RpM/dla50tms","m":"sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EC%A0%9C%EB%A1%9C%20%EC%9D%8C%EC%8B%9D%EB%AC%BC%EC%B2%98%EB%A6%AC%EA%B8%B0%20%EB%B6%84%EC%87%84%ED%98%95%202L%20%28WMG-2005%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.","i":"ID0101_8347"},{"s":"3L","c":"WMG-3004","p":20900,"pp":10450,"pm":4,"pl":"4개월 반값","u":"https://cowayshare.onelink.me/0RpM/g468geis","m":"sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EC%A0%9C%EB%A1%9C%20%EC%9D%8C%EC%8B%9D%EB%AC%BC%EC%B2%98%EB%A6%AC%EA%B8%B0%20%EB%B6%84%EC%87%84%ED%98%95%203L%20%28WMG-3004%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.","i":"ID0101_8357"}]' data-tab="kitchen" data-label="주방가전" data-name="제로 음식물처리기 분쇄형" data-new="2026-05" data-code="WMG-2005" data-price="18900" data-promo="1" data-promo-price="9450" data-promo-months="4">
         <span class="it-thumb"><span class="t-e" aria-hidden="true">🍳</span><img src="assets/p/ID0101_8347.jpg" alt="" loading="lazy" width="56" height="56" onerror="this.style.display=&#39;none&#39;"></span>
         <span class="it-body">
           <a class="it-main" href="https://cowayshare.onelink.me/0RpM/dla50tms" data-prompt="코웨이 상품 링크에서 제로 음식물처리기 분쇄형 월 렌탈료·할인 조건을 문자로 문의하고 싶어">
@@ -2474,7 +2542,7 @@
         <a class="it-cta" href="https://cowayshare.onelink.me/0RpM/dla50tms" data-prompt="코웨이 상품 링크에서 제로 음식물처리기 분쇄형 월 렌탈료·할인 조건을 문자로 문의하고 싶어" aria-label="제로 음식물처리기 분쇄형 상세·문의">상세<span aria-hidden="true">→</span></a>
       </div>
 
-      <div class="item is-model" data-active="미니" data-alias="미니 · 맥스 · 맥스 프로" data-sizes='[{"s":"미니","c":"WMB-0703","p":27900,"pp":13950,"pm":4,"pl":"4개월 반값","u":"https://cowayshare.onelink.me/0RpM/aguum4we","m":"sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EC%A0%9C%EB%A1%9C%20%EC%9D%8C%EC%8B%9D%EB%AC%BC%EC%B2%98%EB%A6%AC%EA%B8%B0%20%EB%AF%B8%EC%83%9D%EB%AC%BC%ED%98%95%20%EB%AF%B8%EB%8B%88%20%28WMB-0703%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.","i":"ID0101_8803"},{"s":"맥스","c":"WMB-1502","p":39900,"pp":0,"pm":0,"pl":"","u":"https://cowayshare.onelink.me/0RpM/pgj65qpb","m":"sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EC%A0%9C%EB%A1%9C%20%EC%9D%8C%EC%8B%9D%EB%AC%BC%EC%B2%98%EB%A6%AC%EA%B8%B0%20%EB%AF%B8%EC%83%9D%EB%AC%BC%ED%98%95%20%EB%A7%A5%EC%8A%A4%20%28WMB-1502%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.","i":"ID0101_9147"},{"s":"맥스 프로","c":"WMB-1501","p":39900,"pp":0,"pm":0,"pl":"","u":"https://cowayshare.onelink.me/0RpM/xj0lq2e2","m":"sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EC%A0%9C%EB%A1%9C%20%EC%9D%8C%EC%8B%9D%EB%AC%BC%EC%B2%98%EB%A6%AC%EA%B8%B0%20%EB%AF%B8%EC%83%9D%EB%AC%BC%ED%98%95%20%EB%A7%A5%EC%8A%A4%20%ED%94%84%EB%A1%9C%20%28WMB-1501%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.","i":"ID0101_9159"}]' data-tab="kitchen" data-label="주방가전" data-name="제로 음식물처리기 미생물형" data-code="WMB-0703" data-price="27900" data-promo="1" data-promo-price="13950" data-promo-months="4">
+      <div class="item is-model" data-active="미니" data-alias="미니 · 맥스 · 맥스 프로" data-sizes='[{"s":"미니","c":"WMB-0703","p":27900,"pp":13950,"pm":4,"pl":"4개월 반값","u":"https://cowayshare.onelink.me/0RpM/aguum4we","m":"sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EC%A0%9C%EB%A1%9C%20%EC%9D%8C%EC%8B%9D%EB%AC%BC%EC%B2%98%EB%A6%AC%EA%B8%B0%20%EB%AF%B8%EC%83%9D%EB%AC%BC%ED%98%95%20%EB%AF%B8%EB%8B%88%20%28WMB-0703%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.","i":"ID0101_8803"},{"s":"맥스","c":"WMB-1502","p":39900,"pp":0,"pm":0,"pl":"","u":"https://cowayshare.onelink.me/0RpM/pgj65qpb","m":"sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EC%A0%9C%EB%A1%9C%20%EC%9D%8C%EC%8B%9D%EB%AC%BC%EC%B2%98%EB%A6%AC%EA%B8%B0%20%EB%AF%B8%EC%83%9D%EB%AC%BC%ED%98%95%20%EB%A7%A5%EC%8A%A4%20%28WMB-1502%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.","i":"ID0101_9147"},{"s":"맥스 프로","c":"WMB-1501","p":39900,"pp":0,"pm":0,"pl":"","u":"https://cowayshare.onelink.me/0RpM/xj0lq2e2","m":"sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EC%A0%9C%EB%A1%9C%20%EC%9D%8C%EC%8B%9D%EB%AC%BC%EC%B2%98%EB%A6%AC%EA%B8%B0%20%EB%AF%B8%EC%83%9D%EB%AC%BC%ED%98%95%20%EB%A7%A5%EC%8A%A4%20%ED%94%84%EB%A1%9C%20%28WMB-1501%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.","i":"ID0101_9159"}]' data-tab="kitchen" data-label="주방가전" data-name="제로 음식물처리기 미생물형" data-new="2026-09" data-code="WMB-0703" data-price="27900" data-promo="1" data-promo-price="13950" data-promo-months="4">
         <span class="it-thumb"><span class="t-e" aria-hidden="true">🍳</span><img src="assets/p/ID0101_8803.jpg" alt="" loading="lazy" width="56" height="56" onerror="this.style.display=&#39;none&#39;"></span>
         <span class="it-body">
           <a class="it-main" href="https://cowayshare.onelink.me/0RpM/aguum4we" data-prompt="코웨이 상품 링크에서 제로 음식물처리기 미생물형 월 렌탈료·할인 조건을 문자로 문의하고 싶어">
@@ -2508,7 +2576,7 @@
       <span class="sec-count">8종</span>
     </div>
     <div class="grid">
-      <div class="item is-model" data-active="기본" data-alias="기본 · 플러스" data-sizes='[{"s":"기본","c":"BAS37-D","p":23400,"pp":10000,"pm":12,"pl":"12개월 월 1만원","u":"https://cowayshare.onelink.me/0RpM/y3g999am","m":"sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EB%8D%94%EB%B8%94%EC%BC%80%EC%96%B4%20%EB%B9%84%EB%8D%B0%20%EA%B8%B0%EB%B3%B8%20%28BAS37-D%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.","i":"ID0101_8898"},{"s":"플러스","c":"BAS38-C","p":24400,"pp":10000,"pm":18,"pl":"18개월 월 1만원","u":"https://cowayshare.onelink.me/0RpM/lq3izp7l","m":"sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EB%8D%94%EB%B8%94%EC%BC%80%EC%96%B4%20%EB%B9%84%EB%8D%B0%20%ED%94%8C%EB%9F%AC%EC%8A%A4%20%28BAS38-C%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.","i":"ID0101_5951"}]' data-tab="bath" data-label="비데" data-name="더블케어 비데" data-code="BAS37-D" data-price="23400" data-promo="1" data-promo-price="10000" data-promo-months="12">
+      <div class="item is-model" data-active="기본" data-alias="기본 · 플러스" data-sizes='[{"s":"기본","c":"BAS37-D","p":23400,"pp":10000,"pm":12,"pl":"12개월 월 1만원","u":"https://cowayshare.onelink.me/0RpM/y3g999am","m":"sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EB%8D%94%EB%B8%94%EC%BC%80%EC%96%B4%20%EB%B9%84%EB%8D%B0%20%EA%B8%B0%EB%B3%B8%20%28BAS37-D%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.","i":"ID0101_8898"},{"s":"플러스","c":"BAS38-C","p":24400,"pp":10000,"pm":18,"pl":"18개월 월 1만원","u":"https://cowayshare.onelink.me/0RpM/lq3izp7l","m":"sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EB%8D%94%EB%B8%94%EC%BC%80%EC%96%B4%20%EB%B9%84%EB%8D%B0%20%ED%94%8C%EB%9F%AC%EC%8A%A4%20%28BAS38-C%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.","i":"ID0101_5951"}]' data-tab="bath" data-label="비데" data-name="더블케어 비데" data-new="2026-11" data-code="BAS37-D" data-price="23400" data-promo="1" data-promo-price="10000" data-promo-months="12">
         <span class="it-thumb"><span class="t-e" aria-hidden="true">🚽</span><img src="assets/p/ID0101_8898.jpg" alt="" loading="lazy" width="56" height="56" onerror="this.style.display=&#39;none&#39;"></span>
         <span class="it-body">
           <a class="it-main" href="https://cowayshare.onelink.me/0RpM/y3g999am" data-prompt="코웨이 상품 링크에서 더블케어 비데 월 렌탈료·할인 조건을 문자로 문의하고 싶어">
@@ -2521,7 +2589,7 @@
         <a class="it-cta" href="https://cowayshare.onelink.me/0RpM/y3g999am" data-prompt="코웨이 상품 링크에서 더블케어 비데 월 렌탈료·할인 조건을 문자로 문의하고 싶어" aria-label="더블케어 비데 상세·문의">상세<span aria-hidden="true">→</span></a>
       </div>
 
-      <div class="item is-model" data-active="기본" data-alias="기본 · 플러스" data-sizes='[{"s":"기본","c":"BAS50-A","p":25900,"pp":10000,"pm":12,"pl":"12개월 월 1만원","u":"https://cowayshare.onelink.me/0RpM/5ckwnn02","m":"sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EB%8D%94%EB%A7%A4%EB%84%88%20%EB%B9%84%EB%8D%B0%20%EA%B8%B0%EB%B3%B8%20%28BAS50-A%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.","i":"ID0101_8877"},{"s":"플러스","c":"BAS51-A","p":28900,"pp":10000,"pm":12,"pl":"12개월 월 1만원","u":"https://cowayshare.onelink.me/0RpM/t5wmlj11","m":"sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EB%8D%94%EB%A7%A4%EB%84%88%20%EB%B9%84%EB%8D%B0%20%ED%94%8C%EB%9F%AC%EC%8A%A4%20%28BAS51-A%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.","i":"ID0101_7742"}]' data-tab="bath" data-label="비데" data-name="더매너 비데" data-code="BAS50-A" data-price="25900" data-promo="1" data-promo-price="10000" data-promo-months="12">
+      <div class="item is-model" data-active="기본" data-alias="기본 · 플러스" data-sizes='[{"s":"기본","c":"BAS50-A","p":25900,"pp":10000,"pm":12,"pl":"12개월 월 1만원","u":"https://cowayshare.onelink.me/0RpM/5ckwnn02","m":"sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EB%8D%94%EB%A7%A4%EB%84%88%20%EB%B9%84%EB%8D%B0%20%EA%B8%B0%EB%B3%B8%20%28BAS50-A%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.","i":"ID0101_8877"},{"s":"플러스","c":"BAS51-A","p":28900,"pp":10000,"pm":12,"pl":"12개월 월 1만원","u":"https://cowayshare.onelink.me/0RpM/t5wmlj11","m":"sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EB%8D%94%EB%A7%A4%EB%84%88%20%EB%B9%84%EB%8D%B0%20%ED%94%8C%EB%9F%AC%EC%8A%A4%20%28BAS51-A%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.","i":"ID0101_7742"}]' data-tab="bath" data-label="비데" data-name="더매너 비데" data-new="2026-10" data-code="BAS50-A" data-price="25900" data-promo="1" data-promo-price="10000" data-promo-months="12">
         <span class="it-thumb"><span class="t-e" aria-hidden="true">🚽</span><img src="assets/p/ID0101_8877.jpg" alt="" loading="lazy" width="56" height="56" onerror="this.style.display=&#39;none&#39;"></span>
         <span class="it-body">
           <a class="it-main" href="https://cowayshare.onelink.me/0RpM/5ckwnn02" data-prompt="코웨이 상품 링크에서 더매너 비데 월 렌탈료·할인 조건을 문자로 문의하고 싶어">
@@ -2534,7 +2602,7 @@
         <a class="it-cta" href="https://cowayshare.onelink.me/0RpM/5ckwnn02" data-prompt="코웨이 상품 링크에서 더매너 비데 월 렌탈료·할인 조건을 문자로 문의하고 싶어" aria-label="더매너 비데 상세·문의">상세<span aria-hidden="true">→</span></a>
       </div>
 
-      <div class="item is-model" data-active="1" data-alias="1 · 2" data-sizes='[{"s":"1","c":"BAS25-C","p":21400,"pp":10000,"pm":12,"pl":"12개월 월 1만원","u":"https://cowayshare.onelink.me/0RpM/fifheq14","m":"sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EC%BB%B4%ED%8C%A9%ED%8A%B8%20%EB%B9%84%EB%8D%B0%201%20%28BAS25-C%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.","i":"ID0101_8549"},{"s":"2","c":"BAS47-BR","p":22400,"pp":10000,"pm":18,"pl":"18개월 월 1만원","u":"https://cowayshare.onelink.me/0RpM/fifheq14","m":"sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EC%BB%B4%ED%8C%A9%ED%8A%B8%20%EB%B9%84%EB%8D%B0%202%20%28BAS47-BR%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.","i":"ID0101_8573"}]' data-tab="bath" data-label="비데" data-name="컴팩트 비데" data-code="BAS25-C" data-price="21400" data-promo="1" data-promo-price="10000" data-promo-months="12">
+      <div class="item is-model" data-active="1" data-alias="1 · 2" data-sizes='[{"s":"1","c":"BAS25-C","p":21400,"pp":10000,"pm":12,"pl":"12개월 월 1만원","u":"https://cowayshare.onelink.me/0RpM/fifheq14","m":"sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EC%BB%B4%ED%8C%A9%ED%8A%B8%20%EB%B9%84%EB%8D%B0%201%20%28BAS25-C%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.","i":"ID0101_8549"},{"s":"2","c":"BAS47-BR","p":22400,"pp":10000,"pm":18,"pl":"18개월 월 1만원","u":"https://cowayshare.onelink.me/0RpM/fifheq14","m":"sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EC%BB%B4%ED%8C%A9%ED%8A%B8%20%EB%B9%84%EB%8D%B0%202%20%28BAS47-BR%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.","i":"ID0101_8573"}]' data-tab="bath" data-label="비데" data-name="컴팩트 비데" data-new="2026-09" data-code="BAS25-C" data-price="21400" data-promo="1" data-promo-price="10000" data-promo-months="12">
         <span class="it-thumb"><span class="t-e" aria-hidden="true">🚽</span><img src="assets/p/ID0101_8549.jpg" alt="" loading="lazy" width="56" height="56" onerror="this.style.display=&#39;none&#39;"></span>
         <span class="it-body">
           <a class="it-main" href="https://cowayshare.onelink.me/0RpM/fifheq14" data-prompt="코웨이 상품 링크에서 컴팩트 비데 월 렌탈료·할인 조건을 문자로 문의하고 싶어">
@@ -2573,7 +2641,7 @@
         <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
       </a>
 
-      <div class="item is-model" data-active="기본" data-alias="기본 · 플러스" data-sizes='[{"s":"기본","c":"BAS40-B","p":17400,"pp":10000,"pm":12,"pl":"12개월 월 1만원","u":"https://cowayshare.onelink.me/0RpM/do3wvsd3","m":"sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EC%8A%A4%ED%83%80%EC%9D%BC%20%EB%B9%84%EB%8D%B0%20%28BAS40-B%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.","i":"ID0101_8461"},{"s":"플러스","c":"BAS41-B","p":18900,"pp":10000,"pm":18,"pl":"18개월 월 1만원","u":"https://cowayshare.onelink.me/0RpM/o3q78m9f","m":"sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EC%8A%A4%ED%83%80%EC%9D%BC%20%EB%B9%84%EB%8D%B0%20%ED%94%8C%EB%9F%AC%EC%8A%A4%20%28BAS41-B%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.","i":"ID0101_6220"}]' data-tab="bath" data-label="비데" data-name="스타일 비데" data-code="BAS40-B" data-price="17400" data-promo="1" data-promo-price="10000" data-promo-months="12">
+      <div class="item is-model" data-active="기본" data-alias="기본 · 플러스" data-sizes='[{"s":"기본","c":"BAS40-B","p":17400,"pp":10000,"pm":12,"pl":"12개월 월 1만원","u":"https://cowayshare.onelink.me/0RpM/do3wvsd3","m":"sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EC%8A%A4%ED%83%80%EC%9D%BC%20%EB%B9%84%EB%8D%B0%20%28BAS40-B%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.","i":"ID0101_8461"},{"s":"플러스","c":"BAS41-B","p":18900,"pp":10000,"pm":18,"pl":"18개월 월 1만원","u":"https://cowayshare.onelink.me/0RpM/o3q78m9f","m":"sms:01073428883?body=%5B%EC%BD%94%EC%9B%A8%EC%9D%B4%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D%20%EC%8A%A4%ED%83%80%EC%9D%BC%20%EB%B9%84%EB%8D%B0%20%ED%94%8C%EB%9F%AC%EC%8A%A4%20%28BAS41-B%29%20%EC%9B%94%20%EB%A0%8C%ED%83%88%EB%A3%8C%EC%99%80%20%ED%95%A0%EC%9D%B8%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.","i":"ID0101_6220"}]' data-tab="bath" data-label="비데" data-name="스타일 비데" data-new="2026-08" data-code="BAS40-B" data-price="17400" data-promo="1" data-promo-price="10000" data-promo-months="12">
         <span class="it-thumb"><span class="t-e" aria-hidden="true">🚽</span><img src="assets/p/ID0101_8461.jpg" alt="" loading="lazy" width="56" height="56" onerror="this.style.display=&#39;none&#39;"></span>
         <span class="it-body">
           <a class="it-main" href="https://cowayshare.onelink.me/0RpM/do3wvsd3" data-prompt="코웨이 상품 링크에서 스타일 비데 월 렌탈료·할인 조건을 문자로 문의하고 싶어">
@@ -2586,7 +2654,7 @@
         <a class="it-cta" href="https://cowayshare.onelink.me/0RpM/do3wvsd3" data-prompt="코웨이 상품 링크에서 스타일 비데 월 렌탈료·할인 조건을 문자로 문의하고 싶어" aria-label="스타일 비데 상세·문의">상세<span aria-hidden="true">→</span></a>
       </div>
 
-      <a class="item" href="https://cowayshare.onelink.me/0RpM/1b1bebg4" data-prompt="코웨이 상품 링크에서 프라임 비데 월 렌탈료·할인 조건을 문자로 문의하고 싶어" data-tab="bath" data-label="비데" data-name="프라임 비데" data-code="BA52-A" data-price="15900" data-promo="1" data-promo-price="10000" data-promo-months="12"><span class="it-thumb"><span class="t-e" aria-hidden="true">🚽</span><img src="assets/p/ID0101_8553.jpg" alt="" loading="lazy" width="56" height="56" onerror="this.style.display='none'"></span>
+      <a class="item" href="https://cowayshare.onelink.me/0RpM/1b1bebg4" data-prompt="코웨이 상품 링크에서 프라임 비데 월 렌탈료·할인 조건을 문자로 문의하고 싶어" data-tab="bath" data-label="비데" data-name="프라임 비데" data-new="2026-08" data-code="BA52-A" data-price="15900" data-promo="1" data-promo-price="10000" data-promo-months="12"><span class="it-thumb"><span class="t-e" aria-hidden="true">🚽</span><img src="assets/p/ID0101_8553.jpg" alt="" loading="lazy" width="56" height="56" onerror="this.style.display='none'"></span>
         <span class="it-body">
           <span class="it-head"><span class="it-name">프라임 비데</span><span class="it-code">BA52-A</span></span>
           <span class="it-desc">최저가 실속형 비데</span>
@@ -2683,7 +2751,7 @@
       <span class="sec-count">4종</span>
     </div>
     <div class="grid">
-      <a class="item" href="https://cowayshare.onelink.me/0RpM/rx7c94im" data-tab="wellness" data-label="웰니스" data-name="보행보조 웨어러블 로봇" data-code="HCW-W01" data-price="57900" data-promo="0"><span class="it-thumb"><span class="t-e" aria-hidden="true">🩺</span><img src="assets/p/ID0101_8816.jpg" alt="" loading="lazy" width="56" height="56" onerror="this.style.display='none'"></span>
+      <a class="item" href="https://cowayshare.onelink.me/0RpM/rx7c94im" data-tab="wellness" data-label="웰니스" data-name="보행보조 웨어러블 로봇" data-new="2026-10" data-code="HCW-W01" data-price="57900" data-promo="0"><span class="it-thumb"><span class="t-e" aria-hidden="true">🩺</span><img src="assets/p/ID0101_8816.jpg" alt="" loading="lazy" width="56" height="56" onerror="this.style.display='none'"></span>
         <span class="it-body">
           <span class="it-head"><span class="it-name">보행보조 웨어러블 로봇</span><span class="it-code">HCW-W01</span></span>
           <span class="it-desc">걷기 힘들 때 힘을 보태는 로봇</span>
@@ -2694,7 +2762,7 @@
         <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
       </a>
 
-      <a class="item" href="https://cowayshare.onelink.me/0RpM/j0ip7rni" data-tab="wellness" data-label="웰니스" data-name="보행보조 웨어러블 로봇 (단기렌탈)" data-code="HCW-W01_GR/ST" data-price="99000" data-promo="0"><span class="it-thumb"><span class="t-e" aria-hidden="true">🩺</span><img src="assets/p/ID0101_8816.jpg" alt="" loading="lazy" width="56" height="56" onerror="this.style.display='none'"></span>
+      <a class="item" href="https://cowayshare.onelink.me/0RpM/j0ip7rni" data-tab="wellness" data-label="웰니스" data-name="보행보조 웨어러블 로봇 (단기렌탈)" data-new="2026-10" data-code="HCW-W01_GR/ST" data-price="99000" data-promo="0"><span class="it-thumb"><span class="t-e" aria-hidden="true">🩺</span><img src="assets/p/ID0101_8816.jpg" alt="" loading="lazy" width="56" height="56" onerror="this.style.display='none'"></span>
         <span class="it-body">
           <span class="it-head"><span class="it-name">보행보조 웨어러블 로봇 (단기렌탈)</span><span class="it-code">HCW-W01_GR/ST</span></span>
           <span class="it-desc">재활·회복 기간만 짧게</span>
@@ -2705,7 +2773,7 @@
         <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
       </a>
 
-      <a class="item" href="https://cowayshare.onelink.me/0RpM/npaz6b51" data-prompt="코웨이 상품 링크에서 테라솔 U 월 렌탈료·할인 조건을 문자로 문의하고 싶어" data-tab="wellness" data-label="헬스케어" data-name="테라솔 U" data-code="HCM-U01" data-price="26400" data-promo="1" data-promo-price="13200" data-promo-months="24"><span class="it-thumb"><span class="t-e" aria-hidden="true">🩺</span><img src="assets/p/ID0101_7317.jpg" alt="" loading="lazy" width="56" height="56" onerror="this.style.display='none'"></span>
+      <a class="item" href="https://cowayshare.onelink.me/0RpM/npaz6b51" data-prompt="코웨이 상품 링크에서 테라솔 U 월 렌탈료·할인 조건을 문자로 문의하고 싶어" data-tab="wellness" data-label="헬스케어" data-name="테라솔 U" data-new="2026-01" data-code="HCM-U01" data-price="26400" data-promo="1" data-promo-price="13200" data-promo-months="24"><span class="it-thumb"><span class="t-e" aria-hidden="true">🩺</span><img src="assets/p/ID0101_7317.jpg" alt="" loading="lazy" width="56" height="56" onerror="this.style.display='none'"></span>
         <span class="it-body">
           <span class="it-head"><span class="it-name">테라솔 U</span><span class="it-code">HCM-U01</span></span>
           <span class="it-desc">요실금 치료 의료기기</span>
@@ -2718,7 +2786,7 @@
         <svg class="it-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
       </a>
 
-      <a class="item" href="https://cowayshare.onelink.me/0RpM/c79zc1bl" data-prompt="코웨이 상품 링크에서 테라솔 P 월 렌탈료·할인 조건을 문자로 문의하고 싶어" data-tab="wellness" data-label="헬스케어" data-name="테라솔 P" data-code="HCM-P01" data-price="25900" data-promo="1" data-promo-price="12950" data-promo-months="24"><span class="it-thumb"><span class="t-e" aria-hidden="true">🩺</span><img src="assets/p/ID0101_7475.jpg" alt="" loading="lazy" width="56" height="56" onerror="this.style.display='none'"></span>
+      <a class="item" href="https://cowayshare.onelink.me/0RpM/c79zc1bl" data-prompt="코웨이 상품 링크에서 테라솔 P 월 렌탈료·할인 조건을 문자로 문의하고 싶어" data-tab="wellness" data-label="헬스케어" data-name="테라솔 P" data-new="2026-04" data-code="HCM-P01" data-price="25900" data-promo="1" data-promo-price="12950" data-promo-months="24"><span class="it-thumb"><span class="t-e" aria-hidden="true">🩺</span><img src="assets/p/ID0101_7475.jpg" alt="" loading="lazy" width="56" height="56" onerror="this.style.display='none'"></span>
         <span class="it-body">
           <span class="it-head"><span class="it-name">테라솔 P</span><span class="it-code">HCM-P01</span></span>
           <span class="it-desc">통증 완화·마사지 TENS</span>
@@ -3621,24 +3689,154 @@
       }
     }
 
-    function buildPromo() {
-      var grid = $('#promoGrid');
+    /* ── 모아보기(12월 행사 · 신제품): 제품군 묶음 ─────────────── */
+    var GRPS = ['water', 'ice', 'bath', 'air', 'bed', 'massage', 'kitchen', 'well'];
+    var GRP = {
+      water: ['정수기', '💧'], ice: ['얼음정수기', '🧊'], bath: ['비데·연수기', '🚿'],
+      air: ['공기청정기·에어컨', '🌬️'], bed: ['매트리스·프레임', '🛏️'],
+      massage: ['안마의자', '💆'], kitchen: ['주방·생활', '🍽️'], well: ['헬스케어', '❤️']
+    };
+    function grpOf(el) {
+      var tab = el.getAttribute('data-tab') || '';
+      var lab = el.getAttribute('data-label') || '';
+      if (lab === '비데' || lab === '연수기') return 'bath';
+      if (lab === '헬스케어' || lab === '웰니스') return 'well';
+      if (GRP[tab]) return tab;
+      return 'kitchen';
+    }
+    var PBN = {
+      water: [{ e: '🎁', tag: '12월 한정', t: '냉온정수기(CHP) 신규 렌탈 시 프리미엄 화장품 세트 100% 증정',
+        li: ['대상: 냉온정수기(CHP) 신규 렌탈 개인·개인사업자 고객 (월별 고객당 최대 1개)',
+             '2종 중 택1 — ① VA뷰티 안티옥시던트 스킨케어 스페셜 세트 ② 리엔케이 오르비탈 바디워시 베르가못 450ml 2개 + 트리트먼트 아쿠아 젤 크림 230ml + 콜라겐 리프팅 마스크팩 1매',
+             '제외: 법인사업자·공공기관·임직원·단체',
+             '기간: 2026년 12월 순주문건'] }],
+      air: [{ e: '❄️', tag: '12월 한정', t: '에어컨 전 제품 렌탈료 면제',
+        li: ['대상: ACAH-061AA · 065AA · 085AA · 105AA (벽걸이 에어컨 4종)',
+             '5년 약정 6개월 / 6년 약정 9개월 렌탈료 면제 (1개월차부터 적용)',
+             '기간: 2026년 12월 총주문 마감까지'] }],
+      kitchen: [{ e: '🍽️', tag: '12월 한정', t: '음식물처리기 전 제품 반값',
+        li: ['분쇄형 3L WMG-3004 · 분쇄형 2L WMG-2005 · 미생물형 미니 WMB-0703',
+             '6년 약정 시 4개월 렌탈료 반값',
+             '기간: 2026년 12월 총주문 마감까지'] }],
+      well: [{ e: '💆', tag: '12월 한정', t: '테라솔 전 제품 반값',
+        li: ['테라솔 U HCM-U01 · 테라솔 P HCM-P01',
+             '5년 약정 12개월 / 6년 18개월 / 7년 24개월 렌탈료 반값',
+             '카드에 보이는 금액은 7년 약정 · 24개월 반값 기준'] }]
+    };
+    function pbnNode(b) {
+      var d = document.createElement('div');
+      d.className = 'pbn';
+      var h = '<span class="pbn-top"><span class="pbn-e" aria-hidden="true">' + b.e + '</span>' +
+              '<span class="pbn-tag">' + b.tag + '</span></span>' +
+              '<p class="pbn-t">' + b.t + '</p>';
+      if (b.li && b.li.length) {
+        h += '<ul class="pbn-l">' + b.li.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>';
+      }
+      d.innerHTML = h;
+      return d;
+    }
+    function buildShelf(opts) {
+      var grid = document.getElementById(opts.grid);
       if (!grid || grid.getAttribute('data-built')) return;
-      var promoItems = allItems.filter(function (el) { return el.getAttribute('data-promo') === '1'; });
-      promoItems.forEach(function (el) {
-        var c = el.cloneNode(true);
-        var head = c.querySelector('.it-head');
-        var label = el.getAttribute('data-label');
-        if (head && label) {
-          var lab = document.createElement('span');
-          lab.className = 'it-cat';
-          lab.textContent = label;
-          head.appendChild(lab);
-        }
-        grid.appendChild(c);
+      var src = allItems.filter(opts.pick);
+      var by = {}, order = [];
+      src.forEach(function (el) {
+        var g = grpOf(el);
+        if (!by[g]) { by[g] = []; order.push(g); }
+        by[g].push(el);
       });
-      $('#promoCount').textContent = promoItems.length + '종';
+      order.sort(function (a, b) { return GRPS.indexOf(a) - GRPS.indexOf(b); });
+      order.forEach(function (g) {
+        if (opts.sortNew) {
+          by[g].sort(function (x, y) {
+            return (y.getAttribute('data-new') || '').localeCompare(x.getAttribute('data-new') || '');
+          });
+        }
+        var box = document.createElement('div');
+        box.className = 'pgrp';
+        box.setAttribute('data-pgrp', g);
+        var head = document.createElement('div');
+        head.className = 'pgrp-head';
+        head.innerHTML = '<span class="pgrp-e" aria-hidden="true">' + GRP[g][1] + '</span>' +
+          '<span class="pgrp-t">' + GRP[g][0] + '</span>' +
+          '<span class="pgrp-n">' + by[g].length + '종</span>';
+        box.appendChild(head);
+        if (opts.benefit && PBN[g]) PBN[g].forEach(function (b) { box.appendChild(pbnNode(b)); });
+        var cell = document.createElement('div');
+        cell.className = 'grid compact';
+        by[g].forEach(function (el) {
+          var c = el.cloneNode(true);
+          var ih = c.querySelector('.it-head');
+          var lab = el.getAttribute('data-label');
+          if (ih && lab) {
+            var chip = document.createElement('span');
+            chip.className = 'it-cat';
+            chip.textContent = lab;
+            ih.appendChild(chip);
+          }
+          if (opts.newBadge) {
+            var d = el.getAttribute('data-new') || '';
+            var nb = document.createElement('span');
+            nb.className = 'it-new';
+            nb.textContent = d ? d.slice(2).replace('-', '.') + ' 출시' : '2026년 출시';
+            var pr = c.querySelector('.it-price');
+            if (pr) pr.appendChild(nb); else c.appendChild(nb);
+          }
+          cell.appendChild(c);
+        });
+        box.appendChild(cell);
+        grid.appendChild(box);
+      });
+      var bar = document.getElementById(opts.bar);
+      if (bar) {
+        bar.innerHTML = '';
+        var list = [{ k: 'all', t: '전체' }];
+        order.forEach(function (g) { list.push({ k: g, t: GRP[g][0] }); });
+        list.forEach(function (c, i) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'pf pf-grp' + (i === 0 ? ' is-on' : '');
+          b.setAttribute('role', 'tab');
+          b.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+          b.setAttribute('data-pgrp', c.k);
+          b.textContent = c.t;
+          bar.appendChild(b);
+        });
+        bar.addEventListener('click', function (ev) {
+          var b = ev.target.closest ? ev.target.closest('.pf') : null;
+          if (!b) return;
+          var key = b.getAttribute('data-pgrp');
+          $$('.pgrp', grid).forEach(function (x) {
+            x.hidden = !(key === 'all' || x.getAttribute('data-pgrp') === key);
+          });
+          $$('.pf', bar).forEach(function (x) {
+            var on = x.getAttribute('data-pgrp') === key;
+            x.classList.toggle('is-on', on);
+            x.setAttribute('aria-selected', on ? 'true' : 'false');
+          });
+          var sec = grid.closest ? grid.closest('.sec') : null;
+          if (sec) {
+            var barH = $('#stick').offsetHeight;
+            var top = sec.getBoundingClientRect().top + window.pageYOffset - barH - 4;
+            window.scrollTo(0, Math.max(0, top));
+          }
+        });
+      }
+      var cnt = document.getElementById(opts.count);
+      if (cnt) cnt.textContent = src.length + '종';
       grid.setAttribute('data-built', '1');
+    }
+    function buildPromo() {
+      buildShelf({
+        grid: 'promoGrid', bar: 'promoFilter', count: 'promoCount', benefit: true,
+        pick: function (el) { return el.getAttribute('data-promo') === '1'; }
+      });
+    }
+    function buildNew() {
+      buildShelf({
+        grid: 'newGrid', bar: 'newFilter', count: 'newCount', newBadge: true, sortNew: true,
+        pick: function (el) { return !!el.getAttribute('data-new'); }
+      });
     }
 
     function hay(el) {
@@ -3689,6 +3887,9 @@
       showView('home');
       window.scrollTo(0, 0);
     });
+    $$('.pm-btn[data-go]').forEach(function (b) {
+      b.addEventListener('click', function () { setTab(b.getAttribute('data-go'), true); });
+    });
     promoOnlyBtn.addEventListener('click', function () {
       promoOnly = !promoOnly;
       promoOnlyBtn.classList.toggle('is-on', promoOnly);
@@ -3729,6 +3930,7 @@
     }
 
     buildPromo();
+    buildNew();
     renderPrices();
 
     // 섹션 머리 품목 수 = 실제 카드(묶인 모델) 수
@@ -4751,7 +4953,7 @@
 (function () {
   var TABS = {
     promo: '12월 행사', water: '정수기', ice: '얼음정수기', bed: '매트리스·프레임',
-    massage: '안마의자', air: '공기·제습', kitchen: '주방·비데·로봇', pkg: '패키지', all: '전체'
+    massage: '안마의자', air: '공기·제습', kitchen: '주방·비데·로봇', pkg: '패키지', all: '전체', newprod: '신제품'
   };
   function send(name, params) {
     if (typeof window.gtag !== 'function') return;
@@ -4816,7 +5018,7 @@
     }
     var pf = t.closest('.pf');
     if (pf) {
-      var f = pf.getAttribute('data-pcat') || pf.getAttribute('data-bcat') || (pf.textContent || '').trim().slice(0, 20);
+      var f = pf.getAttribute('data-pcat') || pf.getAttribute('data-bcat') || ('group_' + (pf.getAttribute('data-pgrp') || '')) || (pf.textContent || '').trim().slice(0, 20);
       send('filter_click', { filter: f }); return;
     }
     var cbt = t.closest('[data-cbt-f]');
