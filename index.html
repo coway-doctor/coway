@@ -1073,8 +1073,9 @@
   .grid.compact { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .grid.compact .item { min-width: 0; }
   .grid.compact .it-head { min-width: 0; }
+  .grid.compact .it-cta { display: none; }
   .grid.compact .it-name { word-break: keep-all; overflow-wrap: anywhere; }
-  .grid.compact .it-code, .grid.compact .is-model .it-code { white-space: normal; word-break: break-all; }
+  .grid.compact .it-code, .grid.compact .is-model .it-code { white-space: normal; overflow-wrap: anywhere; }
   .pgrp[hidden] { display: none; }
   .pgrp-head {
     display: flex; align-items: center; gap: 6px;
