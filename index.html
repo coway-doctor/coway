@@ -1114,7 +1114,18 @@
     .pbn { background: linear-gradient(180deg, rgba(120, 82, 36, 0.22) 0%, rgba(120, 82, 36, 0.08) 100%); border-color: rgba(246, 200, 140, 0.34); }
     .pbn-tag { color: #fbbf24; background: rgba(180, 83, 9, 0.28); border-color: rgba(246, 200, 140, 0.34); }
     .it-new { color: #c4b5fd; background: rgba(109, 40, 217, 0.22); border-color: rgba(167, 139, 250, 0.42); }
+    .tile.is-new { border-color: rgba(167, 139, 250, 0.5); }
+    .tile.is-new .tile-count { color: #c4b5fd; }
   }
+  /* ── 홈 타일: 신제품 + 홀수 타일 마무리 ─────────────── */
+  .tile.is-new {
+    background:
+      radial-gradient(120% 90% at 90% -10%, rgba(109, 40, 217, 0.13) 0%, rgba(109, 40, 217, 0) 62%),
+      var(--surface);
+    border-color: rgba(139, 92, 246, 0.42);
+  }
+  .tile.is-new .tile-count { color: #6d28d9; }
+  .tiles .tile[data-go="pkg"] { grid-column: span 2; }
 </style>
 </head>
 <body>
