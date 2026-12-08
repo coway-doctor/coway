@@ -1068,7 +1068,13 @@
   .pgrp-bar { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
   .pf-grp { font-size: 11.5px; padding: 6px 10px; }
   .pgrp-list { display: block; }
-  .pgrp { margin: 0 0 15px; }
+  .pgrp { margin: 0 0 15px; min-width: 0; }
+  /* 2열 카드가 좁은 화면에서 밖으로 밀리지 않도록 */
+  .grid.compact { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid.compact .item { min-width: 0; }
+  .grid.compact .it-head { min-width: 0; }
+  .grid.compact .it-name { word-break: keep-all; overflow-wrap: anywhere; }
+  .grid.compact .it-code, .grid.compact .is-model .it-code { white-space: normal; word-break: break-all; }
   .pgrp[hidden] { display: none; }
   .pgrp-head {
     display: flex; align-items: center; gap: 6px;
